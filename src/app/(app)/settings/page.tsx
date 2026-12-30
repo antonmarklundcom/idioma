@@ -23,6 +23,7 @@ export default async function SettingsPage() {
     db
       .select({
         id: languagePairs.id,
+        code: languagePairs.code,
         displayName: languagePairs.displayName,
         targetLang: languagePairs.targetLang,
       })
@@ -37,13 +38,13 @@ export default async function SettingsPage() {
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-8 sm:px-6 sm:py-10">
       <h1 className="heading-page">{strings.settings.title}</h1>
 
-      <dl className="card grid max-w-md grid-cols-2 gap-y-2 text-sm">
+      <dl className="card grid max-w-md grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
         <dt className="text-ink-muted">{strings.settings.name}</dt>
-        <dd className="font-semibold text-ink">{user?.name ?? '—'}</dd>
+        <dd className="font-semibold break-words text-ink">{user?.name ?? '—'}</dd>
         <dt className="text-ink-muted">{strings.settings.email}</dt>
-        <dd className="font-semibold text-ink">{user?.email ?? '—'}</dd>
+        <dd className="font-semibold break-words text-ink">{user?.email ?? '—'}</dd>
         <dt className="text-ink-muted">{strings.settings.timezone}</dt>
-        <dd className="font-semibold text-ink">{user?.timezone ?? '—'}</dd>
+        <dd className="font-semibold break-words text-ink">{user?.timezone ?? '—'}</dd>
       </dl>
 
       <AppLanguageSwitcher current={locale} />

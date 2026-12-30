@@ -148,7 +148,7 @@
         {
           "type": "listen_prompt",
           "audioText": "Apoyá tu tarjeta en el lector para pagar el pasaje.",
-          "prompt": "Chauffören förklarar hur du validerar din resa. Vad ber han dig göra?"
+          "prompt": "Chauffören förklarar hur du betalar din resa. Vad ber han dig göra?"
         },
         {
           "type": "fill_gap_speak",
@@ -281,8 +281,8 @@
           "note": "Känd för keramik och jordgubbar; en dryg timme från Asunción"
         },
         {
-          "term": "la laguna",
-          "gloss": "sjön / lagunen"
+          "term": "el lago",
+          "gloss": "sjön"
         },
         {
           "term": "la ruta",
@@ -372,7 +372,7 @@
         {
           "type": "fill_gap_speak",
           "sentence": "¿A qué hora ___ para Asunción?",
-          "prompt": "Fråga när ni åker tillbaka till Asunción. Använd voseo-formen av volver (volvés).",
+          "prompt": "Fråga en bekant vilken tid hon åker tillbaka till Asunción. Använd voseo-formen av volver (volvés).",
           "answer": "¿A qué hora volvés para Asunción?",
           "targetHints": [
             "volvés"
@@ -384,7 +384,7 @@
           "targetHints": [
             "Estuve en San Bernardino, pero nunca fui a Areguá.",
             "¿Hay tiendas de cerámica allá?",
-            "¿Nos da el tiempo para bañarnos en la laguna?"
+            "¿Nos da el tiempo para bañarnos en el lago?"
           ]
         }
       ]

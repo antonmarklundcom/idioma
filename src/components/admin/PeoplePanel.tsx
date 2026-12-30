@@ -41,8 +41,8 @@ export function PeoplePanel({
         <h2 className="heading-section">People</h2>
         <p className="mt-1 text-sm text-ink-muted">
           {inviteListActive
-            ? 'INVITED_EMAILS is set: only these addresses can sign in for the first time. Anyone who already has an account keeps it.'
-            : 'INVITED_EMAILS is not set, so anyone with a Google account can sign in. Set it to close that.'}
+            ? 'INVITED_EMAILS is set: only these addresses (and the owner) can use the app. Remove one and that person is signed out at once; their progress is kept.'
+            : 'INVITED_EMAILS is not set: nobody new can sign in. People who already have an account keep it. Set it to invite someone or to remove someone.'}
         </p>
       </div>
 

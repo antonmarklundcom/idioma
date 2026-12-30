@@ -10,7 +10,7 @@ type ImportItemResult = {
 };
 
 type ImportResponse =
-  | { imported: number; results: ImportItemResult[] }
+  | { imported: number; updated: number; results: ImportItemResult[] }
   | { error: string; code: string; results?: ImportItemResult[] };
 
 type ExistingLesson = {
@@ -24,6 +24,7 @@ type ExistingLesson = {
 
 export function ContentImportPanel({ initialLessons }: { initialLessons: ExistingLesson[] }) {
   const [text, setText] = useState('');
+  const [update, setUpdate] = useState(false);
   const [lessons, setLessons] = useState(initialLessons);
   const [status, setStatus] = useState<'idle' | 'importing'>('idle');
   const [response, setResponse] = useState<ImportResponse | null>(null);
@@ -49,7 +50,7 @@ export function ContentImportPanel({ initialLessons }: { initialLessons: Existin
       return;
     }
     try {
-      const res = await fetch('/api/admin/content', {
+      const res = await fetch(`/api/admin/content${update ? '?update=1' : ''}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsedBody),
@@ -116,6 +117,10 @@ export function ContentImportPanel({ initialLessons }: { initialLessons: Existin
           >
             {status === 'importing' ? 'Importing…' : 'Import'}
           </button>
+          <label className="flex items-center gap-2 text-sm text-ink">
+            <input type="checkbox" checked={update} onChange={() => setUpdate((on) => !on)} />
+            Update lessons that already exist (same language and title). Progress is kept.
+          </label>
         </div>
       </div>
 
@@ -128,7 +133,9 @@ export function ContentImportPanel({ initialLessons }: { initialLessons: Existin
           }`}
         >
           {'imported' in response ? (
-            <p>Imported {response.imported} lesson(s).</p>
+            <p>
+              Imported {response.imported} new lesson(s), updated {response.updated}.
+            </p>
           ) : (
             <p className="font-medium">{response.error}</p>
           )}

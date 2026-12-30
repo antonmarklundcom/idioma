@@ -98,7 +98,7 @@ export function ProfileNotesForm({
                 type="button"
                 onClick={() => commitFacts(facts.filter((f) => f.id !== fact.id))}
                 aria-label={strings.deleteFact}
-                className="shrink-0 cursor-pointer px-2 py-1 text-sm font-bold text-ink-muted"
+                className="size-11 shrink-0 cursor-pointer text-sm font-bold text-ink-muted"
               >
                 ✕
               </button>

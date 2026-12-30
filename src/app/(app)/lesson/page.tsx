@@ -88,9 +88,9 @@ function PathRow({ lesson, locale }: { lesson: LessonPathEntry; locale: Locale }
             {MASTERY_MARK[lesson.mastery]}
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-bold text-ink">{lesson.title}</span>
-            <span className="truncate text-xs font-semibold text-ink-muted">
-              {lesson.level} · {formatTopic(lesson.topic)}
+            <span className="font-bold text-ink">{lesson.title}</span>
+            <span className="text-xs font-semibold text-ink-muted">
+              {lesson.level} · {formatTopic(lesson.topic, locale)}
               {lesson.mastery === 'mastered' && ` · ${strings.mastered}`}
               {lesson.mastery === 'started' && ` · ${strings.inProgress}`}
             </span>
@@ -136,7 +136,7 @@ export default async function LessonPage({
   const strings = t(locale);
   const completed = completedFromMastery(mastery);
 
-  const nextUp = nextLessonInPath(allLessons, completed);
+  const nextUp = nextLessonInPath(allLessons, completed, session.user.level);
   const lessons = allLessons.filter((lesson) => matchesFilter(lesson, level, topic));
   const path = buildLessonPath(lessons, completed, nextUp?.id ?? null, mastery);
   // The redo suggestion is computed over the WHOLE pair for the same reason the path
@@ -170,7 +170,7 @@ export default async function LessonPage({
             </span>
             <span className="text-xl font-extrabold text-ink">{heroLesson.title}</span>
             <span className="text-xs font-semibold text-ink-muted">
-              {heroLesson.level} · {formatTopic(heroLesson.topic)}
+              {heroLesson.level} · {formatTopic(heroLesson.topic, locale)}
             </span>
           </span>
           <span className="btn-primary btn-sm shrink-0" aria-hidden="true">
@@ -205,7 +205,7 @@ export default async function LessonPage({
           the way back to the full list is always visible. */}
       {allLessons.length > 0 && (
         <details open={filtering} className="card">
-          <summary className="cursor-pointer text-sm font-bold text-ink">
+          <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-ink">
             {strings.lessons.filters}
           </summary>
 
@@ -253,7 +253,7 @@ export default async function LessonPage({
                       href={filterHref(level, tp)}
                       className={`chip ${topic === tp ? 'chip-active' : ''}`}
                     >
-                      {formatTopic(tp)}
+                      {formatTopic(tp, locale)}
                     </Link>
                   ))}
                 </div>

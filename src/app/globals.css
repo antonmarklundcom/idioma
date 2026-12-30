@@ -26,6 +26,21 @@
   --ink: #1b1b22;
   --ink-muted: #5c6070;
   --line: #f0e3db;
+
+  /* Type sizes, one step up on a phone. The people this is for include grandparents
+     holding it at arm's length: 14px is the smallest text there is, and 18px is what a
+     sentence to read is set in. From tablet width up, Tailwind's own sizes are fine. */
+  --size-xs: 0.875rem;
+  --size-sm: 1rem;
+  --size-base: 1.125rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --size-xs: 0.8125rem;
+    --size-sm: 0.9375rem;
+    --size-base: 1rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -51,6 +66,13 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
+
+  --text-xs: var(--size-xs);
+  --text-xs--line-height: 1.4;
+  --text-sm: var(--size-sm);
+  --text-sm--line-height: 1.45;
+  --text-base: var(--size-base);
+  --text-base--line-height: 1.5;
 }
 
 @theme {
@@ -137,6 +159,7 @@
 }
 
 body {
+  font-size: var(--size-base);
   background: var(--surface-sunken);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -183,7 +206,9 @@ body {
   }
 
   .chip-active {
-    @apply border-brand-600 bg-brand-600 text-white hover:border-brand-600;
+    /* Important, because `chip` is a utility and utilities beat this layer: without it
+       the chosen level, topic or language looked exactly like the others. */
+    @apply border-brand-600! bg-brand-600! text-white!;
   }
 
   /* The two form shapes the app kept re-typing by hand. `field` is any text input

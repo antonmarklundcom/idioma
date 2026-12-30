@@ -4,6 +4,7 @@ import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { languagePairs, users } from '@/lib/db/schema';
 import { onboardingSchema } from '@/lib/zodSchemas';
+import { normalizeLocale } from '@/lib/i18n';
 import { factsFromOnboardingAnswers } from '@/lib/profileFacts';
 
 export async function GET() {
@@ -26,7 +27,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: 'Not signed in', code: 'unauthorized' }, { status: 401 });
   }
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = onboardingSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -50,7 +51,10 @@ export async function PATCH(request: Request) {
 
   // The three optional questions become facts here rather than in the browser: what a
   // stored fact looks like is the server's business, and an empty answer is not a fact.
-  const askedFacts = factsFromOnboardingAnswers(profileAnswers ?? {});
+  const askedFacts = factsFromOnboardingAnswers(
+    profileAnswers ?? {},
+    normalizeLocale(pair.nativeLang),
+  );
 
   const [updated] = await db
     .update(users)

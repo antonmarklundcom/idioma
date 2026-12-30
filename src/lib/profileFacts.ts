@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { users, type ProfileFact } from '@/lib/db/schema';
+import type { Locale } from '@/lib/i18n';
 import { PROFILE_FACTS_MAX, PROFILE_FACT_MAX_CHARS } from '@/lib/zodSchemas';
 
 /**
@@ -21,16 +22,26 @@ function normalize(text: string): string {
   return text.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
 }
 
-/** The three onboarding answers, as facts. Blank answers are simply not facts. */
+const ANSWER_LABELS: Record<Locale, { job: string; city: string; cares: string }> = {
+  en: { job: 'Work', city: 'Lives in', cares: 'Cares about' },
+  es: { job: 'Trabajo', city: 'Vive en', cares: 'Le importa' },
+  sv: { job: 'Arbete', city: 'Bor i', cares: 'Bryr sig om' },
+};
+
+/**
+ * The three onboarding answers, as facts. Blank answers are simply not facts. Labelled in
+ * the learner's own language because Settings shows them these lines back.
+ */
 export function factsFromOnboardingAnswers(answers: {
   job?: string;
   city?: string;
   caresAbout?: string;
-}): ProfileFact[] {
+}, locale: Locale = 'en'): ProfileFact[] {
+  const labels = ANSWER_LABELS[locale];
   const lines = [
-    answers.job?.trim() ? `Work: ${answers.job.trim()}` : null,
-    answers.city?.trim() ? `Lives in: ${answers.city.trim()}` : null,
-    answers.caresAbout?.trim() ? `Cares about: ${answers.caresAbout.trim()}` : null,
+    answers.job?.trim() ? `${labels.job}: ${answers.job.trim()}` : null,
+    answers.city?.trim() ? `${labels.city}: ${answers.city.trim()}` : null,
+    answers.caresAbout?.trim() ? `${labels.cares}: ${answers.caresAbout.trim()}` : null,
   ];
   return lines
     .filter((line): line is string => line !== null)

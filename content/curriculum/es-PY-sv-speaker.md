@@ -15,8 +15,8 @@ chipa, guaraníes. A learner in Asunción needs the same twelve survival situati
 order whether they arrived from Sweden or from the United States. **So this pair reuses the
 sequencing in `content/curriculum/es-PY-en-speaker.md` — same positions, same topics, same
 titles, same can-do statements — except where the substitution table below replaces a row.**
-Read that file as the map; this file records only what differs. As of the A2 rework that is
-three rows, and the reason is in the table: these learners are visitors, not residents.
+Read that file as the map; this file records only what differs. That is
+three rows at A2 and six at B1, and the reason is in the table: these learners are visitors, not residents.
 
 Writing a second independent 40-row map would have produced a near-copy with gratuitous
 divergences, and every future fix would then have to be made twice and would drift. If the two
@@ -69,15 +69,19 @@ Positions 13, 14, 15, 17, 19, 20, 21, 22 and 23 keep the English map's topics: m
 colectivo, the despensa, restaurants, the pharmacy, the siesta rhythm, a SIM card, being invited
 out, and taxis are all visitor situations already.
 
-**Not yet placed:** `talking-about-sweden` — describing home, seasons and family to people who
-ask, which every visitor is asked about within a day. It is the first candidate for the B1 block
-whenever this pair's B1 is written; there was no A2 slot worth spending on it once the three
-above were taken.
+### Substitution table — B1 (positions 25–36)
 
-### B1 (positions 25–33), when it is written
+Written in December 2026 and proofread by a second reader. Positions 29, 30, 33, 34, 35 and 36 keep
+the English map's topics: an asado, seeing a doctor, a road trip, bargaining, keys and locks, and
+neighbours helping each other are a guest's situations too.
 
-The same rule applies, and the English map's `residency-paperwork` (#28) and its bank/transfer
-lessons are the obvious cuts. Replacement candidates, in order: `talking-about-sweden`,
-longer-distance travel (Encarnación, the Jesuit missions, crossing to Argentina), health with a
-chronic prescription from home, and talking with grandchildren — including being talked to in
-Guaraní-flavoured Spanish by children who switch registers without noticing.
+| position | English map (resident) | this deck (visitor) | why |
+|---|---|---|---|
+| 25 | `opening-a-bank-account` | `talking-about-sweden` | A visitor opens no account, and is asked about Sweden within a day. |
+| 26 | `notary-and-official-procedures` | `long-distance-bus-to-encarnacion` | No papers to certify; the longer trips start at the bus terminal. |
+| 27 | `leasing-and-tenant-disputes` | `visiting-the-jesuit-missions` | They stay with family. The missions are the trip people take from Encarnación. |
+| 28 | `auto-repairs-and-mechanics` | `crossing-to-argentina` | The car is somebody else's; the bridge to Posadas is on the same trip. |
+| 31 | `business-billing-and-taxes` | `prescription-medicine-from-home` | A guest issues no invoices, but may run low on tablets. |
+| 32 | `job-interviews-and-work-experience` | `talking-with-grandchildren` | Including children who mix in Guaraní without noticing. |
+
+Phrases a native speaker still has to judge: docs/DOUBTFUL-PHRASES.md.

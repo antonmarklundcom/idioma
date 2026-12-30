@@ -102,7 +102,7 @@ export function FeedbackCard({
           <button
             type="button"
             onClick={onPlayOwnRecording}
-            className="-mx-2 -my-1 cursor-pointer self-start px-2 py-2 text-sm font-bold text-ink-muted"
+            className="-mx-2 min-h-11 cursor-pointer self-start px-2 py-2 text-sm font-bold text-ink-muted"
           >
             {strings.hearYourself}
           </button>
@@ -116,7 +116,7 @@ export function FeedbackCard({
           <button
             type="button"
             onClick={onReplay}
-            className="-mx-2 -my-1 mt-3 cursor-pointer px-2 py-2 text-sm font-bold text-brand-600 dark:text-brand-300"
+            className="-mx-2 mt-3 min-h-11 cursor-pointer px-2 py-2 text-sm font-bold text-brand-600 dark:text-brand-300"
           >
             {strings.replay}
           </button>
@@ -131,7 +131,7 @@ export function FeedbackCard({
             type="button"
             onClick={() => setErrorsExpanded(!errorsExpanded)}
             aria-expanded={errorsExpanded}
-            className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-bold text-ink-muted"
+            className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-bold text-ink-muted"
           >
             {errorsExpanded
               ? strings.hideDetails

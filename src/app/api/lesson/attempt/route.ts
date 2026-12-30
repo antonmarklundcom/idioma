@@ -20,6 +20,7 @@ import {
   FREE_PRACTICE_LESSON_CONTEXT,
   QUICK_REPLY_INSTRUCTION,
 } from '@/lib/gemini/prompts';
+import { normalizeLocale } from '@/lib/i18n';
 import { saveLearnedFact } from '@/lib/profileFacts';
 import {
   buildDialoguePromptContext,
@@ -30,9 +31,9 @@ import { getReviewItemForUser } from '@/lib/srs';
 import { synthesizeTutorSpeech } from '@/lib/tts';
 import {
   getMonthlyTtsCharCount,
-  isUnderDailyLessonAttemptCap,
   isUnderMonthlyTtsCharCapFor,
   logUsage,
+  reserveDailyLessonAttempt,
 } from '@/lib/usage';
 import { computeTurnStats, loadTurnStatsSnapshot } from '@/lib/gamification';
 import { persistTurn } from '@/lib/practiceTurn';
@@ -131,9 +132,8 @@ export async function POST(request: Request) {
 
   // PLAN.md §15.3: the capability gate, checked before anything is read or spent. It is
   // server-side only by design - the browser can post to this route directly, so a
-  // client-side check would be decoration. Both beta users sit on 'premium' (the seed
-  // sets them), so as shipped nobody meets this; it exists so that turning on an
-  // expensive mode is a per-user SQL statement instead of a redeploy.
+  // client-side check would be decoration. No mode is gated today (lib/tier.ts); it is
+  // here so that switching on an expensive one is per person rather than for everybody.
   if (!tierAllowsMode(session.user.tier, mode)) {
     return NextResponse.json(
       { error: 'This practice mode is not enabled for your account.', code: 'tier_required' },
@@ -144,9 +144,8 @@ export async function POST(request: Request) {
   // PLAN.md §8 Phase 7B: every read this turn needs, issued at once instead of one at a
   // time. On Neon these are HTTPS round trips (§3.1), so serializing five of them was
   // costing most of a second before the model had even seen the audio.
-  const [underCap, pairRows, recurringErrorRows, statsSnapshot, ttsCharsUsed, taskConfig] =
+  const [pairRows, recurringErrorRows, statsSnapshot, ttsCharsUsed, taskConfig] =
     await Promise.all([
-      isUnderDailyLessonAttemptCap(userId),
       db.select().from(languagePairs).where(eq(languagePairs.id, languagePairId)),
       db
         .select({ category: errorPatterns.category, description: errorPatterns.description })
@@ -160,13 +159,6 @@ export async function POST(request: Request) {
       // A review drill is graded by the lesson-feedback model, same as a lesson turn.
       getProviderForTask(mode === 'live' ? 'live_conversation' : 'lesson_feedback'),
     ]);
-
-  if (!underCap) {
-    return NextResponse.json(
-      { error: 'Daily practice limit reached - come back tomorrow!', code: 'daily_limit_reached' },
-      { status: 429 },
-    );
-  }
 
   const [pair] = pairRows;
   if (!pair) {
@@ -242,18 +234,24 @@ export async function POST(request: Request) {
   //
   // The cost of the split, stated plainly: two requests per turn instead of one, which
   // roughly halves the free tier's daily-request headroom (§15.2 anticipates exactly
-  // this - ~35 DAU on one call, ~18 on two). At two beta users that is 80 requests
-  // against a 1,500/day cap, so it is free here and would need revisiting long before
-  // it wasn't. Only spoken turns take the split: a typed answer (§13.4's quiet-room
+  // this - ~35 DAU on one call, ~18 on two). Four people practising
+  // daily make about 160 requests, so it is cheap here and would need revisiting long
+  // before it wasn't. Only spoken turns take the split: a typed answer (§13.4's quiet-room
   // fallback) is already fast and gains nothing worth a second request.
   const ttsVoice = pair.ttsVoice;
   const level = session.user.level;
 
-  // The attempt is counted from here on, success or failure - §6.5's daily cap is the
-  // guard against a runaway retry loop, and a loop of FAILING calls (each one up to
-  // three provider requests) burns free-tier quota exactly like a succeeding one.
+  // The attempt is counted here, success or failure - §6.5's daily cap is the guard
+  // against a runaway retry loop, and a loop of FAILING calls (each one up to three
+  // provider requests) burns quota exactly like a succeeding one. Counted before the
+  // first model call, never after it: see reserveDailyLessonAttempt.
   // Failed turns write no utterance, so this can't inflate the gamification turn count.
-  after(() => logUsage(userId, 'lesson_attempt'));
+  if (!(await reserveDailyLessonAttempt(userId))) {
+    return NextResponse.json(
+      { error: 'Daily practice limit reached - come back tomorrow!', code: 'daily_limit_reached' },
+      { status: 429 },
+    );
+  }
 
   // Speaking time, the metric that actually tracks fluency (ROADMAP.md P1.5b follow-on).
   // Logged beside the attempt rather than with the turn: like the attempt itself it is
@@ -350,6 +348,7 @@ export async function POST(request: Request) {
       mode,
       lessonId,
       feedback: persistedFeedback,
+      locale: normalizeLocale(pair.nativeLang),
       gamificationState: nextState,
     });
   });

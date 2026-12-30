@@ -59,6 +59,23 @@ describe('nextLessonInPath', () => {
   });
 });
 
+describe('nextLessonInPath with a level', () => {
+  it('starts at the level the learner is on, not at lesson 1', () => {
+    assert.equal(nextLessonInPath(ALL, new Set(), 'A2')?.id, 'a2-1');
+    assert.equal(nextLessonInPath(ALL, new Set(['a2-1']), 'A2')?.id, 'a2-2');
+  });
+
+  it('offers the easier lessons they skipped once nothing harder is left', () => {
+    assert.equal(nextLessonInPath(ALL, new Set(['a2-1', 'a2-2']), 'A2')?.id, 'a1-1');
+    assert.equal(nextLessonInPath(ALL, new Set(), 'C1')?.id, 'a1-1');
+  });
+
+  it('is null only when everything is done, and ignores a missing level', () => {
+    assert.equal(nextLessonInPath(ALL, new Set(ALL.map((l) => l.id)), 'A2'), null);
+    assert.equal(nextLessonInPath(ALL, new Set(), null)?.id, 'a1-1');
+  });
+});
+
 describe('buildLessonPath', () => {
   it('groups into level sections in input order, keeping lesson order', () => {
     const path = buildLessonPath(ALL, new Set(), 'a1-1');

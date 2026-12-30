@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import {
   SRS,
   buildErrorPatternFront,
   buildVocabFront,
   estimateReviewMinutes,
+  mixWarmup,
   nextSchedule,
   type SchedulableItem,
 } from '@/lib/srs';
@@ -142,6 +145,47 @@ describe('card fronts', () => {
     assert.equal(buildVocabFront({ gloss: 'the bill', note: 'restaurant' }), 'the bill (restaurant)');
   });
 
+  it('drops a note that contains the answer', () => {
+    const front = (term: string, gloss: string, note: string) => buildVocabFront({ term, gloss, note });
+    assert.equal(front('volver', 'att återvända', 'Voseo: vos volvés.'), 'att återvända');
+    assert.equal(front('mil', 'tusen', 'cinco mil = 5 000'), 'tusen');
+    assert.equal(front('I saw...', 'Vi a...', "'Saw' es el pasado de 'see'."), 'Vi a...');
+    // Accents are not a disguise.
+    assert.equal(front('guaraní', 'valutan', 'Plural: guaranies'), 'valutan');
+  });
+
+  it('keeps a note that only helps', () => {
+    assert.equal(
+      buildVocabFront({ term: 'la cuenta', gloss: 'notan', note: 'på restaurang' }),
+      'notan (på restaurang)',
+    );
+  });
+
+  it('never prints a whole answer word from a note, in any lesson that ships', () => {
+    const words = (text: string): string[] =>
+      text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/\p{L}{3,}/gu) ?? [];
+    const dir = join(process.cwd(), 'content', 'lessons');
+    type Lesson = { title: string; content: { vocab: { term: string; gloss: string; note?: string }[] } };
+    for (const file of readdirSync(dir)) {
+      for (const lesson of JSON.parse(readFileSync(join(dir, file), 'utf8')) as Lesson[]) {
+        for (const item of lesson.content.vocab) {
+          // The gloss alone may share a word with the answer (chipa is chipa); the note may not add one.
+          const added = words(buildVocabFront(item)).filter((w) => !words(item.gloss).includes(w));
+          const leaked = words(item.term).filter((w) => added.includes(w));
+          assert.deepEqual(leaked, [], `${file} "${lesson.title}": card for "${item.term}" shows it`);
+        }
+      }
+    }
+  });
+
+  it('writes the mistake card in the language the learner reads', () => {
+    const args = { description: 'x', exampleQuote: 'yo soy en casa' };
+    assert.match(buildErrorPatternFront({ ...args, locale: 'sv' }), /^Du sa: ”yo soy en casa”\. Säg det rätt/);
+    assert.match(buildErrorPatternFront({ ...args, locale: 'es' }), /^Dijiste: “yo soy en casa”\. Decilo bien/);
+    assert.match(buildErrorPatternFront(args), /^You said: /);
+    assert.match(buildErrorPatternFront({ description: 'x', exampleQuote: null, locale: 'sv' }), /^Säg en mening/);
+  });
+
   it('elicits the correction without giving it away', () => {
     const front = buildErrorPatternFront({
       description: 'ser/estar with locations',
@@ -160,5 +204,27 @@ describe('card fronts', () => {
   it('treats a whitespace-only quote as no quote', () => {
     const front = buildErrorPatternFront({ description: 'ser/estar', exampleQuote: '   ' });
     assert.match(front, /^Say a sentence that gets this right: /);
+  });
+});
+
+describe('mixWarmup', () => {
+  const mistakes = ['m1', 'm2', 'm3', 'm4'];
+  const words = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
+
+  it('leads with two of their own mistakes, then words', () => {
+    assert.deepEqual(mixWarmup(mistakes, words, 5), ['m1', 'm2', 'w1', 'w2', 'w3']);
+  });
+
+  it('lets either kind fill the round when the other runs out', () => {
+    assert.deepEqual(mixWarmup([], words, 5), ['w1', 'w2', 'w3', 'w4', 'w5']);
+    assert.deepEqual(mixWarmup(mistakes, ['w1'], 5), ['m1', 'm2', 'w1', 'm3', 'm4']);
+  });
+
+  it('never goes over the cap and never repeats a card', () => {
+    for (const cap of [0, 1, 2, 5, 20]) {
+      const mixed = mixWarmup(mistakes, words, cap);
+      assert.ok(mixed.length <= cap);
+      assert.equal(new Set(mixed).size, mixed.length);
+    }
   });
 });

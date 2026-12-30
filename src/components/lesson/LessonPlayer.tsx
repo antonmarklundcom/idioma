@@ -180,6 +180,7 @@ export function LessonPlayer({
   const messageForError = useCallback(
     (kind: ApiErrorKind, fallback: string) => {
       if (kind === 'rate_limited') return strings.rateLimited;
+      if (kind === 'busy') return strings.tutorBusy;
       if (kind === 'timeout') return strings.timedOut;
       if (kind === 'network') return strings.networkError;
       return fallback;
@@ -398,7 +399,7 @@ export function LessonPlayer({
       });
       if (!result.ok) {
         sound('error');
-        setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntAnalyze));
+        setErrorMessage(messageForError(result.kind, strings.couldntAnalyze));
         setStatus('error');
         return;
       }
@@ -491,7 +492,7 @@ export function LessonPlayer({
       method: 'POST',
     });
     if (!result.ok) {
-      setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntSaveProgress));
+      setErrorMessage(messageForError(result.kind, strings.couldntSaveProgress));
       setStatus('error');
       return;
     }
@@ -621,7 +622,7 @@ export function LessonPlayer({
 
   if (showVocab) {
     return (
-      <div className="flex w-full flex-1 flex-col gap-4 py-6">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-5 py-6 sm:px-6">
         <div className="flex flex-col gap-1">
           <h2 className="heading-section">{strings.vocabTitle}</h2>
           <p className="text-sm text-ink-muted">
@@ -690,7 +691,7 @@ export function LessonPlayer({
   // Everything is visible here on purpose: this is the model, not the test.
   if (showDialogue && dialogue) {
     return (
-      <div className="flex w-full flex-1 flex-col gap-4 py-6">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-5 py-6 sm:px-6">
         <div className="flex flex-col gap-1">
           <h2 className="heading-section">{strings.dialogueTitle}</h2>
           <p className="text-sm text-ink-muted">
@@ -835,7 +836,7 @@ export function LessonPlayer({
               playPromptAudio(exercise.index, () => setPlayingPrompt(null));
             }}
             aria-label={strings.hearPrompt}
-            className="shrink-0 text-xl"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center text-2xl"
           >
             {playingPrompt === exercise.index ? '…' : '🔊'}
           </button>
@@ -853,7 +854,7 @@ export function LessonPlayer({
           <button
             type="button"
             onClick={() => setPeeking(true)}
-            className="-my-1 cursor-pointer px-2 py-1 text-sm font-bold text-ink-muted"
+            className="min-h-11 cursor-pointer px-3 text-sm font-bold text-ink-muted underline"
           >
             {strings.peekAtTheLine}
           </button>

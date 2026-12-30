@@ -22,8 +22,8 @@
       "exercises": [
         {
           "type": "speak_prompt",
-          "prompt": "A friend hands you the guampa and asks '¿querés una ronda?'. Accept and thank them casually.",
-          "targetHints": ["dale, sí", "gracias (only if you mean to accept, not decline)"]
+          "prompt": "A friend hands you the guampa and asks '¿querés una ronda?'. Accept casually. Don't say 'gracias' now — your friend would think you are done.",
+          "targetHints": ["dale, sí", "¡qué rico!"]
         },
         {
           "type": "speak_prompt",

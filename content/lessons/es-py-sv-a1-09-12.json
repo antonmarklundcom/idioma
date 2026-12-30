@@ -21,7 +21,7 @@
         {
           "term": "Estoy mal",
           "gloss": "Jag mår dåligt / jag är dålig (just nu)",
-          "note": "ESTAR, inte ser. 'Soy mal' är fel — det skulle betyda att du är en dålig person."
+          "note": "ESTAR, inte ser. 'Soy mal' går inte att säga. 'Soy malo/a' betyder att du är en elak person."
         },
         {
           "term": "Tengo fiebre",
@@ -33,9 +33,9 @@
           "note": "Adjektivet böjs efter ditt kön: mareado (m) / mareada (f). Alltid med estar."
         },
         {
-          "term": "Estoy constipado/a",
-          "gloss": "Jag är förkyld (täppt näsa)",
-          "note": "Falsk vän — betyder INTE förstoppad. Det heter 'estoy estreñido/a'."
+          "term": "Estoy resfriado/a",
+          "gloss": "Jag är förkyld",
+          "note": "Böjs efter dig: resfriado (m) / resfriada (f). I spanska läroböcker står ofta 'constipado', men här kan det uppfattas som att du är förstoppad."
         },
         {
           "term": "Necesito una farmacia",
@@ -255,7 +255,7 @@
       "exercises": [
         {
           "type": "speak_prompt",
-          "prompt": "Bjud en vän på något i lördags och föreslå en specifik tid.",
+          "prompt": "Bjud en vän på något på lördag och föreslå en specifik tid.",
           "targetHints": [
             "¿qué hacés el sábado?",
             "¿te queda bien a las...?"
@@ -306,11 +306,11 @@
     "title": "¡Qué calor hace hoy!",
     "position": 12,
     "content": {
-      "intro": "Du lär dig prata om extrem hetta, plötsliga oväder och köldknäppar, och föreslå kläder eller ändrade planer. För er som kommer från ett kallt land är detta inte bara kallprat: paraguayansk hetta mitt på dagen kan vara farlig, särskilt för äldre besökare som inte är vana vid den. Drick vatten regelbundet, undvik direkt sol mitt på dagen, och ta värmen på allvar. Grammatikfällan: svenskans V2-ordföljd vill vända om subjekt och verb efter en tidsangivelse ('Idag är det varmt' → 'Idag är...'). På spanska behålls den vanliga ordningen: 'Hoy hace calor', inte en omkastning som spegling av svenskan.",
+      "intro": "Du lär dig prata om extrem hetta, plötsliga oväder och köldknäppar, och föreslå kläder eller ändrade planer. För er som kommer från ett kallt land är detta inte bara kallprat: paraguayansk hetta mitt på dagen kan vara farlig, särskilt för äldre besökare som inte är vana vid den. Drick vatten regelbundet, undvik direkt sol mitt på dagen, och ta värmen på allvar. Grammatikfällan: svenskans V2-ordföljd vänder om subjekt och verb efter en tidsangivelse ('i dag stannar vi hemma'). På spanska behövs ingen omkastning: 'hoy nosotros nos quedamos en casa', eller ännu vanligare utan 'nosotros'.",
       "vocab": [
         {
           "term": "Hace un calor de locos",
-          "gloss": "Det är sinnessjukt varmt",
+          "gloss": "Det är galet varmt",
           "note": "Vardagligt förstärkningsuttryck — mycket starkare än vanligt 'hace calor'."
         },
         {
@@ -356,7 +356,7 @@
       "exercises": [
         {
           "type": "speak_prompt",
-          "prompt": "Beskriv dagens väder för en vän som precis vaknat. Håll ordningen 'Hoy hace...', vänd inte om subjekt och verb som på svenska.",
+          "prompt": "Beskriv dagens väder för en vän som precis vaknat. Börja gärna med 'Hoy hace...'.",
           "targetHints": [
             "hace un calor de locos",
             "está nublado"
@@ -381,7 +381,7 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "Du och en vän hade planerat att träffas utomhus i lördags, men ett oväder är på väg. Föreslå att ändra planen på grund av vädret.",
+          "prompt": "Du och en vän hade planerat att träffas utomhus på lördag, men ett oväder är på väg. Föreslå att ändra planen på grund av vädret.",
           "targetHints": [
             "tormenta de verano",
             "no puedo porque...",

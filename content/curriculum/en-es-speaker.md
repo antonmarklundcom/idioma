@@ -38,7 +38,7 @@ input (§11.3), and it shows up in three places:
 ## Why it mirrors the Spanish map
 
 Positions 1–12 cover the same situations as `es-PY-en-speaker.md`, in nearly the same order.
-That is deliberate and worth keeping through any future edit: **the two beta users are learning
+That is deliberate and worth keeping through any future edit: **two of the learners are learning
 opposite directions of the same curriculum.** When she is on lesson 4 and he is on lesson 4,
 they have just studied the same situation from opposite sides and can practice it together —
 which is the single cheapest source of speaking practice either of them will ever have, and it

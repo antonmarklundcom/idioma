@@ -8,6 +8,7 @@ import {
   TEXT_ANSWER_MAX_CHARS,
   lessonAttemptRequestSchema,
   lessonImportItemSchema,
+  onboardingSchema,
   reviewGradeRequestSchema,
   sessionEndRequestSchema,
   speakingTimeRequestSchema,
@@ -119,6 +120,21 @@ describe('lessonAttemptRequestSchema — lesson and mode fields', () => {
       assert.equal(lessonAttemptRequestSchema.safeParse({ text: 'hola', mode }).success, true, mode);
     }
     assert.equal(lessonAttemptRequestSchema.safeParse({ text: 'hola', mode: 'premium' }).success, false);
+  });
+});
+
+describe('onboardingSchema — time zone', () => {
+  const body = {
+    languagePairId: UUID,
+    level: 'A1',
+    coachingProfile: 'confidence_first',
+    focusSkills: ['listening'],
+  };
+
+  it('accepts a real time zone and refuses one that would break every page', () => {
+    assert.equal(onboardingSchema.safeParse({ ...body, timezone: 'America/Asuncion' }).success, true);
+    assert.equal(onboardingSchema.safeParse({ ...body, timezone: 'UTC' }).success, true);
+    assert.equal(onboardingSchema.safeParse({ ...body, timezone: 'Nowhere/Land' }).success, false);
   });
 });
 

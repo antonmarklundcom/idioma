@@ -4,6 +4,7 @@ import { getOrCreateSession } from '@/lib/sessions';
 import { recordErrorPatterns } from '@/lib/errorPatterns';
 import { persistTurnStats } from '@/lib/gamification';
 import type { TurnStatsWrite } from '@/lib/gamification';
+import type { Locale } from '@/lib/i18n';
 import type { FeedbackResult } from '@/lib/zodSchemas';
 
 /**
@@ -38,6 +39,8 @@ export async function persistTurn(args: {
   mode: PracticeMode;
   lessonId?: string;
   feedback: FeedbackResult;
+  /** The learner's own language, for review cards built from this turn's mistakes. */
+  locale?: Locale;
   gamificationState: TurnStatsWrite;
 }): Promise<void> {
   const step = async (name: string, run: () => Promise<unknown>) => {
@@ -84,6 +87,7 @@ export async function persistTurn(args: {
         userId: args.userId,
         languagePairId: args.languagePairId,
         errors: args.feedback.errors,
+        locale: args.locale,
       }),
     );
   }

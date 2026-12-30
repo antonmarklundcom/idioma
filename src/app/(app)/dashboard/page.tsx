@@ -3,13 +3,14 @@ import { auth } from '@/lib/auth';
 import { getProgressData, getWeeklyRecap } from '@/lib/progress';
 import { getPartnerStreak, getUserStatsSummary } from '@/lib/gamification';
 import {
+  formatTopic,
   getCompletedLessonIds,
   getLessonForPair,
   getLessonsForPair,
   nextLessonInPath,
 } from '@/lib/lessons';
 import { getUserLocale } from '@/lib/getUserLocale';
-import { TODAY_REVIEW_CAP, estimateTodayMinutes, todaySessionShape } from '@/lib/today';
+import { TODAY_LISTEN_ITEMS, TODAY_REVIEW_CAP, estimateTodayMinutes, todaySessionShape } from '@/lib/today';
 import { t } from '@/lib/i18n';
 import { estimateReviewMinutes } from '@/lib/srs';
 import { ErrorPatternList } from '@/components/dashboard/ErrorPatternList';
@@ -38,18 +39,18 @@ export default async function DashboardPage() {
   const locale = session?.user ? await getUserLocale(session.user.id) : 'en';
   const strings = t(locale);
 
+  const [pairLessons, completedLessons] =
+    session?.user && session.user.languagePairId
+      ? await Promise.all([
+          getLessonsForPair(session.user.languagePairId),
+          getCompletedLessonIds(session.user.id),
+        ])
+      : [[], new Set<string>()];
+
   // ROADMAP.md P0.1: the same "Next up" pointer /lesson highlights, so the two
   // pages never disagree about where the learner left off. Derived at read time
   // from finished lesson sessions - no new table, no stored cursor.
-  const nextLesson =
-    session?.user && session.user.languagePairId
-      ? nextLessonInPath(
-          ...(await Promise.all([
-            getLessonsForPair(session.user.languagePairId),
-            getCompletedLessonIds(session.user.id),
-          ])),
-        )
-      : null;
+  const nextLesson = nextLessonInPath(pairLessons, completedLessons, session?.user?.level);
 
   // ROADMAP.md P0.4: the button advertises the length of the session /today
   // actually builds, from the same inputs - the review count capped the same way,
@@ -63,6 +64,7 @@ export default async function DashboardPage() {
     todaySessionShape(
       Math.min(data?.dueReviewCount ?? 0, TODAY_REVIEW_CAP),
       nextLessonRow?.content ?? null,
+      pairLessons.some((lesson) => completedLessons.has(lesson.id)) ? TODAY_LISTEN_ITEMS : 0,
     ),
   );
 
@@ -97,7 +99,7 @@ export default async function DashboardPage() {
             </span>
             <span className="text-xl font-extrabold text-ink">{nextLesson.title}</span>
             <span className="text-xs font-semibold text-ink-muted">
-              {nextLesson.level} · {nextLesson.topic}
+              {nextLesson.level} · {formatTopic(nextLesson.topic, locale)}
             </span>
           </span>
           <span aria-hidden="true" className="text-2xl text-brand-600 dark:text-brand-300">
@@ -141,17 +143,30 @@ export default async function DashboardPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="heading-section">{strings.dashboard.recurringMistakes}</h2>
-        <ErrorPatternList patterns={data?.errorPatterns ?? []} locale={locale} />
+        {(data?.errorPatterns.length ?? 0) > 0 && (
+          <Link href="/review/problems" className="btn-secondary self-start">
+            {strings.insights.practiceThese}
+          </Link>
+        )}
+        <ErrorPatternList
+          patterns={data?.errorPatterns ?? []}
+          locale={locale}
+          timezone={session?.user?.timezone}
+        />
       </section>
 
       <section className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           <h2 className="heading-section">{strings.dashboard.practiceHistory}</h2>
-          <Link href="/history" className="text-sm font-bold text-brand-600 dark:text-brand-300">
+          <Link href="/history" className="min-h-11 content-center text-sm font-bold text-brand-600 dark:text-brand-300">
             {strings.nav.history} →
           </Link>
         </div>
-        <SessionHistory sessions={data?.sessions ?? []} locale={locale} />
+        <SessionHistory
+          sessions={data?.sessions ?? []}
+          locale={locale}
+          timezone={session?.user?.timezone}
+        />
       </section>
     </div>
   );

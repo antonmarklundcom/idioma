@@ -59,13 +59,13 @@ export default async function LessonDetailPage({
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 py-8 sm:px-6 sm:py-10">
       <div>
         <p className="text-xs font-extrabold tracking-wide text-brand-600 uppercase dark:text-brand-300">
-          {lesson.level} · {formatTopic(lesson.topic)}
+          {lesson.level} · {formatTopic(lesson.topic, locale)}
         </p>
         <h1 className="heading-page mt-1">{lesson.title}</h1>
         <p className="mt-2 text-ink">{lead}</p>
         {rest && (
           <details className="mt-2">
-            <summary className="cursor-pointer text-sm font-bold text-brand-600 dark:text-brand-300">
+            <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-brand-600 dark:text-brand-300">
               {strings.whyTricky}
             </summary>
             <p className="mt-2 text-sm text-ink-muted">{rest}</p>
@@ -76,6 +76,7 @@ export default async function LessonDetailPage({
       {/* The vocab list used to sit here as a static wall above the recorder. It is now
           the player's first STEP instead (ROADMAP.md P1.5) - same words, but audible,
           and the exercises don't start until the learner says they are ready. */}
+      <div className="-mx-5 flex flex-1 flex-col sm:-mx-6">
       <LessonPlayer
         coachingProfile={session.user.coachingProfile ?? null}
         initialPrompt={initialPrompt}
@@ -86,6 +87,7 @@ export default async function LessonDetailPage({
         nextLesson={nextLesson && { id: nextLesson.id, title: nextLesson.title }}
         locale={locale}
       />
+      </div>
     </div>
   );
 }

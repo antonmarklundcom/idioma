@@ -149,7 +149,7 @@ export function ShadowRun({
         <button
           type="button"
           onClick={exitRun}
-          className="-my-1 cursor-pointer px-2 py-1 text-sm font-bold text-ink-muted"
+          className="min-h-11 cursor-pointer px-3 text-sm font-bold text-ink-muted underline"
         >
           {strings.exit}
         </button>
@@ -219,7 +219,7 @@ export function ShadowRun({
           <button
             type="button"
             onClick={() => goTo(index)}
-            className="-my-1 cursor-pointer px-2 py-1 text-sm font-bold text-ink-muted"
+            className="min-h-11 cursor-pointer px-3 text-sm font-bold text-ink-muted underline"
           >
             {strings.tryAgain}
           </button>

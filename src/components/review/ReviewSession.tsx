@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { UtteranceRecorder } from '@/components/recorder/UtteranceRecorder';
 import { blobToBase64 } from '@/components/recorder/blobToBase64';
 import { useSessionEndBeacon } from '@/components/practice/useSessionEndBeacon';
@@ -27,10 +28,11 @@ import { t, type Locale } from '@/lib/i18n';
  * card-and-grade flow rather than a conversation that chains follow-up questions.
  */
 export function ReviewSession({
-  cards,
+  cards: dueCards,
   coachingProfile,
   locale,
   onFinished,
+  showHeading = false,
 }: {
   cards: ReviewCard[];
   coachingProfile: CoachingProfile | null;
@@ -41,9 +43,14 @@ export function ReviewSession({
    * rendering its own "round complete" screen; grading is unchanged either way.
    */
   onFinished?: (xpEarned: number) => void;
+  /** /review on its own: page title, count, and what to do when nothing is due. */
+  showHeading?: boolean;
 }) {
   const strings = t(locale).reviewSession;
   const router = useRouter();
+  // Frozen for the round. Every grade refreshes the page, which re-reads what is due and
+  // drops the card just answered - so reading the prop live skipped every other card.
+  const [cards] = useState(dueCards);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<LessonAttemptResponse | null>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'grading' | 'error'>('idle');
@@ -68,6 +75,7 @@ export function ReviewSession({
   const messageForError = useCallback(
     (kind: ApiErrorKind, fallback: string) => {
       if (kind === 'rate_limited') return strings.rateLimited;
+      if (kind === 'busy') return strings.tutorBusy;
       if (kind === 'timeout') return strings.timedOut;
       if (kind === 'network') return strings.networkError;
       return fallback;
@@ -89,7 +97,7 @@ export function ReviewSession({
       });
       if (!result.ok) {
         sound('error');
-        setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntCheckAnswer));
+        setErrorMessage(messageForError(result.kind, strings.couldntCheckAnswer));
         setStatus('error');
         return;
       }
@@ -127,8 +135,7 @@ export function ReviewSession({
           body: JSON.stringify({ itemId: card.id, outcome }),
         });
         if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
-          setErrorMessage(data.error ?? strings.couldntSaveGrade);
+          setErrorMessage(strings.couldntSaveGrade);
           setStatus('error');
           return;
         }
@@ -158,6 +165,24 @@ export function ReviewSession({
     [card, cards.length, index, router, strings, xpEarned, onFinished],
   );
 
+  if (cards.length === 0) {
+    const review = t(locale).review;
+    return (
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-5 px-5 py-10 sm:px-6">
+        <h1 className="heading-page">{review.title}</h1>
+        <EmptyState emoji="🌤️" className="w-full">
+          {review.emptyState}
+        </EmptyState>
+        <Link href="/listen" className="btn-primary">
+          {t(locale).listen.open}
+        </Link>
+        <Link href="/lesson" className="btn-secondary">
+          {review.goToLessons}
+        </Link>
+      </div>
+    );
+  }
+
   if (done || !card) {
     return (
       <div className="flex flex-1 flex-col items-center gap-4 px-5 py-10 sm:px-6">
@@ -167,8 +192,14 @@ export function ReviewSession({
         <p className="text-xl font-extrabold text-ink">{strings.roundComplete}</p>
         <p className="text-sm text-ink-muted">{strings.roundSummary(gradedCount, xpEarned)}</p>
         <div className="flex flex-col items-center gap-2">
-          <Link href="/review" className="btn-primary">
+          {/* A full page load: a client-side link to the page we are on would keep this
+              round's state, and the learner would be shown the finish screen again. */}
+          { }
+          <a href="/review" className="btn-primary">
             {strings.anotherRound}
+          </a>
+          <Link href="/listen" className="btn-secondary">
+            {t(locale).listen.open}
           </Link>
           <Link href="/dashboard" className="btn-secondary btn-sm">
             {strings.backToDashboard}
@@ -182,6 +213,14 @@ export function ReviewSession({
 
   return (
     <div className="flex flex-1 flex-col items-center gap-6 px-5 py-8 sm:px-6 sm:py-10">
+      {showHeading && (
+        <div className="w-full max-w-lg">
+          <h1 className="heading-page">{t(locale).review.title}</h1>
+          <p className="mt-1 text-base text-ink-muted">
+            {t(locale).review.itemsDue(cards.length)}
+          </p>
+        </div>
+      )}
       <div className="flex w-full max-w-lg items-center justify-between text-xs font-bold tracking-wide text-ink-muted uppercase">
         <span>{strings.cardOf(index + 1, cards.length)}</span>
         <span>{t(locale).gamification.xpAwarded(xpEarned)}</span>
@@ -216,7 +255,7 @@ export function ReviewSession({
               <button
                 type="button"
                 onClick={() => setTyping(false)}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted"
               >
                 {strings.useMicInstead}
               </button>
@@ -244,7 +283,7 @@ export function ReviewSession({
               <button
                 type="button"
                 onClick={() => setTyping(true)}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline"
               >
                 {strings.typeInstead}
               </button>
@@ -255,7 +294,7 @@ export function ReviewSession({
                   setRevealed(true);
                   setFeedback(null);
                 }}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline disabled:opacity-50"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline disabled:opacity-50"
               >
                 {strings.dontKnow}
               </button>

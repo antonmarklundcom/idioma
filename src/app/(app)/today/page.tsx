@@ -2,7 +2,8 @@ import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { getUserStatsSummary } from '@/lib/gamification';
 import { getUserLocale } from '@/lib/getUserLocale';
-import { FREE_PRACTICE_LESSON_CONTEXT } from '@/lib/gemini/prompts';
+import { t } from '@/lib/i18n';
+import { getListenItems } from '@/lib/listening';
 import {
   getCompletedLessonIds,
   getLessonForPair,
@@ -12,8 +13,9 @@ import {
   toPlayerDialogue,
   toPlayerExercises,
 } from '@/lib/lessons';
-import { getDueReviewItems } from '@/lib/srs';
+import { getWarmupItems } from '@/lib/srs';
 import {
+  TODAY_LISTEN_ITEMS,
   TODAY_REVIEW_CAP,
   buildTodaySteps,
   estimateTodayMinutes,
@@ -32,7 +34,7 @@ export default async function TodayPage() {
   if (!session.user.languagePairId) redirect('/onboarding');
 
   const [due, lessons, completed, stats, locale] = await Promise.all([
-    getDueReviewItems({
+    getWarmupItems({
       userId: session.user.id,
       languagePairId: session.user.languagePairId,
       limit: TODAY_REVIEW_CAP,
@@ -43,8 +45,15 @@ export default async function TodayPage() {
     getUserLocale(session.user.id),
   ]);
 
-  const nextUp = nextLessonInPath(lessons, completed);
-  const lessonRow = nextUp ? await getLessonForPair(nextUp.id, session.user.languagePairId) : null;
+  const nextUp = nextLessonInPath(lessons, completed, session.user.level);
+  const [lessonRow, listenItems] = await Promise.all([
+    nextUp ? getLessonForPair(nextUp.id, session.user.languagePairId) : null,
+    getListenItems(
+      completed,
+      lessons.map((lesson) => lesson.id),
+      TODAY_LISTEN_ITEMS,
+    ),
+  ]);
   const exercises = lessonRow ? toPlayerExercises(lessonRow.content) : [];
 
   const cards: ReviewCard[] = due.map((item) => ({
@@ -54,7 +63,11 @@ export default async function TodayPage() {
     back: item.back,
   }));
 
-  const shape = todaySessionShape(cards.length, lessonRow?.content ?? null);
+  const shape = todaySessionShape(
+    cards.length,
+    lessonRow?.content ?? null,
+    listenItems.length,
+  );
   const steps = buildTodaySteps(shape);
 
   return (
@@ -71,6 +84,7 @@ export default async function TodayPage() {
         minutes={estimateTodayMinutes(shape)}
         steps={steps}
         cards={cards}
+        listenItems={listenItems}
         lesson={
           lessonRow && exercises.length > 0
             ? {
@@ -86,7 +100,7 @@ export default async function TodayPage() {
               }
             : null
         }
-        freePracticePrompt={FREE_PRACTICE_LESSON_CONTEXT}
+        freePracticePrompt={t(locale).lessonPlayer.freePracticePrompt}
         coachingProfile={session.user.coachingProfile ?? null}
         currentStreak={stats.currentStreak}
         locale={locale}

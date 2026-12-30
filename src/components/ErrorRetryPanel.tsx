@@ -16,7 +16,12 @@ export function ErrorRetryPanel({
   reset: () => void;
 }) {
   const [locale] = useState<Locale>(() =>
-    typeof navigator === 'undefined' ? 'en' : normalizeLocale(navigator.language),
+    typeof document === 'undefined'
+      ? 'en'
+      : // <html lang> is the learner's own setting once a page has rendered (HtmlLang).
+        normalizeLocale(
+          document.documentElement.lang !== 'en' ? document.documentElement.lang : navigator.language,
+        ),
   );
 
   useEffect(() => {

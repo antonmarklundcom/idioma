@@ -39,9 +39,14 @@ describe('pickPreselectedLanguagePairId', () => {
     assert.equal(pickPreselectedLanguagePairId(pairs, 'sv-SE,sv;q=0.9'), 'sv-pair');
   });
 
-  it('leaves the default alone (null) for any other browser language', () => {
-    assert.equal(pickPreselectedLanguagePairId(pairs, 'en-US,en;q=0.9'), null);
-    assert.equal(pickPreselectedLanguagePairId(pairs, 'es-PY'), null);
+  it('preselects the pair explained in whatever language the phone is set to', () => {
+    assert.equal(pickPreselectedLanguagePairId(pairs, 'en-US,en;q=0.9'), 'es-pair');
+    assert.equal(pickPreselectedLanguagePairId(pairs, 'es-PY'), 'en-pair');
+    assert.equal(pickPreselectedLanguagePairId(pairs, 'es-ES,es;q=0.9'), 'en-pair');
+  });
+
+  it('leaves the default alone (null) for a language no pair is explained in', () => {
+    assert.equal(pickPreselectedLanguagePairId(pairs, 'de-DE,de;q=0.9'), null);
   });
 
   it('leaves the default alone when no sv-native pair exists', () => {

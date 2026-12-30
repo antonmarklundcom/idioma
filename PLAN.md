@@ -2,6 +2,15 @@
 
 **Authored by Fable 5 (planning/architecture model) for handoff to Opus 5.**
 
+> **Read this first (December 2026).** This is the original build plan and is kept as history. Where
+> it disagrees with the list below, the list is right. The current state is in [STATUS.md](./STATUS.md).
+>
+> - **For a family of four, by invitation**, not two beta users: three language paths, one of them in Swedish.
+> - **It runs on Vercel**, not Hostinger (docs/HOSTING.md).
+> - **An empty invite list lets nobody new in**, and the list is checked on every request (`src/lib/owner.ts`).
+> - **Conversation is open to everyone invited**; `users.tier` gates nothing today (§15.3).
+> - **All 96 lessons are written**; nothing in §9 Q5 is waiting for content.
+
 **Status: v6 (August 2026). ALL build phases are merged to `main`: 1 through 8, including 4B,
 4C, 5, 5B, 6, 7 and 7B, plus the §16 defect fixes, the §6.5 admin usage page, the §14.4
 model/provider switcher, and the Swedish (`sv`) language pair. Everything except Phase 4C is
@@ -47,7 +56,7 @@ unchanged from v2/v3 apart from the model IDs in §0. Builders: read §11–§16
 any phase — they modify the schema (§3.3), prompt assembly (§4.1), and the phase list (§8).**
 
 **Business scope (re-confirmed by owner, July 2026): personal beta only.** Idioma serves
-exactly two beta users at $0/month. There is NO revenue model, no pricing, no public signup,
+one family by invitation, at close to $0/month (it began as two beta users). There is NO revenue model, no pricing, no public signup,
 and none is planned in this build. "Launch" means both users practicing daily on their phones
 without the owner touching a terminal (Phase 8 acceptance). Do not add billing, multi-tenancy,
 or marketing surface area.
@@ -136,10 +145,11 @@ abstraction or SRS spec, §13–§14 here are the reference, not the other way a
 
 ## 0. Project summary and hard constraints
 
-A language-learning PWA for exactly two beta users:
+A language-learning PWA for one family:
 
-- The owner: English speaker learning **Paraguayan-flavored Spanish** (voseo, local vocabulary).
-- His partner: Paraguayan Spanish speaker learning **English**.
+- An English speaker learning **Paraguayan-flavored Spanish** (voseo, local vocabulary).
+- A Paraguayan Spanish speaker learning **English**.
+- Two older Swedish speakers learning **Paraguayan Spanish** for visits, with everything else in Swedish.
 
 A **Guaraní** section is planned later but OUT OF SCOPE. The architecture must allow adding it as
 **one new row in the `language_pairs` table + new lesson content only** — zero code changes.

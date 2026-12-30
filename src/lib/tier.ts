@@ -17,15 +17,12 @@ import type { PracticeMode, UserTier } from '@/lib/db/schema';
  */
 
 /**
- * Modes that cost enough per turn to be worth gating. `lesson` and `review` are the
- * $0 core product and are never gated — gating them would gate the app itself.
- *
- * `live` is here because it is the mode that grows into the §4.2 real-time upgrade.
- * As shipped it is the $0 turn-based loop (§4.3) and costs the same as a lesson turn,
- * so both beta users sit on 'premium' (§15.3) and nobody notices the gate; it exists
- * so that turning path C on is a per-user decision instead of a global one.
+ * Modes that cost enough per turn to be worth gating. Empty today, on purpose: `live` is
+ * still the turn-based loop (§4.3) and costs the same as a lesson turn. It used to be
+ * listed here, which locked every newly invited family member out of conversation until
+ * somebody edited their row by hand. Add the REAL-TIME mode here when it exists.
  */
-const PREMIUM_MODES: ReadonlySet<PracticeMode> = new Set<PracticeMode>(['live']);
+const PREMIUM_MODES: ReadonlySet<PracticeMode> = new Set<PracticeMode>();
 
 /** True when the mode is reachable on this tier. Any future live-token route calls this too. */
 export function tierAllowsMode(tier: UserTier, mode: PracticeMode): boolean {

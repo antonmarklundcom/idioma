@@ -18,13 +18,13 @@ export type LanguagePairForPreselect = { id: string; nativeLang: string };
 
 /**
  * The pair to preselect, or null to leave the form's own default (the first pair)
- * alone. Only acts on Swedish - every other browser language already gets a
- * reasonable default from the pair list order.
+ * alone: the one explained in the language the phone is set to.
  */
 export function pickPreselectedLanguagePairId(
   pairs: LanguagePairForPreselect[],
   acceptLanguage: string | null,
 ): string | null {
-  if (preferredLanguageFromAcceptLanguage(acceptLanguage) !== 'sv') return null;
-  return pairs.find((pair) => pair.nativeLang === 'sv')?.id ?? null;
+  const preferred = preferredLanguageFromAcceptLanguage(acceptLanguage);
+  if (!preferred) return null;
+  return pairs.find((pair) => pair.nativeLang.split('-')[0].toLowerCase() === preferred)?.id ?? null;
 }

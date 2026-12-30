@@ -9,6 +9,7 @@ import type { CefrLevel, CoachingProfile } from '@/lib/db/schema';
 
 type LanguagePairOption = {
   id: string;
+  code: string;
   displayName: string;
   targetLang: string;
 };
@@ -96,8 +97,7 @@ export function SettingsForm({
         }),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error ?? onboarding.genericError);
+        setError(onboarding.genericError);
         return;
       }
       setSaved(true);
@@ -120,6 +120,7 @@ export function SettingsForm({
             <label key={pair.id} className="option-card items-center">
               <input
                 type="radio"
+                className="size-5 shrink-0"
                 name="languagePairId"
                 value={pair.id}
                 checked={languagePairId === pair.id}
@@ -129,7 +130,7 @@ export function SettingsForm({
                 }}
               />
               <span aria-hidden="true">{flagForLanguage(pair.targetLang)}</span>
-              <span className="font-semibold text-ink">{pair.displayName}</span>
+              <span className="font-semibold text-ink">{strings.pairNames[pair.code] ?? pair.displayName}</span>
             </label>
           ))}
         </div>
@@ -162,7 +163,7 @@ export function SettingsForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'confidence_first'}
             onChange={() => {
               setSaved(false);
@@ -178,7 +179,7 @@ export function SettingsForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'accuracy_focus'}
             onChange={() => {
               setSaved(false);

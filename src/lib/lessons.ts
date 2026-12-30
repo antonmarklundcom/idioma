@@ -5,6 +5,7 @@ import {
   languagePairs,
   lessonContent,
   practiceSessions,
+  reviewItems,
   utterances,
   type CefrLevel,
 } from '@/lib/db/schema';
@@ -43,11 +44,31 @@ export async function getLessonsForPair(
 }
 
 /**
- * Lessons this user has finished at least once. "Completed" = a lesson-mode
- * practice session with `ended_at` set, which only the completion route and the
- * leave/idle close paths write - close enough for ordering the learning path,
- * and it needs no new table. Powers the "Next up" pointer on /lesson and the
- * dashboard's continue card.
+ * Proof that a lesson was FINISHED rather than merely left. `ended_at` alone cannot say:
+ * the leave beacon and the idle sweep stamp it too, so walking out after one exercise
+ * used to mark the lesson done and move the path past it. Only the completion route
+ * queues a lesson's words (source_ref = '<lesson id>#<n>'), so those rows are the
+ * evidence - and because they already existed, older progress is read correctly too.
+ * A lesson without words has nothing to queue and falls back to the ended session.
+ */
+const finishedForReal = sql<boolean>`(
+  exists (
+    select 1 from ${reviewItems}
+    where ${reviewItems.userId} = ${practiceSessions.userId}
+      and ${reviewItems.kind} = 'vocab'
+      and ${reviewItems.sourceRef} like ${practiceSessions.lessonId}::text || '#%'
+  )
+  or not exists (
+    select 1 from ${lessonContent}
+    where ${lessonContent.id} = ${practiceSessions.lessonId}
+      and jsonb_typeof(${lessonContent.content}->'vocab') = 'array'
+      and jsonb_array_length(${lessonContent.content}->'vocab') > 0
+  )
+)`;
+
+/**
+ * Lessons this user has finished at least once. Powers the "Next up" pointer on
+ * /lesson, /today and the dashboard's continue card.
  */
 export async function getCompletedLessonIds(userId: string): Promise<Set<string>> {
   const rows = await db
@@ -59,21 +80,29 @@ export async function getCompletedLessonIds(userId: string): Promise<Set<string>
         eq(practiceSessions.mode, 'lesson'),
         isNotNull(practiceSessions.lessonId),
         isNotNull(practiceSessions.endedAt),
+        finishedForReal,
       ),
     );
   return new Set(rows.flatMap((r) => (r.lessonId ? [r.lessonId] : [])));
 }
 
+const LEVEL_ORDER: readonly CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
 /**
- * The learning path's "start here" pointer: the first lesson (in the same
- * level → position → title order the browser lists them in) the user hasn't
- * completed yet. Null when there are no lessons or everything is done.
+ * The learning path's "start here" pointer: the first unfinished lesson at the
+ * learner's own level or above, in level → position → title order. Someone who chose B1
+ * (or was placed there) must not be sent to lesson 1. When nothing is left from their
+ * level upwards, the easier lessons they skipped are offered instead. Null when there
+ * are no lessons or everything is done.
  */
 export function nextLessonInPath(
   lessons: LessonSummary[],
   completed: Set<string>,
+  level?: CefrLevel | null,
 ): LessonSummary | null {
-  return lessons.find((lesson) => !completed.has(lesson.id)) ?? null;
+  const open = lessons.filter((lesson) => !completed.has(lesson.id));
+  const from = level ? LEVEL_ORDER.indexOf(level) : 0;
+  return open.find((lesson) => LEVEL_ORDER.indexOf(lesson.level) >= from) ?? open[0] ?? null;
 }
 
 /**
@@ -150,8 +179,8 @@ export function buildLessonPath(
 ): LessonPathLevel[] {
   const levels: LessonPathLevel[] = [];
 
-  // Anything uncompleted that is not the pointer necessarily sits after it -
-  // the pointer is the FIRST uncompleted lesson - so it dims as "later".
+  // Everything unfinished that is not the pointer dims, including easier lessons a
+  // learner skipped by starting at a higher level: still open, just not what is next.
   for (const lesson of lessons) {
     const state: LessonPathState = completed.has(lesson.id)
       ? 'done'
@@ -175,19 +204,7 @@ export function buildLessonPath(
   return levels;
 }
 
-/**
- * Topics are owner-authored slugs ('asking-directions', 'basic-health') because
- * they are also filter keys in the URL. They were being rendered raw, which put
- * 42 hyphenated database identifiers on the screen where a learner expected
- * lessons - the single most confusing thing on the page. Sentence case, not Title
- * Case: "Banking and bills" reads like a topic, "Banking And Bills" reads like a
- * spreadsheet column.
- */
-export function formatTopic(topic: string): string {
-  const words = topic.replace(/[-_]+/g, ' ').trim();
-  if (words.length === 0) return topic;
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
+export { formatTopic } from '@/lib/topicLabels';
 
 // Distinct topics for a pair, used to populate the browser's topic filter.
 export async function getTopicsForPair(languagePairId: string): Promise<string[]> {
@@ -597,7 +614,7 @@ export async function getAllLessonsForAdmin(): Promise<AdminLessonSummary[]> {
 /** One `practice_sessions` row plus how its spoken turns went. */
 export type LessonSessionSummary = {
   lessonId: string;
-  /** NULL while the session is open: practised but not finished. */
+  /** NULL until the lesson was really finished - see `finishedForReal`. */
   endedAt: Date | null;
   utteranceCount: number;
   minorErrors: number;
@@ -692,6 +709,7 @@ export async function getLessonSessionSummaries(userId: string): Promise<LessonS
     .select({
       lessonId: practiceSessions.lessonId,
       endedAt: practiceSessions.endedAt,
+      finished: finishedForReal,
       utteranceCount: sql<number>`count(${utterances.id})`,
       minorErrors: severityCount("'minor'"),
       seriousErrors: severityCount("'moderate', 'major'"),
@@ -717,7 +735,7 @@ export async function getLessonSessionSummaries(userId: string): Promise<LessonS
       ? [
           {
             lessonId: row.lessonId,
-            endedAt: row.endedAt,
+            endedAt: row.finished ? row.endedAt : null,
             utteranceCount: Number(row.utteranceCount),
             minorErrors: Number(row.minorErrors),
             seriousErrors: Number(row.seriousErrors),

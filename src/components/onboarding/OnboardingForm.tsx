@@ -3,32 +3,40 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { focusSkillValues, PROFILE_FACT_MAX_CHARS } from '@/lib/zodSchemas';
-import { t, type Locale } from '@/lib/i18n';
+import { normalizeLocale, t, type Locale } from '@/lib/i18n';
+import { HtmlLang } from '@/components/ui/HtmlLang';
 
 type LanguagePairOption = {
   id: string;
   code: string;
   displayName: string;
+  nativeLang: string;
 };
 
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 
 export function OnboardingForm({
   languagePairs,
-  locale,
+  initialLocale,
   preselectedLanguagePairId,
 }: {
   languagePairs: LanguagePairOption[];
-  locale: Locale;
-  /** ROADMAP.md P3.13: the sv-native pair, when the browser's Accept-Language said
-   * Swedish - overrides the plain "first pair in the list" default. */
+  /** The phone's language, used until the learner touches the language choice. */
+  initialLocale: Locale;
+  /** ROADMAP.md P3.13: the pair explained in the phone's own language. */
   preselectedLanguagePairId?: string | null;
 }) {
-  const strings = t(locale).onboarding;
   const router = useRouter();
   const [languagePairId, setLanguagePairId] = useState(
     preselectedLanguagePairId ?? languagePairs[0]?.id ?? '',
   );
+  // From the first tap on a pair the form speaks the language that pair is explained
+  // in: someone picking "explained in Swedish" is telling us what they read.
+  const [pairTouched, setPairTouched] = useState(false);
+  const chosenPair = languagePairs.find((pair) => pair.id === languagePairId);
+  const locale = pairTouched && chosenPair ? normalizeLocale(chosenPair.nativeLang) : initialLocale;
+  const dictionary = t(locale);
+  const strings = dictionary.onboarding;
   const [level, setLevel] = useState<(typeof CEFR_LEVELS)[number]>('A1');
   // "What level are you?" is a question almost nobody can answer about themselves.
   // The chips stay for the people who can; everyone else can talk for two minutes
@@ -88,21 +96,27 @@ export function OnboardingForm({
         }),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error ?? strings.genericError);
+        setError(strings.genericError);
         return;
       }
       // ROADMAP.md P3.13: a short "how a session works" interstitial between
       // onboarding and the first real screen, instead of dropping straight into it.
       router.push(`/onboarding/welcome?next=${encodeURIComponent(takePlacement ? '/placement' : '/today')}`);
       router.refresh();
+    } catch {
+      setError(strings.genericError);
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-lg flex-col gap-8">
+    <form onSubmit={handleSubmit} lang={locale} className="flex w-full max-w-lg flex-col gap-8">
+      <HtmlLang locale={locale} />
+      <div className="flex flex-col items-center gap-2 text-center">
+        <h1 className="heading-page text-4xl">{strings.title}</h1>
+        <p className="max-w-md text-lg text-ink-muted">{strings.subtitle}</p>
+      </div>
       <fieldset className="flex flex-col gap-3">
         <legend className="heading-section">{strings.whatLearning}</legend>
         <div className="flex flex-col gap-2">
@@ -111,12 +125,17 @@ export function OnboardingForm({
               <input
                 type="radio"
                 name="languagePairId"
-                className="h-5 w-5"
+                className="size-5 shrink-0"
                 value={pair.id}
                 checked={languagePairId === pair.id}
-                onChange={() => setLanguagePairId(pair.id)}
+                onChange={() => {
+                  setLanguagePairId(pair.id);
+                  setPairTouched(true);
+                }}
               />
-              <span className="text-lg font-semibold text-ink">{pair.displayName}</span>
+              <span className="text-lg font-semibold text-ink">
+                {dictionary.pairNames[pair.code] ?? pair.displayName}
+              </span>
             </label>
           ))}
         </div>
@@ -140,7 +159,7 @@ export function OnboardingForm({
         <label className="option-card min-h-16 py-4">
           <input
             type="checkbox"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={takePlacement}
             onChange={() => setTakePlacement((on) => !on)}
           />
@@ -157,7 +176,7 @@ export function OnboardingForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'confidence_first'}
             onChange={() => setCoachingProfile('confidence_first')}
           />
@@ -170,7 +189,7 @@ export function OnboardingForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'accuracy_focus'}
             onChange={() => setCoachingProfile('accuracy_focus')}
           />

@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { errorPatterns, type UtteranceError } from '@/lib/db/schema';
+import type { Locale } from '@/lib/i18n';
 import { enqueueErrorPatternItem } from '@/lib/srs';
 
 // PLAN.md §4.1 step ⑥ / §10.3: one row per (user, pair, patternKey); occurrences
@@ -14,6 +15,8 @@ export async function recordErrorPatterns(args: {
   userId: string;
   languagePairId: string;
   errors: UtteranceError[];
+  /** The learner's own language, for the review card the mistake becomes. */
+  locale?: Locale;
 }): Promise<void> {
   for (const error of args.errors) {
     const [pattern] = await db
@@ -47,6 +50,7 @@ export async function recordErrorPatterns(args: {
         description: error.explanation,
         exampleQuote: error.quote,
         correction: error.correction,
+        locale: args.locale,
       });
     } catch (err) {
       // The review queue is downstream of the core loop, never load-bearing for it:
