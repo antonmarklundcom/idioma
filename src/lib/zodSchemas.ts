@@ -25,6 +25,15 @@ export const profileFactSchema = z.object({
 
 export type ProfileFactInput = z.infer<typeof profileFactSchema>;
 
+function isKnownTimezone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: name });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export const onboardingSchema = z.object({
   languagePairId: z.uuid(),
   level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
@@ -42,7 +51,9 @@ export const onboardingSchema = z.object({
     .optional(),
   coachingProfile: z.enum(['confidence_first', 'accuracy_focus']),
   focusSkills: z.array(z.enum(focusSkillValues)).min(1),
-  timezone: z.string().min(1),
+  // Every page computes the learner's day from this, so a name Intl does not know would
+  // take the whole app down for them.
+  timezone: z.string().min(1).max(64).refine(isKnownTimezone, 'Unknown time zone'),
 });
 
 export type OnboardingInput = z.infer<typeof onboardingSchema>;

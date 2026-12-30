@@ -206,7 +206,9 @@ body {
   }
 
   .chip-active {
-    @apply border-brand-600 bg-brand-600 text-white hover:border-brand-600;
+    /* Important, because `chip` is a utility and utilities beat this layer: without it
+       the chosen level, topic or language looked exactly like the others. */
+    @apply border-brand-600! bg-brand-600! text-white!;
   }
 
   /* The two form shapes the app kept re-typing by hand. `field` is any text input

@@ -622,7 +622,7 @@ export function LessonPlayer({
 
   if (showVocab) {
     return (
-      <div className="flex w-full flex-1 flex-col gap-4 py-6">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-5 py-6 sm:px-6">
         <div className="flex flex-col gap-1">
           <h2 className="heading-section">{strings.vocabTitle}</h2>
           <p className="text-sm text-ink-muted">
@@ -691,7 +691,7 @@ export function LessonPlayer({
   // Everything is visible here on purpose: this is the model, not the test.
   if (showDialogue && dialogue) {
     return (
-      <div className="flex w-full flex-1 flex-col gap-4 py-6">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-5 py-6 sm:px-6">
         <div className="flex flex-col gap-1">
           <h2 className="heading-section">{strings.dialogueTitle}</h2>
           <p className="text-sm text-ink-muted">

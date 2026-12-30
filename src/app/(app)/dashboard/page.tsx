@@ -148,7 +148,11 @@ export default async function DashboardPage() {
             {strings.insights.practiceThese}
           </Link>
         )}
-        <ErrorPatternList patterns={data?.errorPatterns ?? []} locale={locale} />
+        <ErrorPatternList
+          patterns={data?.errorPatterns ?? []}
+          locale={locale}
+          timezone={session?.user?.timezone}
+        />
       </section>
 
       <section className="flex flex-col gap-3">
@@ -158,7 +162,11 @@ export default async function DashboardPage() {
             {strings.nav.history} →
           </Link>
         </div>
-        <SessionHistory sessions={data?.sessions ?? []} locale={locale} />
+        <SessionHistory
+          sessions={data?.sessions ?? []}
+          locale={locale}
+          timezone={session?.user?.timezone}
+        />
       </section>
     </div>
   );

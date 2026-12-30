@@ -3,18 +3,10 @@ import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { getConversationList, getProgressInsights } from '@/lib/progress';
 import { getUserLocale } from '@/lib/getUserLocale';
+import { formatDateTime } from '@/lib/formatDate';
 import { t } from '@/lib/i18n';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { InsightsPanel } from '@/components/dashboard/InsightsPanel';
-
-function formatDateTime(d: Date): string {
-  return new Date(d).toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-}
 
 // Saved conversations (owner request, Aug 2026). No new recording happens for this:
 // every turn already wrote its transcript, correction and error list to `utterances`;
@@ -60,7 +52,7 @@ export default async function HistoryPage() {
                     </span>
                   )}
                   <span className="text-xs font-semibold text-ink-muted">
-                    {formatDateTime(c.startedAt)} · {strings.history.turns(c.utteranceCount)} ·{' '}
+                    {formatDateTime(c.startedAt, locale, session.user.timezone)} · {strings.history.turns(c.utteranceCount)} ·{' '}
                     {strings.history.mistakes(c.errorCount)}
                   </span>
                 </span>

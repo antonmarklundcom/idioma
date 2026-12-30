@@ -76,6 +76,7 @@ export default async function LessonDetailPage({
       {/* The vocab list used to sit here as a static wall above the recorder. It is now
           the player's first STEP instead (ROADMAP.md P1.5) - same words, but audible,
           and the exercises don't start until the learner says they are ready. */}
+      <div className="-mx-5 flex flex-1 flex-col sm:-mx-6">
       <LessonPlayer
         coachingProfile={session.user.coachingProfile ?? null}
         initialPrompt={initialPrompt}
@@ -86,6 +87,7 @@ export default async function LessonDetailPage({
         nextLesson={nextLesson && { id: nextLesson.id, title: nextLesson.title }}
         locale={locale}
       />
+      </div>
     </div>
   );
 }

@@ -252,6 +252,14 @@ export async function walkPath(browser: Browser, origin: string, db: TestDatabas
     });
   }
 
+  await check(`${path.name}: a saved conversation can be opened again`, async () => {
+    await go('/history');
+    await page.locator('main li a').last().click();
+    await page.waitForURL('**/history/*');
+    await page.getByText(words.history.youSaid).first().waitFor();
+    await see('24-history-open');
+  });
+
   await check(`${path.name}: every screen is in the right language, fits the phone, and is big enough`, async () => {
     assert.ok(screens >= 25, `only ${screens} screens were looked at`);
     if (faults.length > 0) throw new Error(faults.join('\n'));

@@ -88,8 +88,8 @@ function PathRow({ lesson, locale }: { lesson: LessonPathEntry; locale: Locale }
             {MASTERY_MARK[lesson.mastery]}
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-bold text-ink">{lesson.title}</span>
-            <span className="truncate text-xs font-semibold text-ink-muted">
+            <span className="font-bold text-ink">{lesson.title}</span>
+            <span className="text-xs font-semibold text-ink-muted">
               {lesson.level} · {formatTopic(lesson.topic, locale)}
               {lesson.mastery === 'mastered' && ` · ${strings.mastered}`}
               {lesson.mastery === 'started' && ` · ${strings.inProgress}`}

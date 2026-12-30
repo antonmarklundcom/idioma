@@ -65,6 +65,10 @@ export function foreignInterfaceText(lines: string[], locale: Locale): string[] 
       }
     }
   }
+  if (locale !== 'en') {
+    const dates = /\b(jan|apr|aug|dec) # ?#|\b# ?(am|pm)\b/;
+    found.push(...seen.filter((line) => dates.test(line)).map((line) => `English date: "${line}"`));
+  }
   if (locale === 'sv') {
     // Text that never came from a dictionary at all: English gives itself away by these.
     const english = /\b(the|you|your|with|this|what|please|lesson|loading|speak|learn|from)\b/;
@@ -87,7 +91,7 @@ async function visibleLines(page: Page): Promise<string[]> {
   });
 }
 
-type Layout = { overflow: number; tooWide: string[]; smallText: string[]; smallTargets: string[] };
+type Layout = { overflow: number; tooWide: string[]; cramped: string[]; notHighlighted: string[]; smallText: string[]; smallTargets: string[] };
 
 async function layout(page: Page): Promise<Layout> {
   return page.evaluate(
@@ -105,6 +109,24 @@ async function layout(page: Page): Promise<Layout> {
         overflow: document.documentElement.scrollWidth - innerWidth,
         tooWide: shown
           .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !scrollsInside(e.parentElement))
+          .map(name),
+        // Text that touches the edge of the screen, or runs out of the card it sits in.
+        cramped: shown
+          .filter((e) => {
+            if (!ownText(e) || e.matches('textarea')) return false;
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            const text = range.getBoundingClientRect();
+            const card = e.closest('.card, .option-card')?.getBoundingClientRect();
+            return text.left < 8 || text.right > innerWidth - 8 || (card !== undefined && text.right > card.right);
+          })
+          .map(name),
+        // A chosen chip has to look different from its neighbours.
+        notHighlighted: [...document.querySelectorAll<HTMLElement>('.chip-active')]
+          .filter((e) => {
+            const other = document.querySelector('.chip:not(.chip-active)');
+            return other !== null && getComputedStyle(e).backgroundColor === getComputedStyle(other).backgroundColor;
+          })
           .map(name),
         smallText: shown
           .filter((e) => ownText(e) && !e.closest('[aria-hidden="true"]') && parseFloat(getComputedStyle(e).fontSize) < minFont)
@@ -143,6 +165,8 @@ export async function inspectScreen(page: Page, locale: Locale, label: string): 
   const problems = {
     foreign: foreignInterfaceText(lines, locale),
     sideways: box.overflow > 0 ? [`page is ${box.overflow}px too wide`, ...box.tooWide.slice(0, 5)] : [],
+    cramped: box.cramped,
+    notHighlighted: box.notHighlighted,
     smallText: box.smallText,
     smallTargets: box.smallTargets,
     lang: lang === locale ? [] : [`<html lang="${lang}">`],

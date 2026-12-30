@@ -120,7 +120,7 @@ export function SettingsForm({
             <label key={pair.id} className="option-card items-center">
               <input
                 type="radio"
-                className="size-5"
+                className="size-5 shrink-0"
                 name="languagePairId"
                 value={pair.id}
                 checked={languagePairId === pair.id}

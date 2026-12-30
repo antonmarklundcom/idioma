@@ -33,7 +33,7 @@ export default async function OnboardingWelcomePage({
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center gap-8 px-6 py-12">
+    <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center gap-5 px-6 py-6">
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="heading-page text-4xl">{strings.title}</h1>
         <p className="max-w-md text-lg text-ink-muted">{strings.subtitle}</p>
@@ -41,7 +41,7 @@ export default async function OnboardingWelcomePage({
 
       <div className="flex w-full flex-col gap-4">
         {cards.map((card) => (
-          <div key={card.title} className="card flex items-center gap-4 p-5">
+          <div key={card.title} className="card flex items-center gap-4 p-4">
             <span className="text-4xl" aria-hidden="true">
               {card.emoji}
             </span>

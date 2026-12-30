@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { getConversation } from '@/lib/progress';
 import { getUserLocale } from '@/lib/getUserLocale';
+import { formatDateTime } from '@/lib/formatDate';
 import { t } from '@/lib/i18n';
 
 const SEVERITY_STYLES: Record<string, string> = {
@@ -10,15 +11,6 @@ const SEVERITY_STYLES: Record<string, string> = {
   moderate: 'border-streak-600/50 bg-streak-100 text-streak-700 dark:bg-streak-500/15',
   major: 'border-brand-400 bg-brand-50 text-brand-800 dark:bg-brand-900/25 dark:text-brand-200',
 };
-
-function formatDateTime(d: Date): string {
-  return new Date(d).toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-}
 
 // One saved conversation, replayed as text. getConversation scopes by userId in the
 // query itself, so someone else's session id is a 404 rather than a leak - a
@@ -42,14 +34,14 @@ export default async function ConversationPage({
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-5 py-8 sm:px-6 sm:py-10">
       <div>
-        <Link href="/history" className="text-sm font-semibold text-brand-600 dark:text-brand-300">
+        <Link href="/history" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-600 dark:text-brand-300">
           ← {strings.history.backToHistory}
         </Link>
         <h1 className="heading-page mt-2">
           {conversation.lessonTitle ?? strings.dashboardComponents.modeLabels[conversation.mode]}
         </h1>
         <p className="mt-1 text-sm text-ink-muted">
-          {formatDateTime(conversation.startedAt)} ·{' '}
+          {formatDateTime(conversation.startedAt, locale, session.user.timezone)} ·{' '}
           {strings.history.turns(conversation.turns.length)}
         </p>
       </div>

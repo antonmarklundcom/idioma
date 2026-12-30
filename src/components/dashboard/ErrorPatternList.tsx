@@ -1,5 +1,6 @@
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { ErrorPatternWithFlag } from '@/lib/progress';
+import { formatDay } from '@/lib/formatDate';
 import { t, type Locale } from '@/lib/i18n';
 
 const CATEGORY_STYLES: Record<string, string> = {
@@ -11,18 +12,16 @@ const CATEGORY_STYLES: Record<string, string> = {
     'border-sky-300 bg-sky-50 text-sky-900 dark:border-sky-700 dark:bg-sky-950 dark:text-sky-200',
 };
 
-function formatDate(d: Date): string {
-  return new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
-
 // PLAN.md §4: ranked recurring mistakes, per-category badges, first/last seen,
 // example quote. Patterns dormant 14+ days with 3+ occurrences render "conquered".
 export function ErrorPatternList({
   patterns,
   locale,
+  timezone,
 }: {
   patterns: ErrorPatternWithFlag[];
   locale: Locale;
+  timezone?: string | null;
 }) {
   const strings = t(locale);
   if (patterns.length === 0) {
@@ -42,10 +41,10 @@ export function ErrorPatternList({
         >
           <div className="flex items-center justify-between gap-2">
             <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs font-medium uppercase tracking-wide dark:bg-white/10">
-              {p.category}
+              {strings.dashboardComponents.mistakeKinds[p.category]}
             </span>
             <span className="text-xs opacity-70">
-              {p.occurrenceCount}× · {formatDate(p.firstSeenAt)}–{formatDate(p.lastSeenAt)}
+              {p.occurrenceCount}× · {formatDay(p.firstSeenAt, locale, timezone)}–{formatDay(p.lastSeenAt, locale, timezone)}
             </span>
           </div>
           <p className="mt-2">{p.description}</p>

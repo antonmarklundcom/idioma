@@ -120,7 +120,7 @@ function TodaySession({
         <button
           type="button"
           onClick={() => advance(0)}
-          className="min-h-11 shrink-0 cursor-pointer text-base font-semibold text-ink-muted underline"
+          className="-mr-2 min-h-11 shrink-0 cursor-pointer px-2 text-base font-semibold text-ink-muted underline"
         >
           {strings.skipStep}
         </button>
