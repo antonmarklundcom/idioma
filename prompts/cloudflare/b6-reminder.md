@@ -1,6 +1,6 @@
 # B6: one kind reminder a day (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `main`, after B5. Read `prompts/cloudflare/README.md`, ROADMAP.md, section 5.3 (**only P5.2**), and PLAN.md 7.2 on what the service worker must not do.
+Repository antonmarklundcom/idioma-cf, branch from `main`, after B5. Read `prompts/cloudflare/README.md`, ROADMAP.md, section 5.3 (**only P5.2**), and PLAN.md 7.2 on what the service worker must not do.
 
 **Different on Cloudflare**
 - ROADMAP's timer inside the server does not exist on Workers. Use a **Cron Trigger every 15 minutes**: a new `cloudflare/app.mjs` that passes requests to the adapter's Worker and has a `scheduled` handler. `wrangler.*.jsonc` point to it.

@@ -1,6 +1,6 @@
 # B2: levels and three daily goals (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `main`, **not before the 14 days after the switch are over**. Read `prompts/cloudflare/README.md` and ROADMAP.md, sections 5.1 and 5.2 (P4.1 and P4.2). Build those two, nothing else. Where ROADMAP
+Repository antonmarklundcom/idioma-cf, branch from `main`, **not before the 14 days after the switch are over**. Read `prompts/cloudflare/README.md` and ROADMAP.md, sections 5.1 and 5.2 (P4.1 and P4.2). Build those two, nothing else. Where ROADMAP
 speaks of Postgres, Vercel, Hostinger, migrations in the build or automatic merging, the README here wins.
 
 **Different on D1**

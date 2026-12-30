@@ -1,6 +1,6 @@
 # M4: the tool that moves the data and proves it (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `cloudflare` after M2. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, section 5, and
+Repository antonmarklundcom/idioma-cf, branch from `main` after M2. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, section 5, and
 `embarazo-app/docs/MOVE-DATA.md` first. Keep it much smaller than the tool there: four people, 14 tables, no photos.
 
 **Goal.** A copy from Neon to D1 and back that shows nothing was lost. Only invented data in this phase.

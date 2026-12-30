@@ -5,7 +5,8 @@ The only setting touched is one line in `vercel.json`, so that pushing this bran
 
 Security: L3 | sign-in, family data, voice recordings, database move | local evidence only.
 
-Addresses, account ids, e-mails and keys are never written here or anywhere in this repository, because it is public.
+The Cloudflare version gets its own **private** repository, `antonmarklundcom/idioma-cf`. The old one, `antonmarklundcom/idioma`, is public and stays as it is.
+E-mails, keys, account ids and database ids are written in neither.
 `[DOMAIN]` stands for the address the owner chooses.
 
 ## 1. Summary
@@ -47,8 +48,8 @@ Cloudflare, and any real phone. M3 and M7 cover them.
 
 | Question | Decision | Why |
 |---|---|---|
-| Where the code lives | This repository, on a long-lived branch `cloudflare`. Phases M1 to M6 merge there, never into `main` | `main` deploys to Vercel. A Cloudflare version there would break the live app |
-| Vercel during the move | On `cloudflare`, `vercel.json` says `"deploymentEnabled": false` | It works here: on 30 December the pushes before the switch made previews, the pushes after it made none. `[skip ci]` did not stop them |
+| Where the code lives | A new private repository, `idioma-cf`, as with the pregnancy app. It starts as a copy of `idioma` with its history, plus this plan | Every push to `idioma` can deploy to Vercel. Nothing in `idioma-cf` can reach the live app |
+| Vercel during the move | `idioma` and its two Vercel projects are not touched. `idioma-cf` is never connected to Vercel, and `vercel.json` is removed there | The old app keeps running unchanged, and is the way back |
 | `proxy.ts` | Remove it. Each page checks for itself, through one helper | Not maintained by the adapter; the pregnancy app has none either. Six pages lean on it today (M1 lists them) |
 | Database | D1, through Drizzle as today | Small change: the schema file, the driver and about ten queries |
 | Database place | `enam` (eastern North America), and the Worker placed beside it (`aws:us-east-1`) | D1 has no South America. Pages ask the database several times, so the two must be close. Vercel answered from the same area on 30 December |
@@ -103,7 +104,7 @@ account it cannot connect.
 
 **How nothing gets lost**
 
-1. **Which database is the real one?** Two Vercel projects deploy this repository and may have two databases. The owner looks
+1. **Which database is the real one?** Two Vercel projects deploy `idioma` and may have two databases. The owner looks
    (section 8) before anything is copied.
 2. **Stop writing.** On Vercel, `INVITED_EMAILS` is set to one address that does not exist, then **Redeploy**. Never leave it empty: an
    empty list still lets in everybody who already has an account. Owners always get in, so the owner stays out by agreement. The old
@@ -134,16 +135,16 @@ nothing there and can start at once.
 
 One phase, one session, one pull request. Paste the text of the prompt file, or the line below, into a new session:
 
-> Read `prompts/cloudflare/README.md` and `prompts/cloudflare/<file>` on branch `cloudflare` of antonmarklundcom/idioma and carry it out.
+> Read `prompts/cloudflare/README.md` and `prompts/cloudflare/<file>` in antonmarklundcom/idioma-cf and carry it out.
 
-The branch `cloudflare` is made from this plan branch, so the prompts are on it. "Laptop" means a session on the owner's computer with
+`idioma-cf` starts from this plan branch, so the prompts are in it. "Laptop" means a session on the owner's computer with
 him present.
 
 ### Part 1: the move
 
 | Phase | Goal | Files | Done when | Model | Where |
 |---|---|---|---|---|---|
-| [M1](../prompts/cloudflare/m1-worker.md) | The app runs as a Worker, signed out | `package.json`, `next.config.ts`, new `open-next.config.ts`, `wrangler*.jsonc`, `scripts/worker.mjs`; remove `src/proxy.ts`; pages under `src/app` | Packaged under 20 MB. Every page and API route refuses a stranger. `sw.js` and pages have their headers. A push made no Vercel deployment | Opus 5.6 | Cloud |
+| [M1](../prompts/cloudflare/m1-worker.md) | The app runs as a Worker, signed out | `package.json`, `next.config.ts`, new `open-next.config.ts`, `wrangler*.jsonc`, `scripts/worker.mjs`; remove `src/proxy.ts`; pages under `src/app` | Packaged under 20 MB. Every page and API route refuses a stranger. `sw.js` and pages have their headers | Opus 5.6 | Cloud |
 | [M2](../prompts/cloudflare/m2-d1.md) | D1 instead of Neon | `src/lib/db/*`, `src/lib/auth.ts`, the files in section 4, `complete/route.ts`, new `migrations/d1/`, tests | Every changed query has a test on a real local D1. An 11-word lesson can be finished, and twice gives points once. Streak days are right in Asunción and Stockholm | Opus 5.6 | Cloud |
 | [M3](../prompts/cloudflare/m3-browser-test.md) | The browser test runs on the packaged Worker | `tests/e2e/*`, `tests/support/*` | All old browser checks pass on the Worker, with an invented Google sign-in from start to end. A call to any real address fails the run | Opus 5.6 | Cloud |
 | [M4](../prompts/cloudflare/m4-move-tool.md) | The tool that moves the data and proves it | new `scripts/move/*`, `docs/MOVE-DATA.md` | Invented data: Postgres to D1 to Postgres, `THE SAME` both ways. Damage put in on purpose is found every time | Opus 5.6 | Cloud |
@@ -242,7 +243,7 @@ Sources: [Workers](https://developers.cloudflare.com/workers/platform/pricing/),
 | The copy of the real data leaks | It is written outside the project, on an encrypted disk. The tool refuses a folder inside the repository. Deleted after 14 days, with the owner's yes |
 | Test and live app both use the voice | Each counts only its own characters, Google counts both together. Test sessions are short |
 | Slower than today | Measured in M7 against the old app. If clearly slower, find out why before the switch |
-| Fixes to the old app during the move | Only serious ones, on both branches. No new features on `main` until M8 |
+| Fixes to the old app during the move | Only serious ones, made in both repositories. No new features in `idioma` |
 
 ## 10. Review
 

@@ -1,6 +1,6 @@
 # B1: lessons that speak and lead (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, after M8, branch from `main`, pull request into `main`. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, "Why lessons are silent today", first. **No database change.**
+Repository antonmarklundcom/idioma-cf, after M8, branch from `main`, pull request into `main`. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, "Why lessons are silent today", first. **No database change.**
 
 **Goal.** An older person who has never seen the app taps one button and is led through a lesson by a voice. They never wonder what to do next, and never sit in silence without knowing why.
 

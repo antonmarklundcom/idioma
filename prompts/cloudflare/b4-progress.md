@@ -1,6 +1,6 @@
 # B4: "Your Spanish is growing" (Sonnet 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `main`, after B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, section 5.2 (P4.4). Build that, nothing else. **No database change. No change to sign-in, grading or points.** If you need
+Repository antonmarklundcom/idioma-cf, branch from `main`, after B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, section 5.2 (P4.4). Build that, nothing else. **No database change. No change to sign-in, grading or points.** If you need
 one, stop and say so.
 
 **Different on D1.** D1 knows no time zones: read the times of the last eight weeks and count the learner's days in the app, with the helpers in `lib/gamification.ts`. All questions to the database in one `Promise.all`. At most 100 values in a statement.

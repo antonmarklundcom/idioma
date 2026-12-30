@@ -1,6 +1,6 @@
 # B5: the family strip and a goal together (Sonnet 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `main`, after B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, section 5.3 (**only P5.1**). Build that, nothing else. **No database change.**
+Repository antonmarklundcom/idioma-cf, branch from `main`, after B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, section 5.3 (**only P5.1**). Build that, nothing else. **No database change.**
 
 **Mind**
 - Shown to others: first name, streak, whether today's goal is met, level. Nothing about answers, mistakes, conversations or addresses. Look at what is sent to the browser, not only at what is visible.

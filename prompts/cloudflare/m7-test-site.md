@@ -1,6 +1,6 @@
 # M7: the test version on real phones (Opus 5.6, on the owner's laptop, with him)
 
-Repository antonmarklundcom/idioma, branch `cloudflare` after M6, in a clean folder with `npm ci` done. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, sections 5 to 9, `docs/CLOUDFLARE-SETUP.md`
+Repository antonmarklundcom/idioma-cf, `main` after M6, in a clean folder with `npm ci` done. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, sections 5 to 9, `docs/CLOUDFLARE-SETUP.md`
 and `docs/MOVE-DATA.md` first. Ask for his yes before each step marked **yes**. He types keys in his own window. Never ask for a key in the chat, never print one.
 
 **Goal.** Know before the family moves that it works on real Cloudflare, with a copy of the real data, on real phones.
@@ -18,6 +18,6 @@ and `docs/MOVE-DATA.md` first. Ask for his yes before each step marked **yes**. 
    practise here is thrown away. Tell them.
 8. Use it for two days. Then look at the log for errors.
 
-**Write** `docs/TEST-PHONES.md`: the list with results, phones and versions, no names. Problems become small pull requests into `cloudflare`, each tested again on the test version.
+**Write** `docs/TEST-PHONES.md`: the list with results, phones and versions, no names. Problems become small pull requests, each tested again on the test version.
 
 **Done when** every line of the list is good on both phones, `THE SAME` was seen, the way back was tried, no page is clearly slower than the old app, and he says it is ready.

@@ -1,14 +1,13 @@
 # M1: the app as a Worker, signed out (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, sections 2 to 4, first.
-If the branch `cloudflare` does not exist, make it from `claude/cloudflare-plan` (bring in `main` first if it is newer).
+Repository antonmarklundcom/idioma-cf. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, sections 2 to 4, first.
+The repository starts as a copy of `idioma`. If `main` of `idioma` is newer than `88c5357`, bring its commits in first.
 
 **Goal.** The whole app is packaged as a Cloudflare Worker and runs in the local Workers runtime for somebody who is not signed in. The database is
 still Neon in the code; nothing calls it here.
 
 **Do**
-1. **First commit, before any other push:** `vercel.json` with `"git": { "deploymentEnabled": false }`. Push, wait three minutes, and check with
-   `gh api repos/antonmarklundcom/idioma/deployments` that no new deployment exists. If one does: stop and tell the owner.
+1. Remove `vercel.json`. In `.github/workflows/ci.yml` keep only `workflow_dispatch`: minutes cost money in a private repository, and every session runs the checks itself.
 2. Next and `eslint-config-next` to the newest 16.5.x (at least 16.5.2). Add `@opennextjs/cloudflare` 1.21.2 and `wrangler` 4.176.2 as development tools, exact versions.
 3. `output: 'standalone'` when building for the Worker (a variable, as `embarazo-app/next.config.ts` does). Take `deploy-migrate` out of `npm run build`.
 4. `open-next.config.ts` as in `embarazo-app`. `wrangler.jsonc` for local use only: invented database id, `nodejs_compat`, `global_fetch_strictly_public`,
@@ -23,7 +22,7 @@ still Neon in the code; nothing calls it here.
    learner moves between pages. `/admin` sends a stranger to `/` and a learner to `/dashboard`.
 8. A test that lists all pages and API routes from the file system and fails when one has no check. `/`, `/offline` and `/api/auth` are the exceptions, by name.
 
-**Files.** `package.json`, `package-lock.json`, `vercel.json`, `next.config.ts`, `open-next.config.ts`, `wrangler.jsonc`, `.gitignore`, `scripts/worker.mjs`,
+**Files.** `package.json`, `package-lock.json`, `vercel.json` (deleted), `.github/workflows/ci.yml`, `next.config.ts`, `open-next.config.ts`, `wrangler.jsonc`, `.gitignore`, `scripts/worker.mjs`,
 `src/proxy.ts` (deleted), `src/lib/pageGuard.ts`, `src/app/**/page.tsx`, tests. No change to what a page shows.
 
 **Done when**

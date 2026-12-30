@@ -1,6 +1,6 @@
 # M5: one command for the test and the live version (Sonnet 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `cloudflare` after M2. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, sections 3 and 4, and in `embarazo-app`
+Repository antonmarklundcom/idioma-cf, branch from `main` after M2. Read `prompts/cloudflare/README.md`, `docs/CLOUDFLARE-PLAN.md`, sections 3 and 4, and in `embarazo-app`
 `scripts/stage-common.mjs`, `scripts/live-setup.mjs` and `prompts/cloud/laptop-2-live.md` first. Keep it much smaller: no mail, no R2, no queue.
 
 **Goal.** The owner runs `npm run cf:setup -- test` or `-- live` in his own window and gets a finished Worker and database. In this phase nothing reaches Cloudflare.

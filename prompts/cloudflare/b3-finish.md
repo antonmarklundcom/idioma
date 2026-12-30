@@ -1,6 +1,6 @@
 # B3: an ending worth reaching (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `main`, after B1 and B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, sections 5.1 and 5.2 (P4.3). Build that, nothing else. The README here wins over ROADMAP where they differ.
+Repository antonmarklundcom/idioma-cf, branch from `main`, after B1 and B2. Read `prompts/cloudflare/README.md` and ROADMAP.md, sections 5.1 and 5.2 (P4.3). Build that, nothing else. The README here wins over ROADMAP where they differ.
 
 **Different on D1.** One generated migration, only adding: `error_patterns.conquered_celebrated_at`, a time in milliseconds. A conquered mistake is claimed for its celebration in one statement (`update … where … is null returning`), so that
 two open pages do not both celebrate.

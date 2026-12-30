@@ -1,6 +1,6 @@
 # M3: the browser test on the packaged Worker (Opus 5.6, cloud)
 
-Repository antonmarklundcom/idioma, branch from `cloudflare` after M2. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, section 2, first.
+Repository antonmarklundcom/idioma-cf, branch from `main` after M2. Read `prompts/cloudflare/README.md` and `docs/CLOUDFLARE-PLAN.md`, section 2, first.
 
 **Goal.** `npm run test:e2e` walks all three language paths on the Worker that would be deployed, with D1, and reaches nothing outside this machine.
 
