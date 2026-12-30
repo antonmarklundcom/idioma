@@ -17,10 +17,9 @@ import { createHash } from 'node:crypto';
  * this map.
  *
  * The tradeoff, stated: it is per-process and unshared, so a horizontally scaled deploy
- * multiplies the miss rate, and the cap below bounds heap rather than being tuned. At
- * two users on one Hostinger Node process (§6.13) that is the right size of solution; if
- * this ever needs to survive a restart or be shared, it becomes a database column or a
- * Cloud Storage object, not a bigger Map.
+ * multiplies the miss rate, and the cap below bounds heap rather than being tuned. For
+ * one family that is the right size of solution; the copy that survives a restart is the
+ * `lesson_audio` table (lib/lessonAudioStore.ts), not a bigger Map.
  */
 
 type CachedAudio = { audioBase64: string; charCount: number };

@@ -1,10 +1,12 @@
 # Idioma
 
-A language-learning PWA for two beta users: an English speaker learning Paraguayan Spanish
-(voseo, local vocabulary), and a Paraguayan Spanish speaker learning English. Spoken practice
-against a Gemini-powered tutor, evidence-based coaching, spaced repetition, and lightweight
-gamification. $0/month marginal infrastructure (a Hostinger Node.js slot on an already-paid plan
-+ Neon free tier + Google free quotas).
+A language-learning PWA for one family, by invitation only: Paraguayan Spanish (voseo, local
+vocabulary) explained in English or in Swedish, and English explained in Spanish. Spoken practice
+against a Gemini-powered tutor, listening practice, spaced repetition and lightweight gamification.
+It runs on Vercel and Neon's free plans; see [docs/HOSTING.md](./docs/HOSTING.md) for the cost.
+
+**Start here:** [STATUS.md](./STATUS.md) says what works and what is unverified.
+[docs/SETUP-CHECKLIST.md](./docs/SETUP-CHECKLIST.md) is the owner's list of clicks.
 
 > **Before touching `src/lib/db/index.ts`:** this app queries Neon over HTTPS
 > (`drizzle-orm/neon-http`). Do **not** swap in a TCP Postgres driver — Hostinger cannot route
@@ -19,34 +21,8 @@ repetition, LLM-provider abstraction, cost model, known defects) — before writ
 
 ## Status
 
-All phases through 7 (plus 5B, PWA, and the i18n dictionary) are **code complete and merged to
-`main`**. Nothing has run against real credentials or a real database yet — **Phase 0 (the
-owner's manual Google/Neon/Hostinger accounts-and-keys checklist, PLAN.md §8) is still not done**
-and is the sole remaining blocker to live verification.
-
-| Phase | State |
-|---|---|
-| 0 — Accounts & keys + Hostinger deploy (owner, manual) | ⏳ owner checklist in PLAN.md §8, Phase 0 — not started; **blocks live verification of everything below** |
-| 1 — Scaffold + database | ✅ merged |
-| 2 — Auth + onboarding | ✅ merged, code complete, untested live (needs Phase 0 credentials) |
-| 3 — Lesson mode core loop | ✅ merged, code complete, untested live |
-| 4 — Error aggregation + dashboard | ✅ merged, code complete, untested live |
-| 4B — Gamification core | ✅ merged, code complete, untested live |
-| 4C — Provider-abstraction audit | ✅ merged and verified (ESLint rule tested directly, no live creds needed) |
-| 5 — Curriculum delivery + admin import | ✅ merged, code complete, untested live (still needs one owner-validated A1 content batch, §9 Q5, to have real lessons to browse) |
-| 5B — SRS review queue + listening | ✅ merged, code complete, untested live |
-| 6 — PWA (manifest, icons, Serwist service worker) | ✅ merged, code complete, untested live |
-| 7 — Live conversation (turn-based) | ✅ merged, code complete, untested live |
-| 8 — Polish + beta hardening | ✅ merged (error boundaries, loading/empty states, weekly recap, mobile pass, this README) — **the Phase 8 acceptance check itself ("both users use the app for a full week") is still blocked by Phase 0** and has not been run |
-
-"Code complete, untested live" means: builds, type-checks, and lints clean, and was written
-against the documented API/DB behavior, but has never executed against a real Gemini key, TTS
-key, or Neon database. Expect real fallout on first live use — budget time for it, per PLAN.md's
-own gap analysis.
-
-The offline half of that verification now runs on every push (see "Checks" below): the
-scheduling, streak, cap, tier and request-validation logic is covered by unit tests, so live
-verification can spend its time on the things that genuinely need a phone and a key.
+All build phases in PLAN.md are merged and the app is deployed. The current state, the test counts
+and what has never been verified against real services are in [STATUS.md](./STATUS.md).
 
 ## Runbook
 
@@ -75,7 +51,7 @@ PLAN.md §8 Phase 0):
    account to this project** — that permanently kills its Gemini free tier.
 4. **Google project B** ("idioma-cloud") → billing enabled (required even for the free Cloud TTS
    allotment) + budget alerts → `GOOGLE_TTS_API_KEY`.
-5. **Google OAuth** consent screen (Testing, every beta tester added as a test user) + Web
+5. **Google OAuth** consent screen (Testing, everyone who is invited added as a test user) + Web
    application client → `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`.
 6. `AUTH_SECRET` via `npx auth secret`.
 7. All values into **Vercel → Settings → Environment Variables** *and* local `.env.local`.
@@ -106,31 +82,18 @@ never applied by hand, and since Auth.js uses database sessions the whole app pr
 "there is a problem with the server configuration" at the login screen. Schema and code now
 ship together.
 
-### Promote a user to admin
+### Who gets in
 
-After signing in once (so the `users` row exists), run:
+`INVITED_EMAILS` (comma-separated) is the whole answer, together with `OWNER_EMAILS`, and it is
+checked on every request:
 
-```sql
-UPDATE users SET role = 'admin' WHERE email = '<owner email>';
-```
+- Someone on the list can sign in. Someone taken off it is signed out at once; their progress stays.
+- With the list **empty**, nobody new can sign in. People who already have an account keep it.
+- Addresses in `OWNER_EMAILS` are always let in and always administrators. They get `/admin`: usage,
+  models, people and lesson import.
 
-Admins get `/admin` — usage/quota dashboard, model/provider switcher, and curriculum import,
-all on the one page.
-
-### Enable an expensive practice mode for one user (tier gate, PLAN.md §15.3)
-
-`users.tier` (`'free' | 'premium'`, default `'free'`) gates expensive practice modes
-**server-side only** — there is no billing, no checkout, and no client-visible flag. Live
-conversation requires `'premium'`; lessons and reviews never do. Both beta users belong on
-`'premium'`: set `PREMIUM_USER_EMAILS` (comma-separated) and re-run `npm run db:seed` after they
-have each signed in once, or do it by hand:
-
-```sql
-UPDATE users SET tier = 'premium' WHERE email = '<beta user email>';
-```
-
-A tier change takes effect on the user's next request — Auth.js uses database sessions here, so
-the users row is re-read on every call; no sign-out, no redeploy.
+`users.tier` (`'free' | 'premium'`) gates nothing today: conversation is open to everyone invited.
+The check stays in `/api/lesson/attempt` for the day a costly real-time mode exists (PLAN.md §15.3).
 
 ### Import content
 
@@ -139,13 +102,16 @@ All curriculum is authored by the owner (optionally with Gemini's help via
 itself. As admin, go to `/admin` and paste/upload a JSON array of lessons matching the
 shape in PLAN.md §3.4 (Zod-validated on the way in).
 
-`content/lessons/*.json` holds the real content — 60 lessons, no placeholders left:
+To correct a lesson that is already in the app, tick **Update lessons that already exist**. Lessons
+are matched on language path and title, and keep their id, so finished stays finished.
 
-| File prefix | Pair | Levels |
+`content/lessons/*.json` holds the real content, 96 lessons:
+
+| File prefix | Path | Levels |
 |---|---|---|
-| `es-py-en-a1-*`, `es-py-en-a2-*` | `es-PY>en-speaker` (English speaker → Paraguayan Spanish) | A1 + A2, positions 1–24 |
-| `en-es-a1-*`, `en-es-a2-*` | `en>es-speaker` (Paraguayan Spanish speaker → English) | A1 + A2, positions 1–24 |
-| `es-py-sv-a1-*` | `es-PY>sv-speaker` (Swedish speaker → Paraguayan Spanish) | A1, positions 1–12 |
+| `es-py-en-*` | English speaker → Paraguayan Spanish | A1, A2, B1 (1–36) |
+| `es-py-sv-*` | Swedish speaker → Paraguayan Spanish | A1, A2, B1 (1–36) |
+| `en-es-*` | Spanish speaker → English | A1, A2 (1–24) |
 
 Each was generated from the matching map in `content/curriculum/` and validated with
 `npm run lessons:validate`, which runs the same Zod schema the import route enforces plus
@@ -165,11 +131,20 @@ needs listening earlier); their `audioText` is synthesized and played but never 
 npm run lint              # incl. the §14.3 provider-abstraction rule
 npm run typecheck
 npm run lessons:validate  # content vs. the import schema
+npm run lessons:qa        # dialect, and gaps that match their answers
 npm test                  # unit tests (node:test via tsx)
+npm run test:e2e          # the browser test, about a minute after the build
 ```
 
-All four are offline — no database, no Gemini key, no TTS key — and all four run in CI
-(`.github/workflows/ci.yml`) on every push and pull request.
+None of them needs a database, a key or an account. All but the browser test run in CI
+(`.github/workflows/ci.yml`) on pull requests and on `main`.
+
+The browser test runs the production build at 375x812 with a fake microphone. The database is
+PGlite, in memory, behind the app's own Neon driver; Google sign-in, Gemini and the voice are made
+up, and a call to any other address fails the run. It walks all three paths from the sign-in page to
+Settings and fails on text in the wrong language, sideways scrolling, text under 14 px and tap
+targets under 44 px. Screenshots land in `test-results/e2e/`. It needs Playwright, which is
+deliberately not a dependency: see `tests/e2e/browser.ts`.
 
 `tests/` covers the pure logic that runs unattended for weeks and fails silently rather than
 loudly: the SM-2-lite scheduler (§13.3 intervals, the ease floor, the interval cap), the
@@ -193,9 +168,9 @@ a test can read without opening a database connection.
 `tests/catalog.test.ts` pins the §14.4 commitment that no unverified price is ever rendered as a
 number: an unpriced model estimates to `null` ("unknown" in `/admin`), never to `$0`.
 
-Nothing in `tests/` touches the database — the DB-backed halves of `srs.ts`/`gamification.ts`
-are deliberately not mocked, because a mock of Drizzle would test the mock. Those paths are
-verified live, against Neon, in the Phase 0 verification session.
+The database is never mocked, because a mock of Drizzle would test the mock. The daily limit
+(`tests/usageLimit.test.ts`) and everything the browser test does run against a real Postgres in
+memory.
 
 ### Review queue
 
@@ -207,8 +182,8 @@ a typed fallback for quiet places.
 ## Android TWA: deferred, not built
 
 PLAN.md §7.3 documents wrapping the PWA in an Android TWA (Trusted Web Activity) via Bubblewrap
-for a Google Play listing. **This is explicitly out of scope for the beta and has not been
-started** — the beta ships as an installable PWA only (Phase 6). Nothing about the current build
+for a Google Play listing. **This is explicitly out of scope and has not been
+started** — the app ships as an installable PWA only (Phase 6). Nothing about the current build
 blocks doing this later: the manifest, service worker, HTTPS, and installability the TWA needs
 already exist. Revisit only if the owner decides a Play Store listing is wanted; see PLAN.md
 §7.3 for the (unstarted) steps.

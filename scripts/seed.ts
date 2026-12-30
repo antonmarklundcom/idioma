@@ -14,18 +14,17 @@ import { lessonImportItemSchema } from '../src/lib/zodSchemas';
 import { SEED_PAIRS } from './seedPairs';
 
 /**
- * PLAN.md §15.3: "build the gate, keep both beta users on premium". The tier column
- * defaults to 'free', so a beta user who has signed in needs one promotion - this is
- * that promotion, run from the same seed the owner already runs rather than a SQL
- * statement he has to remember. Emails come from the environment, not this file: they
- * are the two beta users' personal addresses and don't belong in a public repo.
+ * PLAN.md §15.3. Optional: no practice mode is gated today, so nobody needs this to use
+ * the app. It marks people 'premium' for the day an expensive mode exists, from the same
+ * seed the owner already runs rather than a SQL statement to remember. Emails come from
+ * the environment, not this file: they are personal and don't belong in a public repo.
  *
  * Rows are UPDATEd, never INSERTed: a users row is created by Auth.js on first Google
  * sign-in (§5), and a hand-made row here would have no linked account and no way to be
  * signed into. Running the seed before either user has signed in is therefore a no-op
  * that says so - re-run it after they have.
  */
-async function promoteBetaUsers() {
+async function promotePremiumUsers() {
   const emails = (process.env.PREMIUM_USER_EMAILS ?? '')
     .split(',')
     .map((email) => email.trim().toLowerCase())
@@ -122,7 +121,7 @@ async function main() {
     }
   }
 
-  await promoteBetaUsers();
+  await promotePremiumUsers();
 
   console.log('seed complete');
 }

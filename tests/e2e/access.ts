@@ -88,6 +88,9 @@ export async function checkAccess(args: {
   await check('access: an invited address gets in however it is capitalised', async () => {
     const { page, context } = await signInAs(emails.mixedCase.toUpperCase());
     await page.waitForURL('**/onboarding');
+    type Cookie = { name: string; httpOnly: boolean; sameSite: string };
+    const cookie = (await context.cookies()).find((c: Cookie) => c.name.includes('session-token'));
+    assert.deepEqual([cookie.httpOnly, cookie.sameSite], [true, 'Lax']);
     await context.close();
   });
 
@@ -130,6 +133,23 @@ export async function checkAccess(args: {
     assert.equal((await learner.send('POST', '/api/admin/models/test', {})).status, 403);
     assert.equal((await learner.send('POST', '/api/admin/tts/test', {})).status, 403);
     assert.equal((await owner.call('/admin')).status, 200);
+  });
+
+  await check('access: nobody can make themselves an administrator', async () => {
+    const extra = { role: 'admin', tier: 'premium', email: emails.owner, id: owner.user.id };
+    assert.equal((await learner.send('PATCH', '/api/me/preferences', { uiLocale: 'sv', ...extra })).status, 200);
+    const profile = {
+      languagePairId: pair.id,
+      level: 'A1',
+      coachingProfile: 'confidence_first',
+      focusSkills: ['listening'],
+      timezone: 'Europe/Stockholm',
+    };
+    assert.equal((await learner.send('PATCH', '/api/me', { ...profile, ...extra })).status, 200);
+    const [row] = await db.select().from(users).where(eq(users.id, learner.user.id));
+    assert.deepEqual([row.role, row.tier, row.email], ['learner', 'free', emails.learner]);
+    assert.equal((await learner.send('PATCH', '/api/me', { ...profile, timezone: 'Nowhere/Land' })).status, 400);
+    assert.equal((await learner.call('/api/admin/content')).status, 403);
   });
 
   await check("access: another person's review card and history stay theirs", async () => {

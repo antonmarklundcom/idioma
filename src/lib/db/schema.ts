@@ -103,7 +103,7 @@ export const languagePairs = pgTable('language_pairs', {
  * cache that came before this held 50 entries and died with the process - which, on a
  * platform that starts a fresh one constantly, meant it mostly missed.
  *
- * The whole library is 901 recordings across 84 lessons; generated once by
+ * The whole library is 1,590 recordings across 96 lessons; generated once by
  * `npm run audio:generate`, it is then free forever.
  *
  * The tutor's own replies are NOT here and never can be: every reply is new text.

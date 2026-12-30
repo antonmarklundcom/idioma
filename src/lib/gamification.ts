@@ -315,9 +315,9 @@ export async function getUserStatsSummary(
   };
 }
 
-// PLAN.md §12.2 "Couple mechanic": the beta has exactly two users: show the other
-// user's streak next to yours, gentle mutual accountability, gated by an env flag
-// so it degrades cleanly if that assumption ever stops holding.
+// PLAN.md §12.2 "Couple mechanic": shows ONE other learner's streak next to yours. It
+// was made for two people; with a family of four it would pick somebody at random, so
+// the flag stays off (.env.example). ROADMAP.md P5.1 is the version for four.
 export async function getPartnerStreak(
   userId: string,
 ): Promise<{ name: string | null; currentStreak: number } | null> {

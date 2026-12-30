@@ -1,5 +1,9 @@
 # HANDOFF: get Idioma ready for the family (30 December 2026)
 
+> **Finished.** Everything under "Left to do" is done; [STATUS.md](./STATUS.md) has the result. Kept as a
+> record of the assignment. One claim below was wrong: removing a person did NOT end their access
+> until it was fixed here (docs/SECURITY-REVIEW.md).
+
 Branch `claude/family-ready`, cut from `main` at `e549452`. **Nothing on this branch has been
 compiled, linted, tested or run yet.** The laptop's install never got its turn, so everything
 below marked "written" is unverified code. Treat it as a draft to check, not as finished work.

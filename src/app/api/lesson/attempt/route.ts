@@ -234,9 +234,9 @@ export async function POST(request: Request) {
   //
   // The cost of the split, stated plainly: two requests per turn instead of one, which
   // roughly halves the free tier's daily-request headroom (§15.2 anticipates exactly
-  // this - ~35 DAU on one call, ~18 on two). At two beta users that is 80 requests
-  // against a 1,500/day cap, so it is free here and would need revisiting long before
-  // it wasn't. Only spoken turns take the split: a typed answer (§13.4's quiet-room
+  // this - ~35 DAU on one call, ~18 on two). Four people practising
+  // daily make about 160 requests, so it is cheap here and would need revisiting long
+  // before it wasn't. Only spoken turns take the split: a typed answer (§13.4's quiet-room
   // fallback) is already fast and gains nothing worth a second request.
   const ttsVoice = pair.ttsVoice;
   const level = session.user.level;

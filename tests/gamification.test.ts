@@ -229,7 +229,7 @@ describe('celebrations (§12.1: milestones only, never shame)', () => {
 
 describe("timezone (§12.2: the USER's day, never server UTC)", () => {
   // 2026-08-21T02:00Z is still the 20th in Asunción (UTC−4 / −3) and already the
-  // 21st in Stockholm (UTC+2). The two beta users must not corrupt each other.
+  // 21st in Stockholm (UTC+2). Learners in the two countries must not corrupt each other.
   const EARLY_UTC = new Date('2026-08-21T02:00:00.000Z');
 
   it('counts the goal against the local date in Asunción', () => {

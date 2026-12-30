@@ -76,7 +76,7 @@ i18n strings (en/es/sv) for the path badges, continue card, and settings form.
 
 ### P0 — "Open the app and know what to do"
 
-**P0.1 Guided path (uses merged groundwork) — small**
+**P0.1 Guided path — SHIPPED (August 2026)**
 - /lesson becomes a path, not a wall: lessons grouped into level sections (A1, A2, …) in
   the existing level→position→title order; completed lessons get the `lessons.done` badge;
   the first uncompleted lesson renders as a large highlighted "Next up" card at the top
@@ -89,7 +89,7 @@ i18n strings (en/es/sv) for the path badges, continue card, and settings form.
 - AC: a brand-new user sees exactly one highlighted starting point on both /dashboard and
   /lesson; completing a lesson moves the highlight; filters still work.
 
-**P0.2 Editable settings + language switching (uses merged groundwork) — small**
+**P0.2 Settings you can edit — SHIPPED (August 2026)**
 - /settings becomes a form: level chips, coaching-style radios, focus-skill chips,
   language-pair radios (this is "swap which language I'm learning" — pairs already exist as
   rows), submitted as one PATCH to `/api/me` (the onboarding schema — reuse the onboarding
@@ -290,6 +290,21 @@ deadline evening, using the existing timezone field.
 
 ---
 
+### Family-ready — SHIPPED (December 2026)
+
+Not on the original list; done so that four people, two of them older Swedish speakers, can use the
+app without help. Details and test counts: STATUS.md.
+- Listening practice: hear a word you have met, tap what it means. `/listen`, and four questions in
+  `/today`. No model call.
+- The warm-up starts with up to two of the learner's own mistakes.
+- The next lesson follows the learner's level; leaving a lesson half-way no longer finishes it.
+- The Swedish path is Swedish throughout; text and buttons are sized for older readers.
+- Invite-only for real: an empty list is closed, and removing someone ends their access.
+- Swedish lessons 25–36, which completes B1 for that path.
+- `npm run test:e2e`: all three paths in a phone-sized browser, without accounts or keys.
+
+---
+
 ## 5. P4/P5 — Engagement & reward-loop overhaul (planned September 2026, Fable)
 
 **Why.** The owner's verdict after real use: *"it felt average… I must make an app that makes
@@ -471,7 +486,7 @@ Every prompt file references this; it governs where prompts are silent.
 
 ### 5.7 Build log (phases append here before merging)
 
-*(empty at planning time — 1 Sep 2026)*
+*(nothing built yet — checked 30 December 2026: no phase from `prompts/` has run)*
 
 ### 5.8 Owner checklist before starting p4-a
 
@@ -481,8 +496,8 @@ Every prompt file references this; it governs where prompts are silent.
 2. **Merge the plan PR first** so phases branch off a `main` that contains `prompts/`.
 3. Paste into a fresh **Opus** session with auto-accept permissions:
    `Read prompts/opus-1-reward-core.md in this repo and execute it.`
-4. Before p5-a you'll want VAPID keys (`npx web-push generate-vapid-keys`) set on
-   Hostinger: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`
+4. Before p5-a you'll want VAPID keys (`npx web-push generate-vapid-keys`) set in
+   Vercel (Production): `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`
    (a `mailto:`). Missing keys never block the phase — the push toggle just stays hidden.
 5. Recovery: if a phase's session dies, re-paste that phase's prompt line in a fresh
    window — it resumes from the first unmet exit criterion. Find the current phase in §5.7.
