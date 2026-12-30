@@ -180,6 +180,7 @@ export function LessonPlayer({
   const messageForError = useCallback(
     (kind: ApiErrorKind, fallback: string) => {
       if (kind === 'rate_limited') return strings.rateLimited;
+      if (kind === 'busy') return strings.tutorBusy;
       if (kind === 'timeout') return strings.timedOut;
       if (kind === 'network') return strings.networkError;
       return fallback;
@@ -398,7 +399,7 @@ export function LessonPlayer({
       });
       if (!result.ok) {
         sound('error');
-        setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntAnalyze));
+        setErrorMessage(messageForError(result.kind, strings.couldntAnalyze));
         setStatus('error');
         return;
       }
@@ -491,7 +492,7 @@ export function LessonPlayer({
       method: 'POST',
     });
     if (!result.ok) {
-      setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntSaveProgress));
+      setErrorMessage(messageForError(result.kind, strings.couldntSaveProgress));
       setStatus('error');
       return;
     }

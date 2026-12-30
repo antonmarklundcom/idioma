@@ -4,6 +4,7 @@ import { auth, signOut } from '@/lib/auth';
 import { getUserStatsSummary } from '@/lib/gamification';
 import { getUserLocale } from '@/lib/getUserLocale';
 import { t } from '@/lib/i18n';
+import { HtmlLang } from '@/components/ui/HtmlLang';
 import { BottomTabBar } from '@/components/nav/BottomTabBar';
 import { DailyGoalRing } from '@/components/gamification/DailyGoalRing';
 import { StreakBadge } from '@/components/gamification/StreakBadge';
@@ -21,7 +22,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const strings = t(locale);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div lang={locale} className="flex min-h-screen flex-col">
+      <HtmlLang locale={locale} />
       {/* PLAN.md §8 mobile audit: safe-area padding so the header clears the iOS
           notch/status bar in the installed PWA (viewportFit: 'cover' runs the app
           edge-to-edge, §7.1). ROADMAP.md P0.3: below sm the header keeps only the

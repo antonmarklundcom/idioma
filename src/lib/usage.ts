@@ -33,7 +33,16 @@ function utcDateKey(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-export async function isUnderDailyLessonAttemptCap(userId: string): Promise<boolean> {
+/**
+ * Takes one of today's attempts, and says whether there was one left to take.
+ *
+ * Written BEFORE it counts. The old order - count, call the model, log afterwards - let
+ * any number of simultaneous requests all read the same low count and all go through, so
+ * the cap did not hold against the one thing it exists for: a loop. Each request now sees
+ * at least its own row, so no more than the cap can pass however they are timed.
+ */
+export async function reserveDailyLessonAttempt(userId: string): Promise<boolean> {
+  await logUsage(userId, 'lesson_attempt');
   const [row] = await db
     .select({ count: sql<number>`count(*)` })
     .from(usageLog)
@@ -44,7 +53,7 @@ export async function isUnderDailyLessonAttemptCap(userId: string): Promise<bool
         gte(usageLog.createdAt, startOfUtcDay()),
       ),
     );
-  return Number(row?.count ?? 0) < DAILY_LESSON_ATTEMPT_CAP;
+  return Number(row?.count ?? 0) <= DAILY_LESSON_ATTEMPT_CAP;
 }
 
 export async function logUsage(userId: string, kind: string, amount = 1): Promise<void> {

@@ -1,6 +1,7 @@
 import { and, asc, eq, lte, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
-import { reviewItems } from '@/lib/db/schema';
+import { reviewItems, type ReviewItemKind } from '@/lib/db/schema';
+import type { Locale } from '@/lib/i18n';
 
 // Spaced repetition, PLAN.md §13. Two things live here: the SM-2-lite scheduler
 // (§13.3, pure and side-effect-free so it can be reasoned about on its own) and
@@ -120,23 +121,62 @@ export function nextSchedule(
 // Both built from data already in the database - PLAN.md §13.2 is explicit that
 // enqueueing must not cost an extra LLM call.
 
-export function buildVocabFront(vocab: { gloss: string; note?: string }): string {
-  return vocab.note ? `${vocab.gloss} (${vocab.note})` : vocab.gloss;
+/** Lower-cased words without accents, long enough to identify the term they come from. */
+function tellingWords(text: string): string[] {
+  return (
+    text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .match(/\p{L}{4,}/gu) ?? []
+  );
 }
+
+/**
+ * The card's question. A note is only shown with it when it does not contain the answer:
+ * notes are written to sit next to the word in a lesson ("Voseo: vos volvés"), and on a
+ * card whose answer is "volver" that hands it over. Words are compared by their first
+ * four letters, which is what survives conjugation.
+ */
+export function buildVocabFront(vocab: { gloss: string; note?: string; term?: string }): string {
+  if (!vocab.note) return vocab.gloss;
+  const stems = new Set(tellingWords(vocab.term ?? '').map((word) => word.slice(0, 4)));
+  const givesAway = tellingWords(vocab.note).some((word) => stems.has(word.slice(0, 4)));
+  return givesAway ? vocab.gloss : `${vocab.gloss} (${vocab.note})`;
+}
+
+const ERROR_FRONT: Record<
+  Locale,
+  { quoted: (quote: string, why: string) => string; bare: (why: string) => string }
+> = {
+  en: {
+    quoted: (quote, why) => `You said: “${quote}”. Say it correctly. (${why})`,
+    bare: (why) => `Say a sentence that gets this right: ${why}`,
+  },
+  es: {
+    quoted: (quote, why) => `Dijiste: “${quote}”. Decilo bien. (${why})`,
+    bare: (why) => `Decí una frase donde esto esté bien: ${why}`,
+  },
+  sv: {
+    quoted: (quote, why) => `Du sa: ”${quote}”. Säg det rätt. (${why})`,
+    bare: (why) => `Säg en mening där det här blir rätt: ${why}`,
+  },
+};
 
 /**
  * An elicitation prompt for a recurring mistake (§13.2): the learner sees what they
  * said last time plus the explanation, and has to produce the corrected form, which
  * is the item's `back`. The correction itself is deliberately not part of the front.
+ * Written in the learner's own language, like the explanation inside it.
  */
 export function buildErrorPatternFront(args: {
   description: string;
   exampleQuote: string | null;
+  locale?: Locale;
 }): string {
+  const text = ERROR_FRONT[args.locale ?? 'en'];
   const quote = args.exampleQuote?.trim();
-  return quote
-    ? `You said: “${quote}”. Say it correctly. (${args.description})`
-    : `Say a sentence that gets this right: ${args.description}`;
+  return quote ? text.quoted(quote, args.description) : text.bare(args.description);
 }
 
 // --- Enqueue paths (§13.2) ------------------------------------------------
@@ -194,10 +234,12 @@ export async function enqueueErrorPatternItem(args: {
   description: string;
   exampleQuote: string | null;
   correction: string;
+  locale?: Locale;
 }): Promise<void> {
   const front = buildErrorPatternFront({
     description: args.description,
     exampleQuote: args.exampleQuote,
+    locale: args.locale,
   });
 
   await db
@@ -237,6 +279,7 @@ export async function getDueReviewItems(args: {
   languagePairId: string;
   now?: Date;
   limit?: number;
+  kind?: ReviewItemKind;
 }): Promise<DueReviewItem[]> {
   return db
     .select({
@@ -255,10 +298,38 @@ export async function getDueReviewItems(args: {
         eq(reviewItems.userId, args.userId),
         eq(reviewItems.languagePairId, args.languagePairId),
         lte(reviewItems.dueAt, args.now ?? new Date()),
+        args.kind ? eq(reviewItems.kind, args.kind) : undefined,
       ),
     )
     .orderBy(asc(reviewItems.dueAt))
     .limit(args.limit ?? SRS.MAX_ITEMS_PER_ROUND);
+}
+
+/** At most this many of a warm-up's cards are the learner's own mistakes. */
+export const WARMUP_MISTAKE_CARDS = 2;
+
+/**
+ * The /today warm-up. Finishing one lesson makes ten words due at once, all older than
+ * anything said wrong afterwards, so "oldest due first" alone meant five words every day
+ * and the learner's own mistakes never coming up. Mistakes get up to two places, first;
+ * words fill the rest, and either kind takes over when the other runs out.
+ */
+export function mixWarmup<T>(mistakes: T[], words: T[], cap: number): T[] {
+  const first = mistakes.slice(0, Math.min(WARMUP_MISTAKE_CARDS, cap));
+  const filled = [...first, ...words.slice(0, cap - first.length)];
+  return [...filled, ...mistakes.slice(first.length, first.length + cap - filled.length)];
+}
+
+export async function getWarmupItems(args: {
+  userId: string;
+  languagePairId: string;
+  limit: number;
+}): Promise<DueReviewItem[]> {
+  const [mistakes, words] = await Promise.all([
+    getDueReviewItems({ ...args, kind: 'error_pattern' }),
+    getDueReviewItems({ ...args, kind: 'vocab' }),
+  ]);
+  return mixWarmup(mistakes, words, args.limit);
 }
 
 /** Total due right now - the dashboard nudge's number, not capped at a round. */

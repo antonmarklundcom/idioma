@@ -23,6 +23,7 @@ export default async function SettingsPage() {
     db
       .select({
         id: languagePairs.id,
+        code: languagePairs.code,
         displayName: languagePairs.displayName,
         targetLang: languagePairs.targetLang,
       })

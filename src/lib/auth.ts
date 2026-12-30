@@ -2,7 +2,7 @@ import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 import { DrizzleAdapter } from '@auth/drizzle-adapter';
 import { db } from './db';
-import { eq } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { accounts, sessions, users, verificationTokens } from './db/schema';
 import { isAllowedToSignIn, isOwnerEmail } from './owner';
 
@@ -17,21 +17,35 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: 'database' },
   pages: {
     signIn: '/',
+    // Auth.js's own error page is English and says nothing useful to a parent whose
+    // other Google account is the invited one. The landing page explains it instead.
+    error: '/',
   },
   callbacks: {
     /**
-     * The invite gate (ROADMAP.md P1.5b follow-on item 7). With INVITED_EMAILS unset
-     * this returns true for everyone, exactly as before; with it set, the people who
-     * may sign in are a decision the owner made rather than "whoever found the URL".
+     * The invite gate: only the family gets in. The rule, including what an empty list
+     * means, is in lib/owner.ts. An address Google itself says is unverified is refused,
+     * because the whole gate rests on the address being theirs.
      */
-    async signIn({ user }) {
+    async signIn({ user, profile }) {
+      if (profile?.email_verified === false) return false;
       const email = user.email?.trim().toLowerCase();
       const alreadyKnown = email
-        ? (await db.select({ id: users.id }).from(users).where(eq(users.email, email))).length > 0
+        ? (
+            await db
+              .select({ id: users.id })
+              .from(users)
+              .where(sql`lower(${users.email}) = ${email}`)
+          ).length > 0
         : false;
       return isAllowedToSignIn({ email, alreadyKnown });
     },
     async session({ session, user }) {
+      // Someone taken off the list is signed out everywhere on their next request: every
+      // page and route reads `session.user`, and without it they are a stranger.
+      if (!isAllowedToSignIn({ email: user.email, alreadyKnown: true })) {
+        return { expires: session.expires } as typeof session;
+      }
       session.user.id = user.id;
       // OWNER_EMAILS wins over the row. The role column can be lost to a bad UPDATE or
       // a restore from an older dump; the environment variable is what makes locking

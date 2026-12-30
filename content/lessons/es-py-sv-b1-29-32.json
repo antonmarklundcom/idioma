@@ -1,0 +1,536 @@
+[
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "hosting-a-traditional-asado",
+    "title": "¿Cuántos kilos de carne compramos?",
+    "position": 29,
+    "content": {
+      "canDo": "Efter den här lektionen kan du hjälpa till att planera en asado: räkna ut hur mycket mat som behövs, erbjuda dig att göra något och komma överens om tiden.",
+      "intro": "'Vill du att jag köper något?' kräver konjunktiv på spanska: '¿querés que compre algo?', inte 'que compro'. Svenskan ändrar inte verbet, så det är lätt att glömma. Vid grillen bestämmer den som grillar, så fråga gärna innan du hjälper till.",
+      "vocab": [
+        {
+          "term": "el asador",
+          "gloss": "den som sköter grillen",
+          "note": "Ett hedersuppdrag som man inte tar över oombedd"
+        },
+        {
+          "term": "la costilla",
+          "gloss": "revbenen"
+        },
+        {
+          "term": "el vacío",
+          "gloss": "slaksidan av nöt",
+          "note": "En av de vanligaste styckdelarna på grillen"
+        },
+        {
+          "term": "prender el fuego",
+          "gloss": "tända elden"
+        },
+        {
+          "term": "la brasa",
+          "gloss": "glöden"
+        },
+        {
+          "term": "la mandioca hervida",
+          "gloss": "den kokta kassavan",
+          "note": "Står ofta på bordet i stället för bröd eller potatis"
+        },
+        {
+          "term": "la conservadora",
+          "gloss": "kylväskan"
+        },
+        {
+          "term": "encargarse de",
+          "gloss": "ta hand om, ansvara för"
+        },
+        {
+          "term": "alcanzar",
+          "gloss": "räcka till",
+          "note": "Om mat, pengar och tid"
+        },
+        {
+          "term": "hacer falta",
+          "gloss": "behövas",
+          "note": "Om det som måste finnas eller köpas"
+        },
+        {
+          "term": "el postre",
+          "gloss": "efterrätten"
+        }
+      ],
+      "dialogue": {
+        "setup": "Din svärson planerar söndagens asado och du vill gärna hjälpa till.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Svärson",
+            "text": "El domingo hacemos un asado para toda la familia. Somos doce.",
+            "gloss": "Han berättar att det blir asado för hela familjen på söndag. Ni är tolv."
+          },
+          {
+            "speaker": "Du",
+            "text": "¡Qué lindo! ¿Querés que compre algo?",
+            "gloss": "Säg att det låter trevligt och fråga om han vill att du köper något."
+          },
+          {
+            "speaker": "Svärson",
+            "text": "Dale, comprá la mandioca. De la carne me encargo yo.",
+            "gloss": "Ja, du kan köpa mandioca. Köttet tar han hand om själv."
+          },
+          {
+            "speaker": "Du",
+            "text": "¿Y cuántos kilos de carne hacen falta?",
+            "gloss": "Fråga hur många kilo kött som behövs."
+          },
+          {
+            "speaker": "Svärson",
+            "text": "Unos seis kilos, entre costilla y vacío. Medio kilo por persona.",
+            "gloss": "Ungefär sex kilo, både revben och slaksida. Ett halvt kilo per person."
+          },
+          {
+            "speaker": "Du",
+            "text": "Perfecto. ¿A qué hora vas a prender el fuego?",
+            "gloss": "Säg att det blir bra och fråga när han tänker tända elden."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Föreslå för familjen att ni ordnar en asado hemma på söndag mitt på dagen, och fråga vad de tycker.",
+          "targetHints": [
+            "¿Qué les parece si hacemos un asado el domingo al mediodía?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "La carne ya está, pero el hielo no va a alcanzar. ¿Podés traer dos bolsas más y poner las bebidas en la conservadora?",
+          "prompt": "Din svärdotter ber om hjälp före festen. Vad är det för lite av, och vad ska du göra med dryckerna?",
+          "targetHints": [
+            "el hielo no va a alcanzar",
+            "las bebidas en la conservadora"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "¿Querés que ___ el carbón?",
+          "prompt": "Fråga om han vill att du köper grillkolet. Fyll i verbet 'köpa' i jag-form. Tänk på vad som händer med verbet efter 'vill att'.",
+          "answer": "¿Querés que compre el carbón?",
+          "targetHints": [
+            "compre"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Fördela uppgifterna inför grillfesten. Säg vad du själv tar hand om, be någon göra en sallad och fråga om maten räcker om grannarna också kommer.",
+          "targetHints": [
+            "Yo me encargo de la mandioca y del postre.",
+            "¿Podés preparar una ensalada?",
+            "¿Va a alcanzar la carne si vienen los vecinos?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "medical-consultations-and-symptoms",
+    "title": "Hace dos días que tengo mareos",
+    "position": 30,
+    "content": {
+      "canDo": "Efter den här lektionen kan du berätta för en läkare vad som känns fel och hur länge det har pågått, och fråga vad som händer härnäst.",
+      "intro": "På svenska säger vi 'jag har haft feber i två dagar'. Om febern fortfarande är kvar använder spanskan presens: 'hace dos días que tengo fiebre'. Säger du 'tuve fiebre' förstår läkaren att det är över.",
+      "vocab": [
+        {
+          "term": "el sanatorio",
+          "gloss": "det privata sjukhuset",
+          "note": "Inget vilohem, som det svenska ordet kan låta som"
+        },
+        {
+          "term": "el mareo",
+          "gloss": "yrseln",
+          "note": "Används ofta i plural"
+        },
+        {
+          "term": "las náuseas",
+          "gloss": "illamåendet"
+        },
+        {
+          "term": "la tos",
+          "gloss": "hostan"
+        },
+        {
+          "term": "tomar la presión",
+          "gloss": "mäta blodtrycket"
+        },
+        {
+          "term": "el análisis de sangre",
+          "gloss": "blodprovet"
+        },
+        {
+          "term": "la orden médica",
+          "gloss": "remissen",
+          "note": "Lappen du visar när du ska lämna prov"
+        },
+        {
+          "term": "el resultado",
+          "gloss": "svaret på provet"
+        },
+        {
+          "term": "guardar reposo",
+          "gloss": "ta det lugnt och vila",
+          "note": "Det läkaren säger när du ska hålla dig hemma"
+        },
+        {
+          "term": "empeorar",
+          "gloss": "bli sämre"
+        },
+        {
+          "term": "el seguro de viaje",
+          "gloss": "reseförsäkringen"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du är hos läkaren på en privat klinik i Asunción.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Läkare",
+            "text": "Pasá, sentate. Contame, ¿qué te pasa?",
+            "gloss": "Hon ber dig sitta ner och berätta vad som är fel."
+          },
+          {
+            "speaker": "Du",
+            "text": "Hace dos días que tengo mareos, sobre todo cuando me levanto.",
+            "gloss": "Säg att du har varit yr i två dagar, mest när du reser dig."
+          },
+          {
+            "speaker": "Läkare",
+            "text": "¿Tenés fiebre o náuseas?",
+            "gloss": "Hon frågar om du har feber eller mår illa."
+          },
+          {
+            "speaker": "Du",
+            "text": "Fiebre no, pero anoche tuve náuseas y no pude dormir.",
+            "gloss": "Säg nej till feber, men berätta att du mådde illa i natt och inte kunde sova."
+          },
+          {
+            "speaker": "Läkare",
+            "text": "Te voy a tomar la presión y después te doy una orden para un análisis de sangre.",
+            "gloss": "Hon ska mäta blodtrycket och sedan ge dig en remiss till ett blodprov."
+          },
+          {
+            "speaker": "Du",
+            "text": "Está bien. ¿Cuándo van a estar los resultados?",
+            "gloss": "Säg att det går bra och fråga när provsvaren kommer."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du kommer till receptionen på kliniken. Säg att du mår dåligt sedan i går och vill träffa en läkare, och fråga om de godtar din reseförsäkring.",
+          "targetHints": [
+            "Me siento mal desde ayer y quiero ver a un médico.",
+            "¿Aceptan mi seguro de viaje?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Los resultados van a estar mañana a la tarde. Mientras tanto guardá reposo, y si empeorás, llamame a este número.",
+          "prompt": "Läkaren förklarar vad som händer nu. När kommer provsvaren, och när ska du ringa?",
+          "targetHints": [
+            "mañana a la tarde",
+            "si empeorás, llamame"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Hace una semana que ___ tos.",
+          "prompt": "Berätta att du har haft hosta i en vecka och att den är kvar. Fyll i verbet 'ha' i jag-form.",
+          "answer": "Hace una semana que tengo tos.",
+          "targetHints": [
+            "tengo"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Du är på återbesök. Berätta att febern har gått ner men att du fortfarande är yr. Be läkaren tala långsammare och skriva ner vad du ska göra.",
+          "targetHints": [
+            "La fiebre me bajó, pero sigo con mareos.",
+            "¿Me podés hablar más despacio, por favor?",
+            "¿Me escribís en un papel lo que tengo que hacer?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "prescription-medicine-from-home",
+    "title": "Solo me quedan tres pastillas",
+    "position": 31,
+    "content": {
+      "canDo": "Efter den här lektionen kan du förklara på apoteket vilken medicin du tar hemifrån, säga att den håller på att ta slut och fråga hur du går vidare.",
+      "intro": "'Jag har tre tabletter kvar' vänds på spanska: tabletterna är de som 'finns kvar för mig', 'me quedan tres pastillas'. Verbet följer alltså tabletterna, inte dig: 'me queda una', 'me quedan tres'. Lektionen övar språket, frågor om själva medicinen avgör läkaren och apotekaren.",
+      "vocab": [
+        {
+          "term": "el remedio",
+          "gloss": "medicinen",
+          "note": "I Paraguay också örterna man lägger i tereré"
+        },
+        {
+          "term": "la receta",
+          "gloss": "läkarens ordination på papper",
+          "note": "Samma ord som i kokboken, precis som på svenska"
+        },
+        {
+          "term": "la marca",
+          "gloss": "märket, namnet på förpackningen"
+        },
+        {
+          "term": "el principio activo",
+          "gloss": "det verksamma ämnet",
+          "note": "Heter ofta likadant i olika länder, även när namnet på asken är ett annat"
+        },
+        {
+          "term": "la caja vacía",
+          "gloss": "den tomma asken"
+        },
+        {
+          "term": "el prospecto",
+          "gloss": "bipacksedeln"
+        },
+        {
+          "term": "la presión alta",
+          "gloss": "högt blodtryck"
+        },
+        {
+          "term": "quedar",
+          "gloss": "finnas kvar, vara över",
+          "note": "Böjs efter det som är kvar, inte efter personen"
+        },
+        {
+          "term": "terminarse",
+          "gloss": "ta slut"
+        },
+        {
+          "term": "el médico de cabecera",
+          "gloss": "den vanliga läkaren, den som känner dig"
+        },
+        {
+          "term": "todos los días",
+          "gloss": "dagligen"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du är på ett apotek i Asunción. Medicinen du har med dig från Sverige håller på att ta slut.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Apotekare",
+            "text": "Buenas, ¿en qué te puedo ayudar?",
+            "gloss": "Hon hälsar och frågar vad hon kan hjälpa dig med."
+          },
+          {
+            "speaker": "Du",
+            "text": "Tomo este remedio todos los días y solo me quedan tres pastillas.",
+            "gloss": "Säg att du tar den här medicinen varje dag och bara har tre tabletter kvar."
+          },
+          {
+            "speaker": "Apotekare",
+            "text": "A ver... Esta marca no la conozco. ¿Para qué es?",
+            "gloss": "Hon känner inte igen märket och frågar vad den är till för."
+          },
+          {
+            "speaker": "Du",
+            "text": "Es para la presión alta. Acá está escrito el principio activo.",
+            "gloss": "Förklara att den är mot högt blodtryck och visa var det verksamma ämnet står."
+          },
+          {
+            "speaker": "Apotekare",
+            "text": "Ah, bien. ¿Tenés la receta?",
+            "gloss": "Hon förstår och frågar om du har receptet."
+          },
+          {
+            "speaker": "Du",
+            "text": "Tengo la receta de Suecia. ¿Sirve acá o tengo que ver a un médico?",
+            "gloss": "Säg att du har ett svenskt recept och fråga om det gäller här eller om du måste träffa en läkare."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du kommer in på apoteket med en tom medicinask. Förklara att medicinen kommer från Sverige och att den håller på att ta slut.",
+          "targetHints": [
+            "Este remedio es de Suecia.",
+            "Se me está terminando."
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Esperame un ratito, voy a consultar con mi compañera. ¿Me dejás la caja para mostrarle el nombre?",
+          "prompt": "Apotekaren kan inte svara direkt. Vad ska hon göra, och vad vill hon låna av dig?",
+          "targetHints": [
+            "consultar con mi compañera",
+            "me dejás la caja"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Solo me ___ dos pastillas.",
+          "prompt": "Säg att du bara har två tabletter kvar. Fyll i verbet 'finnas kvar'. Det ska stämma med tabletterna.",
+          "answer": "Solo me quedan dos pastillas.",
+          "targetHints": [
+            "quedan"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Du har fått tid hos en läkare för att prata om din medicin. Berätta vad du tar och hur länge du har tagit den, och fråga vad du ska göra när den tar slut.",
+          "targetHints": [
+            "Hace muchos años que tomo este remedio para la presión.",
+            "Me lo recetó mi médico de cabecera en Suecia.",
+            "¿Qué hago cuando se me termine?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "talking-with-grandchildren",
+    "title": "¡Abu, vamos a jugar!",
+    "position": 32,
+    "content": {
+      "canDo": "Efter den här lektionen kan du leka och prata med barnbarnen, säga till dem vänligt och hänga med även när de blandar in guaraní.",
+      "intro": "'Spring inte!' är på svenska bara 'inte' plus uppmaningen. På spanska byter verbet form efter 'no': 'corré' (spring) men 'no corras' (spring inte). Barn blandar gärna in guaraní: 'jaha' betyder 'nu går vi' och 'eju' betyder 'kom'. Du behöver bara känna igen orden och kan svara på spanska.",
+      "vocab": [
+        {
+          "term": "la pelota",
+          "gloss": "bollen"
+        },
+        {
+          "term": "jugar a las escondidas",
+          "gloss": "leka kurragömma"
+        },
+        {
+          "term": "el cuento",
+          "gloss": "sagan"
+        },
+        {
+          "term": "la adivinanza",
+          "gloss": "gåtan"
+        },
+        {
+          "term": "la tarea",
+          "gloss": "läxan"
+        },
+        {
+          "term": "la hamaca",
+          "gloss": "gungan, hängmattan",
+          "note": "Samma ord för båda i Paraguay"
+        },
+        {
+          "term": "tener cuidado",
+          "gloss": "akta sig, vara försiktig",
+          "note": "Du hör också barnens 'cháke', guaraní för 'se upp'"
+        },
+        {
+          "term": "portarse bien",
+          "gloss": "vara snäll, uppföra sig"
+        },
+        {
+          "term": "hacer caso",
+          "gloss": "lyda, lyssna på vad någon säger"
+        },
+        {
+          "term": "tener sueño",
+          "gloss": "vara sömnig"
+        },
+        {
+          "term": "dar un abrazo",
+          "gloss": "ge en kram"
+        }
+      ],
+      "dialogue": {
+        "setup": "Barnbarnet kommer springande ut på gården och vill leka.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Barnbarn",
+            "text": "¡Abu, eju! ¡Vamos a jugar a la pelota!",
+            "gloss": "Barnet ropar 'kom' på guaraní och vill spela boll."
+          },
+          {
+            "speaker": "Du",
+            "text": "Ya voy. Pero no corras en la calle.",
+            "gloss": "Säg att du kommer, och be barnet att inte springa på gatan."
+          },
+          {
+            "speaker": "Barnbarn",
+            "text": "Bueno. ¿Vos a qué jugabas cuando tenías mi edad?",
+            "gloss": "Barnet lovar och frågar vad du lekte när du var lika gammal."
+          },
+          {
+            "speaker": "Du",
+            "text": "En invierno jugaba en la nieve con mis amigos.",
+            "gloss": "Berätta att du lekte i snön med dina vänner på vintern."
+          },
+          {
+            "speaker": "Barnbarn",
+            "text": "¡Nde! ¿Y no tenías frío?",
+            "gloss": "Barnet blir förvånat ('nde' är ett utrop på guaraní) och frågar om du inte frös."
+          },
+          {
+            "speaker": "Du",
+            "text": "Un poco. Esta noche te cuento un cuento de Suecia.",
+            "gloss": "Svara att du frös lite, och lova en saga från Sverige i kväll."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Ditt barnbarn har tråkigt. Föreslå att ni leker kurragömma eller spelar boll, och fråga vad barnet helst vill.",
+          "targetHints": [
+            "¿Jugamos a las escondidas o a la pelota?",
+            "¿Qué querés hacer?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Abu, ¡jaha al patio! Mamá dice que primero tengo que terminar la tarea, pero ya me falta poquito.",
+          "prompt": "Barnbarnet vill gå någonstans tillsammans med dig, men en sak måste bli klar först. Vart vill barnet gå, och vad är det som ska göras?",
+          "targetHints": [
+            "vamos al patio",
+            "primero tengo que terminar la tarea"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "¡No ___ en la calle!",
+          "prompt": "Säg åt barnbarnet att inte springa på gatan. Fyll i verbet 'springa' i den form som används efter 'inte'.",
+          "answer": "¡No corras en la calle!",
+          "targetHints": [
+            "corras"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Det är dags att sova och barnbarnet protesterar. Säg åt barnet att inte ropa, lova en saga och berätta vad du själv brukade göra på kvällarna som barn.",
+          "targetHints": [
+            "No grites, tu hermanito ya duerme.",
+            "Si te portás bien, te cuento un cuento.",
+            "Cuando tenía tu edad, leía en la cama."
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -37,25 +37,26 @@ export function isOwnerEmail(email: string | null | undefined): boolean {
 }
 
 /**
- * Whether this email may sign in.
+ * Whether this email may use the app. Asked at sign-in AND on every request with an
+ * existing session (lib/auth.ts), so taking someone off the list ends their access at
+ * once instead of when a 30-day session runs out.
  *
- * An EMPTY invite list means "anyone with a Google account", which is what the app has
- * done since Phase 2 - setting the variable is what turns the gate on, so deploying
- * this change alone locks nobody out.
+ * With INVITED_EMAILS set, the list (plus the owners) is the whole answer. Being locked
+ * out by a typo costs nobody anything: streaks and progress stay on the row, and fixing
+ * the variable brings them back.
  *
- * `alreadyKnown` is true for an email that already has a user row. Existing learners
- * keep their access even when they are not on the list: the failure mode of a typo in
- * an environment variable must not be a family member losing their streak. /admin shows
- * exactly who is in that position, so it stays visible rather than silent.
+ * With it unset, the door is SHUT to new people rather than open to everyone with a
+ * Google account: a forgotten variable must not put strangers on the owner's AI bill.
+ * People who already have an account keep it, so forgetting it locks out nobody known.
  */
 export function isAllowedToSignIn(args: {
   email: string | null | undefined;
   alreadyKnown: boolean;
 }): boolean {
-  const list = invitedEmails();
-  if (list.length === 0) return true;
-  if (args.alreadyKnown) return true;
   if (!args.email) return false;
+  if (isOwnerEmail(args.email)) return true;
+  const list = invitedEmails();
+  if (list.length === 0) return args.alreadyKnown;
   return list.includes(args.email.trim().toLowerCase());
 }
 

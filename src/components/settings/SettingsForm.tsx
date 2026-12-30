@@ -9,6 +9,7 @@ import type { CefrLevel, CoachingProfile } from '@/lib/db/schema';
 
 type LanguagePairOption = {
   id: string;
+  code: string;
   displayName: string;
   targetLang: string;
 };
@@ -96,8 +97,7 @@ export function SettingsForm({
         }),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error ?? onboarding.genericError);
+        setError(onboarding.genericError);
         return;
       }
       setSaved(true);
@@ -129,7 +129,7 @@ export function SettingsForm({
                 }}
               />
               <span aria-hidden="true">{flagForLanguage(pair.targetLang)}</span>
-              <span className="font-semibold text-ink">{pair.displayName}</span>
+              <span className="font-semibold text-ink">{strings.pairNames[pair.code] ?? pair.displayName}</span>
             </label>
           ))}
         </div>

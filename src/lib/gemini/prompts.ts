@@ -188,8 +188,8 @@ export const QUICK_REPLY_INSTRUCTION =
 export const FACT_LEARNING_INSTRUCTION =
   '\n\nIf the learner mentioned something DURABLE about themselves this turn that you ' +
   'do not already know - their work, where they live, their family, a hobby, a plan - ' +
-  'put it in `learnedFact` as one short third-person sentence in English, e.g. "Has a ' +
-  'dog called Kiwi." Anything else, including their answer to the exercise itself, sets ' +
+  'put it in `learnedFact` as one short third-person sentence in the learner\'s OWN ' +
+  'language (the one you write error explanations in), e.g. "Has a dog called Kiwi." Anything else, including their answer to the exercise itself, sets ' +
   '`learnedFact` to null. Never ask a question just to collect one.';
 
 export const FREE_PRACTICE_LESSON_CONTEXT =

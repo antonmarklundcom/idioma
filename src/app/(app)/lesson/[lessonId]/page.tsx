@@ -59,7 +59,7 @@ export default async function LessonDetailPage({
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-5 py-8 sm:px-6 sm:py-10">
       <div>
         <p className="text-xs font-extrabold tracking-wide text-brand-600 uppercase dark:text-brand-300">
-          {lesson.level} · {formatTopic(lesson.topic)}
+          {lesson.level} · {formatTopic(lesson.topic, locale)}
         </p>
         <h1 className="heading-page mt-1">{lesson.title}</h1>
         <p className="mt-2 text-ink">{lead}</p>

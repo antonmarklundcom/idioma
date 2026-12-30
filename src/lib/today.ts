@@ -21,9 +21,15 @@ const SECONDS_PER_SPEAKING_TURN = 60;
 const SECONDS_PER_VOCAB_ITEM = 5;
 const SECONDS_PER_DIALOGUE_LINE = 6;
 
-export type TodayStepKind = 'review' | 'lesson' | 'speak';
+/** Hear a word from a finished lesson, tap its meaning. No model call, no typing. */
+const SECONDS_PER_LISTEN_ITEM = 12;
+/** How many listening questions a session carries once there is a finished lesson. */
+export const TODAY_LISTEN_ITEMS = 4;
+
+export type TodayStepKind = 'review' | 'listen' | 'lesson' | 'speak';
 
 export type TodaySessionShape = {
+  listenCount: number;
   dueCount: number;
   /** Words presented before the drills - free, and the drills assume them. */
   vocabCount: number;
@@ -47,12 +53,14 @@ export type TodaySessionShape = {
 export function todaySessionShape(
   dueCount: number,
   lessonContent: unknown | null,
+  listenCount = 0,
 ): TodaySessionShape {
   if (lessonContent == null) {
-    return { dueCount, vocabCount: 0, dialogueLineCount: 0, exerciseCount: 0 };
+    return { dueCount, listenCount, vocabCount: 0, dialogueLineCount: 0, exerciseCount: 0 };
   }
   return {
     dueCount,
+    listenCount,
     vocabCount: getLessonVocab(lessonContent).length,
     dialogueLineCount: toPlayerDialogue(lessonContent)?.lines.length ?? 0,
     // Deliberately NOT `toDialogueTurns`: the dialogue's learner lines are graded
@@ -68,9 +76,14 @@ export function todaySessionShape(
  * not be walked through an empty review round. Speaking always survives: it
  * needs no curriculum, which is what makes it the reliable last step.
  */
-export function buildTodaySteps({ dueCount, exerciseCount }: TodaySessionShape): TodayStepKind[] {
+export function buildTodaySteps({
+  dueCount,
+  listenCount,
+  exerciseCount,
+}: TodaySessionShape): TodayStepKind[] {
   const steps: TodayStepKind[] = [];
   if (dueCount > 0) steps.push('review');
+  if (listenCount > 0) steps.push('listen');
   if (exerciseCount > 0) steps.push('lesson');
   steps.push('speak');
   return steps;
@@ -82,7 +95,7 @@ export function buildTodaySteps({ dueCount, exerciseCount }: TodaySessionShape):
  * but not encouraging in a way the session can't honour.
  */
 export function estimateTodayMinutes(shape: TodaySessionShape): number {
-  const { dueCount, vocabCount, dialogueLineCount, exerciseCount } = shape;
+  const { dueCount, listenCount, vocabCount, dialogueLineCount, exerciseCount } = shape;
   // The words and the conversation are steps INSIDE the lesson step, and the player
   // only shows them when it has exercises to introduce. With no lesson step there is
   // no time to advertise for them.
@@ -93,6 +106,10 @@ export function estimateTodayMinutes(shape: TodaySessionShape): number {
         dialogueLineCount * SECONDS_PER_DIALOGUE_LINE
       : 0;
 
-  const seconds = dueCount * SRS.SECONDS_PER_ITEM + lessonSeconds + SECONDS_PER_SPEAKING_TURN;
+  const seconds =
+    dueCount * SRS.SECONDS_PER_ITEM +
+    listenCount * SECONDS_PER_LISTEN_ITEM +
+    lessonSeconds +
+    SECONDS_PER_SPEAKING_TURN;
   return Math.max(1, Math.round(seconds / 60));
 }

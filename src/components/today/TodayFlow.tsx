@@ -3,33 +3,22 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { LessonPlayer } from '@/components/lesson/LessonPlayer';
+import { ListenSession } from '@/components/listen/ListenSession';
 import { ReviewSession } from '@/components/review/ReviewSession';
 import { t, type Locale } from '@/lib/i18n';
+import type { ListenItem } from '@/lib/listening';
 import type { TodayStepKind } from '@/lib/today';
 import type { CoachingProfile } from '@/lib/db/schema';
 import type { PlayerDialogue, PlayerExercise } from '@/lib/lessons';
 import type { LessonVocabItem } from '@/lib/srs';
 import type { ReviewCard } from '@/types';
 
-// ROADMAP.md P0.4: an orchestrator, not a new practice mode. Every step is run by
-// the component that already owns it - ReviewSession grades reviews, LessonPlayer
-// walks lesson exercises and the closing free turn - so there is exactly one
-// grading path, the one that already existed. All this file adds is the order,
-// a progress line, and the finish screen.
-export function TodayFlow({
-  minutes,
-  steps,
-  cards,
-  lesson,
-  freePracticePrompt,
-  coachingProfile,
-  currentStreak,
-  locale,
-}: {
+type TodayFlowProps = {
   /** The session's advertised length, shown while it is still ahead of you. */
   minutes: number;
   steps: TodayStepKind[];
   cards: ReviewCard[];
+  listenItems: ListenItem[];
   lesson: {
     id: string;
     title: string;
@@ -43,7 +32,35 @@ export function TodayFlow({
   coachingProfile: CoachingProfile | null;
   currentStreak: number;
   locale: Locale;
-}) {
+};
+
+// ROADMAP.md P0.4: an orchestrator, not a new practice mode. Every step is run by
+// the component that already owns it - ReviewSession grades reviews, LessonPlayer
+// walks lesson exercises and the closing free turn - so there is exactly one
+// grading path, the one that already existed. All this file adds is the order,
+// a progress line, and the finish screen.
+//
+// The session is FROZEN when it starts. Every graded turn calls router.refresh() to
+// update the header, which re-renders /today with a session built from the new state:
+// one card fewer, a lesson already finished, ten new words due. Reading those props live
+// moved the steps under the learner's feet - answering the last warm-up card dropped the
+// warm-up, so "next" skipped the lesson altogether.
+export function TodayFlow(props: TodayFlowProps) {
+  const [session] = useState(props);
+  return <TodaySession {...session} currentStreak={props.currentStreak} />;
+}
+
+function TodaySession({
+  minutes,
+  steps,
+  cards,
+  listenItems,
+  lesson,
+  freePracticePrompt,
+  coachingProfile,
+  currentStreak,
+  locale,
+}: TodayFlowProps) {
   const strings = t(locale).today;
   const [stepIndex, setStepIndex] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
@@ -81,7 +98,13 @@ export function TodayFlow({
   }
 
   const stepLabel =
-    step === 'review' ? strings.stepReview : step === 'lesson' ? strings.stepLesson : strings.stepSpeak;
+    step === 'review'
+      ? strings.stepReview
+      : step === 'listen'
+        ? t(locale).listen.step
+        : step === 'lesson'
+          ? strings.stepLesson
+          : strings.stepSpeak;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -97,7 +120,7 @@ export function TodayFlow({
         <button
           type="button"
           onClick={() => advance(0)}
-          className="cursor-pointer text-sm font-semibold text-ink-muted underline"
+          className="min-h-11 shrink-0 cursor-pointer text-base font-semibold text-ink-muted underline"
         >
           {strings.skipStep}
         </button>
@@ -119,6 +142,10 @@ export function TodayFlow({
           locale={locale}
           onFinished={advance}
         />
+      )}
+
+      {step === 'listen' && (
+        <ListenSession items={listenItems} locale={locale} onFinished={() => advance(0)} />
       )}
 
       {step === 'lesson' && lesson && (

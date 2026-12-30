@@ -1,0 +1,532 @@
+[
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "road-trips-and-rural-travel",
+    "title": "¿El camino está asfaltado hasta allá?",
+    "position": 33,
+    "content": {
+      "canDo": "Efter den här lektionen kan du ringa ett gästhus på landet, fråga hur vägen är och boka rum.",
+      "intro": "Svenskans 'bli' heter olika saker på spanska. När något tillfälligt ändras säger man 'ponerse': 'el camino se pone feo' (vägen blir dålig). Se också upp med ordföljden. Efter 'si llueve' vill svenskan vända på verb och subjekt, men spanskan säger 'si llueve, el camino se pone feo'.",
+      "vocab": [
+        {
+          "term": "la ruta asfaltada",
+          "gloss": "den belagda landsvägen"
+        },
+        {
+          "term": "el camino de tierra",
+          "gloss": "jordvägen, den oasfalterade vägen",
+          "note": "Den röda jorden blir snabbt hal när det regnar"
+        },
+        {
+          "term": "el estado del camino",
+          "gloss": "väglaget"
+        },
+        {
+          "term": "el desvío",
+          "gloss": "avtagsvägen, omvägen"
+        },
+        {
+          "term": "el barro",
+          "gloss": "leran"
+        },
+        {
+          "term": "el temporal",
+          "gloss": "ovädret"
+        },
+        {
+          "term": "la posada",
+          "gloss": "gästhuset på landet"
+        },
+        {
+          "term": "la camioneta",
+          "gloss": "pickupen, den höga bilen"
+        },
+        {
+          "term": "el auto bajo",
+          "gloss": "den låga bilen, en vanlig personbil"
+        },
+        {
+          "term": "cargar nafta",
+          "gloss": "tanka"
+        },
+        {
+          "term": "quedar lejos",
+          "gloss": "ligga långt bort"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du ringer till ett gästhus på landet inför helgens utflykt.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Värd",
+            "text": "Hola, buenas tardes. ¿En qué te ayudo?",
+            "gloss": "Han svarar i telefonen och frågar vad han kan hjälpa dig med."
+          },
+          {
+            "speaker": "Du",
+            "text": "Queremos ir este fin de semana. ¿El camino está asfaltado hasta allá?",
+            "gloss": "Säg att ni vill komma i helgen och fråga om vägen är asfalterad hela vägen fram."
+          },
+          {
+            "speaker": "Värd",
+            "text": "La ruta sí, pero después del desvío son cinco kilómetros de tierra.",
+            "gloss": "Landsvägen är det, men efter avtagsvägen är det fem kilometer jordväg."
+          },
+          {
+            "speaker": "Du",
+            "text": "¿Y si llueve? Vamos en un auto bajo.",
+            "gloss": "Fråga vad som händer om det regnar, och berätta att ni kör en låg bil."
+          },
+          {
+            "speaker": "Värd",
+            "text": "Si llueve fuerte, el camino se pone feo. Llamame antes de salir.",
+            "gloss": "Vid kraftigt regn blir vägen dålig. Han vill att du ringer innan ni åker."
+          },
+          {
+            "speaker": "Du",
+            "text": "Dale, te llamo el viernes. ¿Nos reservás una habitación para dos noches?",
+            "gloss": "Lova att ringa på fredag och be honom boka ett rum åt er i två nätter."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du sitter i bilen med familjen och ska långt ut på landet. Föreslå att ni tankar innan ni lämnar stan, och fråga om det är långt kvar.",
+          "targetHints": [
+            "¿Cargamos nafta antes de salir de la ciudad?",
+            "¿Queda lejos todavía?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Anoche hubo un temporal y hay mucho barro. Si hoy sale el sol, mañana a la tarde ya van a poder pasar.",
+          "prompt": "Värden på gästhuset berättar om vägen. Vad har hänt, och när tror han att ni kan ta er fram?",
+          "targetHints": [
+            "hubo un temporal y hay barro",
+            "mañana a la tarde"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Cuando llueve mucho, el camino se ___ feo.",
+          "prompt": "Berätta att vägen blir dålig när det regnar mycket. Fyll i verbet som betyder 'bli' när något tillfälligt ändras.",
+          "answer": "Cuando llueve mucho, el camino se pone feo.",
+          "targetHints": [
+            "pone"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Det har regnat hela natten. Ring gästhuset, fråga hur vägen ser ut och om ni kan komma fram med en vanlig bil. Föreslå en annan dag om det inte går.",
+          "targetHints": [
+            "¿Cómo está el camino después de la lluvia?",
+            "¿Se puede llegar con un auto bajo?",
+            "Si no se puede, vamos el sábado que viene."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "bargaining-and-volume-purchases",
+    "title": "¿En cuánto me dejás los tres?",
+    "position": 34,
+    "content": {
+      "canDo": "Efter den här lektionen kan du pruta vänligt på marknaden när du köper flera saker, fråga om kvaliteten och be att få fundera på saken.",
+      "intro": "Svenskan säger 'skulle du kunna' och 'jag skulle vilja' med ett extra ord. Spanskan lägger i stället 'skulle' i verbets ändelse: 'podrías', 'me gustaría'. Leta alltså inte efter ett eget ord för 'skulle'. På marknaden låter det mjukt och vänligt: '¿me harías un descuento?'.",
+      "vocab": [
+        {
+          "term": "el puesto",
+          "gloss": "marknadsståndet"
+        },
+        {
+          "term": "regatear",
+          "gloss": "pruta"
+        },
+        {
+          "term": "la rebaja",
+          "gloss": "prisnedsättningen"
+        },
+        {
+          "term": "el precio final",
+          "gloss": "det sista budet, vad det kostar när allt är klart"
+        },
+        {
+          "term": "dejar en",
+          "gloss": "sälja för ett visst pris",
+          "note": "Det vanliga verbet när någon ger dig ett bud"
+        },
+        {
+          "term": "la calidad",
+          "gloss": "hur bra varan är gjord"
+        },
+        {
+          "term": "el cuero",
+          "gloss": "lädret"
+        },
+        {
+          "term": "la costura",
+          "gloss": "sömmen"
+        },
+        {
+          "term": "fallado",
+          "gloss": "defekt, med fel på",
+          "note": "Om en vara, till exempel en trasig dragkedja"
+        },
+        {
+          "term": "sin compromiso",
+          "gloss": "utan köptvång"
+        },
+        {
+          "term": "pensarlo",
+          "gloss": "fundera på saken"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du är på Mercado 4 i Asunción och tittar på termosar klädda i läder, som ska bli presenter.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Försäljare",
+            "text": "Mirá nomás, sin compromiso. Son todos hechos a mano.",
+            "gloss": "Han säger att du gärna får titta utan att köpa. Allt är gjort för hand."
+          },
+          {
+            "speaker": "Du",
+            "text": "Son muy lindos. ¿El cuero es de buena calidad?",
+            "gloss": "Säg att de är fina och fråga om lädret är av god kvalitet."
+          },
+          {
+            "speaker": "Försäljare",
+            "text": "Sí, mirá la costura. Cada uno sale ciento cincuenta mil.",
+            "gloss": "Ja, och han visar sömmen. De kostar 150 000 styck."
+          },
+          {
+            "speaker": "Du",
+            "text": "¿Me harías un descuento si llevo tres?",
+            "gloss": "Fråga artigt om du skulle kunna få rabatt om du tar tre."
+          },
+          {
+            "speaker": "Försäljare",
+            "text": "Si llevás tres, te dejo todo en cuatrocientos mil.",
+            "gloss": "Tar du tre får du alla för 400 000."
+          },
+          {
+            "speaker": "Du",
+            "text": "Me gustaría pensarlo un poco. ¿Hasta qué hora están?",
+            "gloss": "Säg att du skulle vilja fundera lite och fråga hur länge de har öppet."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du vill köpa tre likadana väskor till barnbarnen. Fråga försäljaren vad slutpriset blir om du tar alla tre.",
+          "targetHints": [
+            "¿En cuánto me dejás los tres?",
+            "¿Cuál es el precio final si llevo tres bolsos?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Este bolso está un poco fallado, mirá la costura. Por eso te lo dejo en la mitad de precio.",
+          "prompt": "Försäljaren erbjuder dig en väska billigare. Vad är det för fel, och vilket pris får du?",
+          "targetHints": [
+            "fallado en la costura",
+            "la mitad de precio"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "¿Me ___ una rebaja si pago en efectivo?",
+          "prompt": "Fråga artigt om säljaren skulle kunna sänka priset. Fyll i verbet 'göra' i du-form, i den form som motsvarar 'skulle göra'.",
+          "answer": "¿Me harías una rebaja si pago en efectivo?",
+          "targetHints": [
+            "harías"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Priset är högre än du hade tänkt dig. Säg vänligt att det är lite dyrt, föreslå ett eget pris för två stycken och fråga om du kan byta varan om något är fel med den.",
+          "targetHints": [
+            "Es muy lindo, pero es un poco caro para mí.",
+            "¿Me dejarías los dos en doscientos mil?",
+            "¿Lo podría cambiar si está fallado?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "home-security-and-locksmiths",
+    "title": "Me quedé afuera sin la llave",
+    "position": 35,
+    "content": {
+      "canDo": "Efter den här lektionen kan du förklara att du är utelåst, be om hjälp med lås och grind och få en extra nyckel gjord.",
+      "intro": "När något händer av misstag säger spanskan att saken 'försvann för mig': 'se me perdió la llave' (jag tappade bort nyckeln). Säger du 'perdí la llave' blir du förstådd, men det låter mer som ditt eget fel. På samma sätt: 'se me cayó' (jag tappade den).",
+      "vocab": [
+        {
+          "term": "la llave",
+          "gloss": "nyckeln"
+        },
+        {
+          "term": "la copia",
+          "gloss": "dubbletten",
+          "note": "Det du ber om när fler i huset behöver kunna låsa upp"
+        },
+        {
+          "term": "la cerradura",
+          "gloss": "låset i dörren"
+        },
+        {
+          "term": "trabarse",
+          "gloss": "fastna, kärva",
+          "note": "Om lås, dörrar och dragkedjor"
+        },
+        {
+          "term": "el candado",
+          "gloss": "hänglåset"
+        },
+        {
+          "term": "el portón",
+          "gloss": "grinden, porten mot gatan",
+          "note": "Öppnas ofta med motor"
+        },
+        {
+          "term": "el control",
+          "gloss": "fjärrkontrollen",
+          "note": "Samma ord för den till teven"
+        },
+        {
+          "term": "la pila",
+          "gloss": "det lilla batteriet"
+        },
+        {
+          "term": "el timbre",
+          "gloss": "ringklockan"
+        },
+        {
+          "term": "el cerrajero",
+          "gloss": "låssmeden"
+        },
+        {
+          "term": "quedarse afuera",
+          "gloss": "bli utelåst"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du har varit ute på promenad och kommer inte in i huset. Du ringer din svärdotter.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Svärdotter",
+            "text": "Hola, ¿todo bien?",
+            "gloss": "Hon svarar och frågar om allt är bra."
+          },
+          {
+            "speaker": "Du",
+            "text": "Más o menos. Me quedé afuera y no tengo la llave.",
+            "gloss": "Säg att det är si och så. Du är utelåst och har ingen nyckel."
+          },
+          {
+            "speaker": "Svärdotter",
+            "text": "¡Ay, no! ¿Se te perdió?",
+            "gloss": "Hon frågar om du har tappat bort den."
+          },
+          {
+            "speaker": "Du",
+            "text": "No, se me quedó adentro, sobre la mesa.",
+            "gloss": "Svara nej och förklara att du råkade glömma den inne, på bordet."
+          },
+          {
+            "speaker": "Svärdotter",
+            "text": "Tranqui. Tocale el timbre a la vecina, ella tiene una copia.",
+            "gloss": "Hon säger att det är lugnt. Ring på hos grannen, hon har en extranyckel."
+          },
+          {
+            "speaker": "Du",
+            "text": "Qué suerte. Le toco el timbre y después te aviso.",
+            "gloss": "Säg att det var tur, att du ringer på hos henne och hör av dig sedan."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du går till låssmeden. Be om två extra nycklar till ytterdörren och fråga när de är klara.",
+          "targetHints": [
+            "Necesito dos copias de esta llave, por favor.",
+            "¿Para cuándo van a estar?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "La llave está bien, el problema es la cerradura, que está trabada. En media hora te la arreglo, no hace falta cambiarla.",
+          "prompt": "Låssmeden har tittat på dörren. Vad är det som krånglar, och hur lång tid tar det att laga?",
+          "targetHints": [
+            "la cerradura está trabada",
+            "media hora"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Se me ___ la llave y no la encuentro.",
+          "prompt": "Berätta att du har tappat bort nyckeln. Fyll i verbet 'tappa bort' i preteritum. Det ska stämma med nyckeln, inte med dig.",
+          "answer": "Se me perdió la llave y no la encuentro.",
+          "targetHints": [
+            "perdió"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Grinden går inte att öppna. Ring någon i familjen, förklara att fjärrkontrollen inte fungerar, fråga om det kan vara batteriet och hur du öppnar grinden för hand.",
+          "targetHints": [
+            "El portón no se abre con el control.",
+            "¿Puede ser la pila?",
+            "¿Cómo se abre el portón a mano?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "coordinating-community-favors",
+    "title": "¿Me das una mano?",
+    "position": 36,
+    "content": {
+      "canDo": "Efter den här lektionen kan du be en granne om en tjänst, låna något, komma överens om när du lämnar tillbaka det och tacka ordentligt.",
+      "intro": "Små ord som 'den' och 'det' hamnar efter verbet på svenska: 'jag lämnar tillbaka den'. På spanska står de före: 'te la devuelvo mañana'. Välj 'lo' eller 'la' efter ordet du syftar på: 'el taladro' blir 'lo', 'la escalera' blir 'la'.",
+      "vocab": [
+        {
+          "term": "dar una mano",
+          "gloss": "hjälpa till",
+          "note": "Vardagligt och vänligt, precis som svenskans 'ge ett handtag'"
+        },
+        {
+          "term": "prestar",
+          "gloss": "låna ut",
+          "note": "Bara åt det hållet: det är ägaren som gör det"
+        },
+        {
+          "term": "devolver",
+          "gloss": "lämna tillbaka"
+        },
+        {
+          "term": "la escalera",
+          "gloss": "stegen",
+          "note": "Betyder också trappan"
+        },
+        {
+          "term": "el globo",
+          "gloss": "ballongen"
+        },
+        {
+          "term": "colgar",
+          "gloss": "hänga upp"
+        },
+        {
+          "term": "la sorpresa",
+          "gloss": "överraskningen"
+        },
+        {
+          "term": "avisar con tiempo",
+          "gloss": "säga till i god tid"
+        },
+        {
+          "term": "ponerse de acuerdo",
+          "gloss": "komma överens"
+        },
+        {
+          "term": "contar con",
+          "gloss": "lita på, räkna med någon"
+        },
+        {
+          "term": "agradecer de corazón",
+          "gloss": "tacka av hela sitt hjärta"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du förbereder ett barnbarns födelsedag och knackar på hos grannen.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Granne",
+            "text": "¡Hola! ¿Qué tal? ¿Necesitás algo?",
+            "gloss": "Han hälsar och frågar om du behöver något."
+          },
+          {
+            "speaker": "Du",
+            "text": "Sí, un favor. ¿Me prestás una escalera?",
+            "gloss": "Säg att du vill be om en tjänst och fråga om du får låna en stege."
+          },
+          {
+            "speaker": "Granne",
+            "text": "Claro. ¿Para qué la necesitás?",
+            "gloss": "Självklart, men han undrar vad du ska ha den till."
+          },
+          {
+            "speaker": "Du",
+            "text": "Para colgar los globos. El sábado hay un cumpleaños.",
+            "gloss": "Förklara att du ska hänga upp ballonger och att det är födelsedag på lördag."
+          },
+          {
+            "speaker": "Granne",
+            "text": "¡Qué lindo! Si querés, te doy una mano.",
+            "gloss": "Han tycker att det låter trevligt och erbjuder sig att hjälpa till."
+          },
+          {
+            "speaker": "Du",
+            "text": "Te agradezco de corazón. El domingo te la devuelvo.",
+            "gloss": "Tacka honom varmt och lova att lämna tillbaka stegen på söndag."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Ni behöver fler stolar till kalaset. Fråga grannen om du kan få låna några på lördag, och säg när du lämnar tillbaka dem.",
+          "targetHints": [
+            "¿Me prestás unas sillas para el sábado?",
+            "Te las devuelvo el domingo."
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Contá conmigo para el sábado. Puedo llevar las mesas, pero llego recién después de las cuatro porque trabajo.",
+          "prompt": "En vän erbjuder sig att hjälpa till med kalaset. Vad kan han ta med sig, och när kommer han tidigast?",
+          "targetHints": [
+            "llevar las mesas",
+            "después de las cuatro"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Gracias por la escalera. Mañana te ___ devuelvo.",
+          "prompt": "Lova att lämna tillbaka stegen i morgon. Fyll i det lilla ordet som betyder 'den' och syftar på stegen.",
+          "answer": "Gracias por la escalera. Mañana te la devuelvo.",
+          "targetHints": [
+            "te la devuelvo"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Kalaset är över. Tacka grannen för all hjälp, säg att du har stegen med dig och erbjud dig att hjälpa till nästa gång han behöver det.",
+          "targetHints": [
+            "Gracias por ayudarnos con la fiesta.",
+            "Acá está la escalera, te la devuelvo.",
+            "Cuando necesites algo, avisame y te doy una mano."
+          ]
+        }
+      ]
+    }
+  }
+]

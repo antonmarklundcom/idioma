@@ -48,6 +48,7 @@ export function PlacementRun({
   const messageForError = useCallback(
     (kind: ApiErrorKind, fallback: string) => {
       if (kind === 'rate_limited') return strings.rateLimited;
+      if (kind === 'busy') return strings.tutorBusy;
       if (kind === 'timeout') return strings.timedOut;
       if (kind === 'network') return strings.networkError;
       return fallback;
@@ -87,7 +88,7 @@ export function PlacementRun({
         }),
       });
       if (!result.ok) {
-        setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntAnalyze));
+        setErrorMessage(messageForError(result.kind, strings.couldntAnalyze));
         setStatus('error');
         return;
       }
@@ -117,7 +118,7 @@ export function PlacementRun({
         body: JSON.stringify({ level }),
       });
       if (!result.ok) {
-        setErrorMessage(messageForError(result.kind, result.message ?? strings.couldntSave));
+        setErrorMessage(messageForError(result.kind, strings.couldntSave));
         setStatus('error');
         return;
       }

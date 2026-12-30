@@ -1,0 +1,538 @@
+[
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "talking-about-sweden",
+    "title": "¿Cómo es la vida en Suecia?",
+    "position": 25,
+    "content": {
+      "canDo": "Efter den här lektionen kan du berätta om Sverige för den som frågar: årstiderna, ljuset, naturen och vad du saknar när du är borta.",
+      "intro": "Svenskans 'man' har ingen direkt motsvarighet i ett eget ord. I stället sätter du ett litet 'se' framför verbet: 'man äter tidigt' blir 'se come temprano'. Tänk också på att vädret 'gör' i stället för att 'vara': det heter 'hace frío', inte 'es frío'.",
+      "vocab": [
+        {
+          "term": "la nieve",
+          "gloss": "snön"
+        },
+        {
+          "term": "el invierno",
+          "gloss": "vintern"
+        },
+        {
+          "term": "la estación del año",
+          "gloss": "årstiden"
+        },
+        {
+          "term": "oscurecer",
+          "gloss": "mörkna",
+          "note": "Om kvällen, när ljuset försvinner"
+        },
+        {
+          "term": "el sol de medianoche",
+          "gloss": "solen som aldrig går ner på sommaren"
+        },
+        {
+          "term": "el bosque",
+          "gloss": "skogen"
+        },
+        {
+          "term": "el lago",
+          "gloss": "insjön"
+        },
+        {
+          "term": "la calefacción",
+          "gloss": "värmen i huset (elementen)",
+          "note": "I Paraguay saknar många hus uppvärmning, så ordet kan behöva förklaras"
+        },
+        {
+          "term": "criarse",
+          "gloss": "växa upp",
+          "note": "Används om platsen där man var barn"
+        },
+        {
+          "term": "acostumbrarse a",
+          "gloss": "vänja sig vid"
+        },
+        {
+          "term": "extrañar",
+          "gloss": "sakna, längta efter",
+          "note": "Används både om människor och om platser"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du sitter på gården och dricker tereré med en granne som är nyfiken på Sverige.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Granne",
+            "text": "¿Y cómo es Suecia? Dicen que hace muchísimo frío.",
+            "gloss": "Hon undrar hur Sverige är och har hört att det är väldigt kallt."
+          },
+          {
+            "speaker": "Du",
+            "text": "En invierno sí, y además oscurece muy temprano.",
+            "gloss": "Säg att det stämmer på vintern och att det dessutom mörknar tidigt."
+          },
+          {
+            "speaker": "Granne",
+            "text": "¡Qué increíble! ¿Y en verano?",
+            "gloss": "Hon tycker att det låter otroligt och frågar om sommaren."
+          },
+          {
+            "speaker": "Du",
+            "text": "En verano hay luz hasta muy tarde y la gente se baña en los lagos.",
+            "gloss": "Berätta om de ljusa kvällarna och att folk badar i sjöarna."
+          },
+          {
+            "speaker": "Granne",
+            "text": "¿Y qué es lo que más extrañás cuando estás acá?",
+            "gloss": "Hon frågar vad du saknar mest när du är här."
+          },
+          {
+            "speaker": "Du",
+            "text": "Extraño el bosque, pero allá extraño a mi familia de acá.",
+            "gloss": "Säg att du saknar skogen, men att du där hemma saknar familjen här."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "En släkting frågar var i Sverige du kommer ifrån. Berätta var du växte upp och hur naturen ser ut där.",
+          "targetHints": [
+            "Me crié en un pueblo chico.",
+            "Cerca de mi casa hay un bosque y un lago."
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Yo nunca vi la nieve. ¿Es cierto que en invierno oscurece a las tres de la tarde?",
+          "prompt": "Grannen berättar något om sig själv och ställer sedan en fråga. Vad har hon aldrig sett, och vad undrar hon?",
+          "targetHints": [
+            "nunca vi la nieve",
+            "oscurece a las tres de la tarde"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "En Suecia ___ sueco, pero mucha gente entiende inglés.",
+          "prompt": "Berätta att man talar svenska i Sverige. Fyll i två ord: det lilla ordet som motsvarar 'man', och verbet 'tala'.",
+          "answer": "En Suecia se habla sueco, pero mucha gente entiende inglés.",
+          "targetHints": [
+            "se habla"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Jämför livet i Sverige med livet i Paraguay. Berätta om en årstid, något man brukar göra då, och vad som var svårast att vänja sig vid här.",
+          "targetHints": [
+            "En verano se come afuera, en el jardín.",
+            "Me costó acostumbrarme al calor.",
+            "Acá la gente se queda charlando después de comer."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "long-distance-bus-to-encarnacion",
+    "title": "Dos pasajes para Encarnación",
+    "position": 26,
+    "content": {
+      "canDo": "Efter den här lektionen kan du köpa biljetter till en långfärdsbuss, fråga om resvägen och ta reda på varifrån bussen går.",
+      "intro": "Två små ord ställer till det för svenskar: 'por' och 'para'. Resans mål och en bestämd dag får 'para' ('un pasaje para Encarnación, para el viernes'), medan vägen dit får 'por' ('pasa por San Ignacio'). Tänk 'till' för det första och 'via' för det andra.",
+      "vocab": [
+        {
+          "term": "la terminal",
+          "gloss": "busstationen",
+          "note": "Där långfärdsbussarna går, inte stadsbussarna"
+        },
+        {
+          "term": "sacar el pasaje",
+          "gloss": "köpa biljetten"
+        },
+        {
+          "term": "ida y vuelta",
+          "gloss": "tur och retur"
+        },
+        {
+          "term": "la plataforma",
+          "gloss": "platsen där bussen står och väntar",
+          "note": "Fråga efter numret när du köper biljetten"
+        },
+        {
+          "term": "el asiento reclinable",
+          "gloss": "sätet som går att fälla bakåt"
+        },
+        {
+          "term": "el pasillo",
+          "gloss": "mittgången",
+          "note": "Säg det här om du vill kunna sträcka på benen"
+        },
+        {
+          "term": "el equipaje",
+          "gloss": "bagaget"
+        },
+        {
+          "term": "la demora",
+          "gloss": "förseningen"
+        },
+        {
+          "term": "el horario",
+          "gloss": "tidtabellen, avgångstiden"
+        },
+        {
+          "term": "hacer una parada",
+          "gloss": "göra ett uppehåll på vägen"
+        },
+        {
+          "term": "la costanera",
+          "gloss": "strandpromenaden",
+          "note": "Den i Encarnación är känd och ligger längs floden Paraná"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du och ditt ressällskap står vid biljettluckan på busstationen i Asunción.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Försäljare",
+            "text": "Buenas, ¿para dónde viajan?",
+            "gloss": "Han hälsar och frågar vart ni ska resa."
+          },
+          {
+            "speaker": "Du",
+            "text": "Para Encarnación. Queremos dos pasajes de ida y vuelta para el viernes.",
+            "gloss": "Säg vart ni ska och be om två biljetter tur och retur till fredag."
+          },
+          {
+            "speaker": "Försäljare",
+            "text": "Tengo uno directo a las ocho. ¿Pasillo o ventanilla?",
+            "gloss": "Det finns en direktbuss klockan åtta. Han frågar om ni vill sitta vid mittgången eller fönstret."
+          },
+          {
+            "speaker": "Du",
+            "text": "Un pasillo y una ventanilla, por favor. ¿Cuánto dura el viaje?",
+            "gloss": "Be om en plats av varje sort och fråga hur lång tid resan tar."
+          },
+          {
+            "speaker": "Försäljare",
+            "text": "Unas seis horas, si no hay demora. Sale de la plataforma doce.",
+            "gloss": "Ungefär sex timmar om bussen inte blir försenad. Den går från plattform tolv."
+          },
+          {
+            "speaker": "Du",
+            "text": "Perfecto. ¿Dónde dejamos el equipaje?",
+            "gloss": "Säg att det blir bra och fråga var ni lämnar bagaget."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Ring bussbolaget. Fråga vilka tider det går bussar till Encarnación på lördag och om det finns någon som är direkt.",
+          "targetHints": [
+            "¿Qué horarios tienen para Encarnación el sábado?",
+            "¿Hay alguno directo?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Atención, señores pasajeros: el colectivo de las ocho tiene una demora de cuarenta minutos y ahora sale de la plataforma cinco.",
+          "prompt": "Du hör ett utrop på busstationen. Hur mycket försenad är bussen, och vad har ändrats?",
+          "targetHints": [
+            "cuarenta minutos de demora",
+            "sale de la plataforma cinco"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "¿Este colectivo pasa ___ San Ignacio?",
+          "prompt": "Fråga om bussen går via San Ignacio. Fyll i det lilla ordet som betyder 'via'.",
+          "answer": "¿Este colectivo pasa por San Ignacio?",
+          "targetHints": [
+            "pasa por"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Du vill resa hem till Asunción på söndag. Köp biljetten, be om en plats vid mittgången och fråga om bussen gör något uppehåll där man kan äta.",
+          "targetHints": [
+            "Quiero un pasaje para Asunción, para el domingo.",
+            "Prefiero un asiento del lado del pasillo.",
+            "¿El colectivo hace una parada para comer algo?"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "visiting-the-jesuit-missions",
+    "title": "Acá vivían familias guaraníes",
+    "position": 27,
+    "content": {
+      "canDo": "Efter den här lektionen kan du följa med på en visning av de gamla jesuitmissionerna och ställa frågor om hur livet var där och vad som hände.",
+      "intro": "Svenskan klarar sig med ett enda preteritum, men spanskan har två. Det som pågick eller var vanligt får imperfekt: 'vivían acá' (de bodde här). Det som hände och blev klart får pretérito: 'construyeron la iglesia' (de byggde kyrkan).",
+      "vocab": [
+        {
+          "term": "las ruinas",
+          "gloss": "resterna av gamla byggnader"
+        },
+        {
+          "term": "la reducción",
+          "gloss": "jesuiternas missionsby",
+          "note": "Ordet möter du på skyltarna i Trinidad och Jesús"
+        },
+        {
+          "term": "el siglo",
+          "gloss": "århundradet",
+          "note": "Spanskan räknar som i 'det artonde', alltså ett mer än svenskans 1700-tal"
+        },
+        {
+          "term": "la piedra",
+          "gloss": "stenen"
+        },
+        {
+          "term": "construir",
+          "gloss": "bygga"
+        },
+        {
+          "term": "tallar",
+          "gloss": "snida, hugga ut figurer",
+          "note": "Om trä och sten"
+        },
+        {
+          "term": "el taller",
+          "gloss": "verkstaden",
+          "note": "Samma ord används om bilverkstaden"
+        },
+        {
+          "term": "la visita guiada",
+          "gloss": "rundturen där någon berättar"
+        },
+        {
+          "term": "la entrada",
+          "gloss": "inträdet, biljetten in",
+          "note": "Kan också betyda själva ingången"
+        },
+        {
+          "term": "la época",
+          "gloss": "tiden, perioden",
+          "note": "Om en tid i historien eller i livet"
+        },
+        {
+          "term": "sacar fotos",
+          "gloss": "fotografera"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du besöker jesuitmissionen i Trinidad, inte långt från Encarnación, och går med på en visning.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Guide",
+            "text": "Bienvenidos a Trinidad. ¿Es la primera vez que vienen?",
+            "gloss": "Hon hälsar er välkomna och frågar om det är första gången ni kommer."
+          },
+          {
+            "speaker": "Du",
+            "text": "Sí, es la primera vez. ¿Quiénes vivían acá?",
+            "gloss": "Svara ja och fråga vilka som bodde här."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Vivían familias guaraníes con unos pocos padres jesuitas.",
+            "gloss": "Här bodde guaranífamiljer och några få jesuitpräster."
+          },
+          {
+            "speaker": "Du",
+            "text": "¿Y quiénes construyeron la iglesia?",
+            "gloss": "Fråga vilka som byggde kyrkan."
+          },
+          {
+            "speaker": "Guide",
+            "text": "La construyeron los guaraníes, piedra por piedra, en el siglo dieciocho.",
+            "gloss": "Guaraníerna byggde den, sten för sten, på 1700-talet."
+          },
+          {
+            "speaker": "Du",
+            "text": "Es impresionante. ¿Se pueden sacar fotos?",
+            "gloss": "Säg att det är imponerande och fråga om man får fotografera."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Du står i kassan vid ruinerna. Be om två inträdesbiljetter och fråga när nästa visning börjar.",
+          "targetHints": [
+            "Dos entradas, por favor.",
+            "¿A qué hora empieza la próxima visita guiada?"
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "De este lado estaban los talleres. Ahí la gente tallaba madera y hacía instrumentos. Después los jesuitas tuvieron que irse.",
+          "prompt": "Guiden pekar mot en plats. Vad gjorde människorna där förr i tiden, och vad hände sedan?",
+          "targetHints": [
+            "tallaba madera y hacía instrumentos",
+            "los jesuitas tuvieron que irse"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "En esa época ___ muchas familias en este lugar.",
+          "prompt": "Berätta att många familjer bodde här på den tiden. Fyll i verbet 'bo' i den form som beskriver hur det var förr.",
+          "answer": "En esa época vivían muchas familias en este lugar.",
+          "targetHints": [
+            "vivían"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Tillbaka hos familjen vill alla höra om resan. Berätta vart ni åkte, hur vädret var och vad du tyckte bäst om.",
+          "targetHints": [
+            "Fuimos a Trinidad y vimos las ruinas.",
+            "Hacía mucho calor y había poca sombra.",
+            "Lo que más me gustó fue la iglesia."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "languagePairCode": "es-PY>sv-speaker",
+    "level": "B1",
+    "topic": "crossing-to-argentina",
+    "title": "Cuando crucemos el puente",
+    "position": 28,
+    "content": {
+      "canDo": "Efter den här lektionen kan du svara på vanliga frågor vid gränsen, förklara varför du reser och berätta vad ni ska göra när ni kommit över.",
+      "intro": "När något ännu inte har hänt räcker det inte med presens efter 'cuando', som det gör efter svenskans 'när'. 'När vi kommer fram ringer jag' blir 'cuando lleguemos, te llamo', med konjunktiv. Men om vanor är det presens: 'cuando llegamos tarde, comemos algo rápido'.",
+      "vocab": [
+        {
+          "term": "la frontera",
+          "gloss": "gränsen"
+        },
+        {
+          "term": "el puente",
+          "gloss": "bron",
+          "note": "Mellan Encarnación och Posadas går den över floden Paraná"
+        },
+        {
+          "term": "cruzar",
+          "gloss": "ta sig över, passera"
+        },
+        {
+          "term": "la aduana",
+          "gloss": "tullen"
+        },
+        {
+          "term": "el sello",
+          "gloss": "stämpeln i passet"
+        },
+        {
+          "term": "el motivo del viaje",
+          "gloss": "anledningen till resan",
+          "note": "En vanlig fråga i passkontrollen"
+        },
+        {
+          "term": "ir de paseo",
+          "gloss": "åka på utflykt för nöjes skull"
+        },
+        {
+          "term": "mostrar",
+          "gloss": "visa upp"
+        },
+        {
+          "term": "los pesos argentinos",
+          "gloss": "valutan på andra sidan floden"
+        },
+        {
+          "term": "del otro lado",
+          "gloss": "på andra sidan"
+        },
+        {
+          "term": "quedarse",
+          "gloss": "stanna kvar"
+        }
+      ],
+      "dialogue": {
+        "setup": "Du och din familj är i passkontrollen på väg från Encarnación till Posadas i Argentina.",
+        "learnerSpeaker": "Du",
+        "lines": [
+          {
+            "speaker": "Tjänsteman",
+            "text": "Buenos días. ¿Cuál es el motivo del viaje?",
+            "gloss": "Han hälsar och frågar varför ni reser."
+          },
+          {
+            "speaker": "Du",
+            "text": "Vamos de paseo a Posadas, solo por el día.",
+            "gloss": "Säg att ni ska på utflykt till Posadas, bara över dagen."
+          },
+          {
+            "speaker": "Tjänsteman",
+            "text": "¿Y cuándo vuelven a Paraguay?",
+            "gloss": "Han frågar när ni kommer tillbaka till Paraguay."
+          },
+          {
+            "speaker": "Du",
+            "text": "Volvemos esta noche, cuando terminemos de cenar.",
+            "gloss": "Svara att ni åker tillbaka i kväll, när ni har ätit middag."
+          },
+          {
+            "speaker": "Tjänsteman",
+            "text": "Muy bien. Ahora pasen por la aduana, por favor.",
+            "gloss": "Han säger att det är bra och att ni ska gå vidare genom tullen."
+          },
+          {
+            "speaker": "Du",
+            "text": "Gracias. ¿Tenemos que mostrar el pasaporte otra vez?",
+            "gloss": "Tacka och fråga om ni måste visa passet en gång till."
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "type": "speak_prompt",
+          "prompt": "Gränspolisen frågar vad ni ska göra i Argentina och hur länge ni stannar. Svara att ni är på utflykt och åker tillbaka i kväll.",
+          "targetHints": [
+            "Vamos de paseo.",
+            "Nos quedamos solo por el día y volvemos esta noche."
+          ]
+        },
+        {
+          "type": "listen_prompt",
+          "audioText": "Hoy hay mucha gente en el puente. Cuando pasen la aduana, espérenme del otro lado, al lado del quiosco.",
+          "prompt": "Din svärson måste parkera och ger er en instruktion. Hur är det på bron i dag, och var ska ni vänta på honom?",
+          "targetHints": [
+            "mucha gente en el puente",
+            "del otro lado, al lado del quiosco"
+          ]
+        },
+        {
+          "type": "fill_gap_speak",
+          "sentence": "Cuando ___ a Posadas, te mando un mensaje.",
+          "prompt": "Lova att skriva när ni kommer fram. Fyll i verbet 'komma fram' i vi-form. Tänk på att det inte har hänt ännu.",
+          "answer": "Cuando lleguemos a Posadas, te mando un mensaje.",
+          "targetHints": [
+            "lleguemos"
+          ]
+        },
+        {
+          "type": "speak_prompt",
+          "prompt": "Berätta för din svärdotter om planen för dagen: vad ni ska göra när ni har kommit över bron, var du vill växla pengar och när ni ringer henne.",
+          "targetHints": [
+            "Cuando crucemos el puente, vamos a tomar un café.",
+            "Quiero cambiar plata a pesos argentinos.",
+            "Te llamamos cuando volvamos."
+          ]
+        }
+      ]
+    }
+  }
+]

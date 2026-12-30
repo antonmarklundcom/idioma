@@ -70,7 +70,12 @@ export function InstallPrompt() {
   // `users.nativeLang`. The iOS hint is the one that matters most here: es/sv
   // learners need to actually understand the Share -> Add to Home Screen steps.
   const [locale] = useState<Locale>(() =>
-    typeof navigator === 'undefined' ? 'en' : normalizeLocale(navigator.language),
+    typeof document === 'undefined'
+      ? 'en'
+      : // <html lang> is the learner's own setting once a page has rendered (HtmlLang).
+        normalizeLocale(
+          document.documentElement.lang !== 'en' ? document.documentElement.lang : navigator.language,
+        ),
   );
   const strings = t(locale).installPrompt;
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
