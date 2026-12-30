@@ -213,7 +213,7 @@ export function PlacementRun({
         </p>
       )}
 
-      <Link href="/today" className="text-sm font-bold text-ink-muted">
+      <Link href="/today" className="min-h-11 content-center text-sm font-bold text-ink-muted">
         {currentLevel ? strings.skipKeeping(currentLevel) : strings.skip}
       </Link>
     </div>

@@ -205,7 +205,7 @@ export default async function LessonPage({
           the way back to the full list is always visible. */}
       {allLessons.length > 0 && (
         <details open={filtering} className="card">
-          <summary className="cursor-pointer text-sm font-bold text-ink">
+          <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-ink">
             {strings.lessons.filters}
           </summary>
 

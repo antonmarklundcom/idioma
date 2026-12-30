@@ -255,7 +255,7 @@ export function ReviewSession({
               <button
                 type="button"
                 onClick={() => setTyping(false)}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted"
               >
                 {strings.useMicInstead}
               </button>
@@ -283,7 +283,7 @@ export function ReviewSession({
               <button
                 type="button"
                 onClick={() => setTyping(true)}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline"
               >
                 {strings.typeInstead}
               </button>
@@ -294,7 +294,7 @@ export function ReviewSession({
                   setRevealed(true);
                   setFeedback(null);
                 }}
-                className="-mx-2 -my-1 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline disabled:opacity-50"
+                className="-mx-2 min-h-11 cursor-pointer px-2 py-2 text-sm font-semibold text-ink-muted underline disabled:opacity-50"
               >
                 {strings.dontKnow}
               </button>

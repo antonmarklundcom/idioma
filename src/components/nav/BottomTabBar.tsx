@@ -38,7 +38,7 @@ export function BottomTabBar({ locale }: { locale: Locale }) {
               <Link
                 href={tab.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition-colors ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 py-2 text-xs font-semibold transition-colors ${
                   active ? 'text-brand-600 dark:text-brand-300' : 'text-ink-muted'
                 }`}
               >

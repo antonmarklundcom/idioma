@@ -65,7 +65,7 @@ export default async function LessonDetailPage({
         <p className="mt-2 text-ink">{lead}</p>
         {rest && (
           <details className="mt-2">
-            <summary className="cursor-pointer text-sm font-bold text-brand-600 dark:text-brand-300">
+            <summary className="min-h-11 cursor-pointer content-center text-sm font-bold text-brand-600 dark:text-brand-300">
               {strings.whyTricky}
             </summary>
             <p className="mt-2 text-sm text-ink-muted">{rest}</p>

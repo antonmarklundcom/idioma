@@ -120,6 +120,7 @@ export function SettingsForm({
             <label key={pair.id} className="option-card items-center">
               <input
                 type="radio"
+                className="size-5"
                 name="languagePairId"
                 value={pair.id}
                 checked={languagePairId === pair.id}
@@ -162,7 +163,7 @@ export function SettingsForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'confidence_first'}
             onChange={() => {
               setSaved(false);
@@ -178,7 +179,7 @@ export function SettingsForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'accuracy_focus'}
             onChange={() => {
               setSaved(false);

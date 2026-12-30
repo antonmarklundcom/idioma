@@ -17,6 +17,7 @@
     "audio:generate": "tsx scripts/generate-audio.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "tsx tests/e2e/run.ts",
     "db:migrate:deploy": "tsx scripts/deploy-migrate.ts"
   },
   "dependencies": {

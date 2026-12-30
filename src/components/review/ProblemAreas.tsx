@@ -106,7 +106,7 @@ export function ProblemAreas({
         <p className="text-sm text-ink-muted">{strings.nothingToDrill}</p>
       )}
 
-      <Link href="/dashboard" className="text-sm font-bold text-ink-muted">
+      <Link href="/dashboard" className="min-h-11 content-center text-sm font-bold text-ink-muted">
         {strings.backToDashboard}
       </Link>
     </div>

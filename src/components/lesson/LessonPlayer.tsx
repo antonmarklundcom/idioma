@@ -836,7 +836,7 @@ export function LessonPlayer({
               playPromptAudio(exercise.index, () => setPlayingPrompt(null));
             }}
             aria-label={strings.hearPrompt}
-            className="shrink-0 text-xl"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center text-2xl"
           >
             {playingPrompt === exercise.index ? '…' : '🔊'}
           </button>
@@ -854,7 +854,7 @@ export function LessonPlayer({
           <button
             type="button"
             onClick={() => setPeeking(true)}
-            className="-my-1 cursor-pointer px-2 py-1 text-sm font-bold text-ink-muted"
+            className="min-h-11 cursor-pointer px-3 text-sm font-bold text-ink-muted underline"
           >
             {strings.peekAtTheLine}
           </button>

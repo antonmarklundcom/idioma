@@ -125,7 +125,7 @@ export function OnboardingForm({
               <input
                 type="radio"
                 name="languagePairId"
-                className="h-5 w-5"
+                className="size-5 shrink-0"
                 value={pair.id}
                 checked={languagePairId === pair.id}
                 onChange={() => {
@@ -159,7 +159,7 @@ export function OnboardingForm({
         <label className="option-card min-h-16 py-4">
           <input
             type="checkbox"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={takePlacement}
             onChange={() => setTakePlacement((on) => !on)}
           />
@@ -176,7 +176,7 @@ export function OnboardingForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'confidence_first'}
             onChange={() => setCoachingProfile('confidence_first')}
           />
@@ -189,7 +189,7 @@ export function OnboardingForm({
           <input
             type="radio"
             name="coachingProfile"
-            className="mt-1 h-5 w-5"
+            className="mt-1 size-5 shrink-0"
             checked={coachingProfile === 'accuracy_focus'}
             onChange={() => setCoachingProfile('accuracy_focus')}
           />

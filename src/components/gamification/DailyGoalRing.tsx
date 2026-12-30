@@ -52,7 +52,7 @@ export function DailyGoalRing({
           }`}
         />
       </svg>
-      <span className="absolute text-[10px] font-bold text-ink" aria-hidden="true">
+      <span className="absolute text-xs font-bold text-ink" aria-hidden="true">
         {complete ? '✓' : turnsToday}
       </span>
     </div>
