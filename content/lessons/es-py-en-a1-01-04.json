@@ -124,8 +124,8 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "A friend tells you their phone cost 'dos palos' — say back in full guaraníes what that number is, then ask if you understood correctly.",
-          "targetHints": ["un millón", "¿cuánto es?"]
+          "prompt": "A friend tells you their phone cost 'dos palos'. 'Un palo' is slang for a million. Say the full amount in guaraníes, then ask if you understood correctly.",
+          "targetHints": ["dos millones de guaraníes", "¿entendí bien?"]
         },
         {
           "type": "speak_prompt",

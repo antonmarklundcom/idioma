@@ -6,7 +6,7 @@
     "title": "Jag behöver fylla på surf till mobilen",
     "position": 21,
     "content": {
-      "intro": "Efter den här lektionen kan du köpa ett lokalt SIM-kort (chip), registrera dina uppgifter och ladda på mobilsurfpaket. En svensk fälla är att använda spanska uttryck som 'recargar saldo con tarjeta' istället för det vardagliga paraguayanska 'hacer una carga de saldo'. Tänk på att du enligt lag måste visa upp pass när du köper ett nytt SIM-kort.",
+      "intro": "Efter den här lektionen kan du köpa ett lokalt SIM-kort (chip), registrera dina uppgifter och ladda på mobilsurfpaket. En svensk fälla är att använda spanska uttryck som 'recargar saldo con tarjeta' istället för det vardagliga paraguayanska 'hacer una carga de saldo'. Ta med passet när du ska köpa ett nytt SIM-kort, för numret brukar registreras på dig.",
       "vocab": [
         {
           "term": "el chip",
@@ -27,7 +27,7 @@
         },
         {
           "term": "la cédula",
-          "gloss": "identitetskortet (eller passet)"
+          "gloss": "identitetskortet"
         },
         {
           "term": "la cobertura",
@@ -161,7 +161,7 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "Bjud in grannen till grillkväll på lördag kväll. Förklara att du ordnar köttet och eldar på grillen, och fråga om hon kan ta med lite sallad eller dryck.",
+          "prompt": "Bjud in grannen till grillkväll på lördag kväll. Förklara att du ordnar köttet och tänder grillen, och fråga om hon kan ta med lite sallad eller dryck.",
           "targetHints": [
             "El sábado a la noche hacemos un asado en casa, ¿querés venir?",
             "Yo me encargo de la carne y del fuego en la parrilla.",

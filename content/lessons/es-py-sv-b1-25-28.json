@@ -7,7 +7,7 @@
     "position": 25,
     "content": {
       "canDo": "Efter den här lektionen kan du berätta om Sverige för den som frågar: årstiderna, ljuset, naturen och vad du saknar när du är borta.",
-      "intro": "Svenskans 'man' har ingen direkt motsvarighet i ett eget ord. I stället sätter du ett litet 'se' framför verbet: 'man äter tidigt' blir 'se come temprano'. Tänk också på att vädret 'gör' i stället för att 'vara': det heter 'hace frío', inte 'es frío'.",
+      "intro": "Svenskans 'man' blir sällan ett eget ord på spanska. I stället sätter du oftast ett litet 'se' framför verbet: 'man äter tidigt' blir 'se come temprano'. Tänk också på att vädret 'gör' i stället för att 'vara': det heter 'hace frío', inte 'es frío'.",
       "vocab": [
         {
           "term": "la nieve",
@@ -28,7 +28,7 @@
         },
         {
           "term": "el sol de medianoche",
-          "gloss": "solen som aldrig går ner på sommaren"
+          "gloss": "midnattssolen"
         },
         {
           "term": "el bosque",
@@ -141,12 +141,12 @@
     "position": 26,
     "content": {
       "canDo": "Efter den här lektionen kan du köpa biljetter till en långfärdsbuss, fråga om resvägen och ta reda på varifrån bussen går.",
-      "intro": "Två små ord ställer till det för svenskar: 'por' och 'para'. Resans mål och en bestämd dag får 'para' ('un pasaje para Encarnación, para el viernes'), medan vägen dit får 'por' ('pasa por San Ignacio'). Tänk 'till' för det första och 'via' för det andra.",
+      "intro": "Två små ord ställer till det för svenskar: 'por' och 'para'. Resans mål och dagen som biljetten gäller får 'para' ('un pasaje para Encarnación, para el viernes'), medan vägen dit får 'por' ('pasa por San Ignacio'). Tänk 'till' för det första och 'via' för det andra.",
       "vocab": [
         {
           "term": "la terminal",
           "gloss": "busstationen",
-          "note": "Där långfärdsbussarna går, inte stadsbussarna"
+          "note": "Härifrån går långfärdsbussarna"
         },
         {
           "term": "sacar el pasaje",
@@ -275,11 +275,11 @@
     "position": 27,
     "content": {
       "canDo": "Efter den här lektionen kan du följa med på en visning av de gamla jesuitmissionerna och ställa frågor om hur livet var där och vad som hände.",
-      "intro": "Svenskan klarar sig med ett enda preteritum, men spanskan har två. Det som pågick eller var vanligt får imperfekt: 'vivían acá' (de bodde här). Det som hände och blev klart får pretérito: 'construyeron la iglesia' (de byggde kyrkan).",
+      "intro": "Svenskan klarar sig med ett enda preteritum, men spanskan har två. Det som pågick eller var vanligt får imperfekt: 'vivían acá' (de bodde här). Det som hände och blev klart får preteritum: 'construyeron la iglesia' (de byggde kyrkan).",
       "vocab": [
         {
           "term": "las ruinas",
-          "gloss": "resterna av gamla byggnader"
+          "gloss": "ruinerna"
         },
         {
           "term": "la reducción",
@@ -289,7 +289,7 @@
         {
           "term": "el siglo",
           "gloss": "århundradet",
-          "note": "Spanskan räknar som i 'det artonde', alltså ett mer än svenskans 1700-tal"
+          "note": "'El siglo dieciocho' är det artonde århundradet, alltså det vi kallar 1700-talet"
         },
         {
           "term": "la piedra",
@@ -411,7 +411,7 @@
     "position": 28,
     "content": {
       "canDo": "Efter den här lektionen kan du svara på vanliga frågor vid gränsen, förklara varför du reser och berätta vad ni ska göra när ni kommit över.",
-      "intro": "När något ännu inte har hänt räcker det inte med presens efter 'cuando', som det gör efter svenskans 'när'. 'När vi kommer fram ringer jag' blir 'cuando lleguemos, te llamo', med konjunktiv. Men om vanor är det presens: 'cuando llegamos tarde, comemos algo rápido'.",
+      "intro": "När något ännu inte har hänt räcker det inte med vanlig presens efter 'cuando', som det gör efter svenskans 'när'. 'När vi kommer fram ringer jag' blir 'cuando lleguemos, te llamo', med konjunktiv. När det gäller vanor blir det däremot vanlig presens: 'cuando llegamos tarde, comemos algo rápido'.",
       "vocab": [
         {
           "term": "la frontera",
@@ -449,7 +449,7 @@
         },
         {
           "term": "los pesos argentinos",
-          "gloss": "valutan på andra sidan floden"
+          "gloss": "argentinska pesos"
         },
         {
           "term": "del otro lado",
@@ -525,7 +525,7 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "Berätta för din svärdotter om planen för dagen: vad ni ska göra när ni har kommit över bron, var du vill växla pengar och när ni ringer henne.",
+          "prompt": "Berätta för din svärdotter om planen för dagen: vad ni ska göra när ni har kommit över bron, att du vill växla pengar och när ni ringer henne.",
           "targetHints": [
             "Cuando crucemos el puente, vamos a tomar un café.",
             "Quiero cambiar plata a pesos argentinos.",

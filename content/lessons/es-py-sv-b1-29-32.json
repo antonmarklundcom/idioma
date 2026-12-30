@@ -76,7 +76,7 @@
           {
             "speaker": "Svärson",
             "text": "Dale, comprá la mandioca. De la carne me encargo yo.",
-            "gloss": "Ja, du kan köpa mandioca. Köttet tar han hand om själv."
+            "gloss": "Ja, du kan köpa kassavan. Köttet tar han hand om själv."
           },
           {
             "speaker": "Du",
@@ -146,7 +146,7 @@
         {
           "term": "el sanatorio",
           "gloss": "det privata sjukhuset",
-          "note": "Inget vilohem, som det svenska ordet kan låta som"
+          "note": "Inte ett vilohem eller lungsjukhus, som svenskans 'sanatorium'"
         },
         {
           "term": "el mareo",
@@ -181,7 +181,7 @@
         {
           "term": "guardar reposo",
           "gloss": "ta det lugnt och vila",
-          "note": "Det läkaren säger när du ska hålla dig hemma"
+          "note": "Så säger läkaren när du ska ta det lugnt hemma"
         },
         {
           "term": "empeorar",
@@ -275,7 +275,7 @@
     "position": 31,
     "content": {
       "canDo": "Efter den här lektionen kan du förklara på apoteket vilken medicin du tar hemifrån, säga att den håller på att ta slut och fråga hur du går vidare.",
-      "intro": "'Jag har tre tabletter kvar' vänds på spanska: tabletterna är de som 'finns kvar för mig', 'me quedan tres pastillas'. Verbet följer alltså tabletterna, inte dig: 'me queda una', 'me quedan tres'. Lektionen övar språket, frågor om själva medicinen avgör läkaren och apotekaren.",
+      "intro": "'Jag har tre tabletter kvar' vänds om på spanska: tabletterna är de som 'finns kvar för mig', 'me quedan tres pastillas'. Verbet följer alltså tabletterna, inte dig: 'me queda una', 'me quedan tres'. Lektionen övar bara språket. Frågor om själva medicinen avgör läkaren eller apotekaren.",
       "vocab": [
         {
           "term": "el remedio",
@@ -284,7 +284,7 @@
         },
         {
           "term": "la receta",
-          "gloss": "läkarens ordination på papper",
+          "gloss": "receptet",
           "note": "Samma ord som i kokboken, precis som på svenska"
         },
         {
@@ -319,7 +319,7 @@
         },
         {
           "term": "el médico de cabecera",
-          "gloss": "den vanliga läkaren, den som känner dig"
+          "gloss": "husläkaren, den som känner dig"
         },
         {
           "term": "todos los días",
@@ -523,7 +523,7 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "Det är dags att sova och barnbarnet protesterar. Säg åt barnet att inte ropa, lova en saga och berätta vad du själv brukade göra på kvällarna som barn.",
+          "prompt": "Det är dags att sova och barnbarnet protesterar. Säg åt barnet att inte skrika, lova en saga och berätta vad du själv brukade göra på kvällarna som barn.",
           "targetHints": [
             "No grites, tu hermanito ya duerme.",
             "Si te portás bien, te cuento un cuento.",

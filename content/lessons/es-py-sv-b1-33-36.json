@@ -11,7 +11,7 @@
       "vocab": [
         {
           "term": "la ruta asfaltada",
-          "gloss": "den belagda landsvägen"
+          "gloss": "den asfalterade landsvägen"
         },
         {
           "term": "el camino de tierra",
@@ -87,7 +87,7 @@
           {
             "speaker": "Du",
             "text": "Dale, te llamo el viernes. ¿Nos reservás una habitación para dos noches?",
-            "gloss": "Lova att ringa på fredag och be honom boka ett rum åt er i två nätter."
+            "gloss": "Lova att ringa på fredag och be honom boka ett rum åt er för två nätter."
           }
         ]
       },
@@ -154,7 +154,7 @@
         },
         {
           "term": "el precio final",
-          "gloss": "det sista budet, vad det kostar när allt är klart"
+          "gloss": "slutpriset"
         },
         {
           "term": "dejar en",
@@ -163,7 +163,7 @@
         },
         {
           "term": "la calidad",
-          "gloss": "hur bra varan är gjord"
+          "gloss": "kvaliteten"
         },
         {
           "term": "el cuero",
@@ -234,11 +234,11 @@
         },
         {
           "type": "listen_prompt",
-          "audioText": "Este bolso está un poco fallado, mirá la costura. Por eso te lo dejo en la mitad de precio.",
+          "audioText": "Este bolso está un poco fallado, mirá la costura. Por eso te lo dejo a mitad de precio.",
           "prompt": "Försäljaren erbjuder dig en väska billigare. Vad är det för fel, och vilket pris får du?",
           "targetHints": [
             "fallado en la costura",
-            "la mitad de precio"
+            "a mitad de precio"
           ]
         },
         {
@@ -278,7 +278,7 @@
         },
         {
           "term": "la copia",
-          "gloss": "dubbletten",
+          "gloss": "extranyckeln, kopian",
           "note": "Det du ber om när fler i huset behöver kunna låsa upp"
         },
         {
@@ -404,7 +404,7 @@
     "position": 36,
     "content": {
       "canDo": "Efter den här lektionen kan du be en granne om en tjänst, låna något, komma överens om när du lämnar tillbaka det och tacka ordentligt.",
-      "intro": "Små ord som 'den' och 'det' hamnar efter verbet på svenska: 'jag lämnar tillbaka den'. På spanska står de före: 'te la devuelvo mañana'. Välj 'lo' eller 'la' efter ordet du syftar på: 'el taladro' blir 'lo', 'la escalera' blir 'la'.",
+      "intro": "Små ord som 'den' och 'det' hamnar efter verbet på svenska: 'jag lämnar tillbaka den'. På spanska står de oftast före: 'te la devuelvo mañana'. Välj 'lo' eller 'la' efter ordet du syftar på: 'el taladro' blir 'lo', 'la escalera' blir 'la'.",
       "vocab": [
         {
           "term": "dar una mano",

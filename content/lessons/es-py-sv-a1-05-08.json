@@ -6,7 +6,7 @@
     "title": "La ronda de tereré",
     "position": 5,
     "content": {
-      "intro": "Du ska lära dig att delta i en tereré-runda: tacka ja eller nej till en omgång, fråga om örterna, och hålla igång det informella 'vos'-tilltalet i grupp. Fallgropen med artighet: man säger inte ett rakt 'nej' för att tacka nej, man använder korta fasta uttryck eller en gest, och säger man 'gracias' i fel ögonblick avslutar man av misstag sin tur i rundan. En annan fälla sitter i uttalet: svenskans sj- och tj-ljud smyger sig lätt in i stället för det spanska j-ljudet och den dubbla l:en (ll), så ord som 'yuyo' och 'guampa' är värda att öva högt, inte bara läsa tyst.",
+      "intro": "Du ska lära dig att delta i en tereré-runda: tacka ja eller nej till en omgång, fråga om örterna, och hålla igång det informella 'vos'-tilltalet i grupp. Fallgropen med artighet: man säger inte ett rakt 'nej' för att tacka nej, man använder korta fasta uttryck eller en gest, och säger man 'gracias' i fel ögonblick avslutar man av misstag sin tur i rundan. En annan fälla sitter i uttalet: 'y' i 'yuyo' låter ungefär som svenskt 'j' i 'jacka', inte som sj-ljudet i 'sjuk'. Säg ordet högt några gånger, läs det inte bara tyst.",
       "vocab": [
         { "term": "el tereré", "gloss": "kall örtdryck som delas i en runda", "note": "Den centrala dagliga sociala ritualen i Paraguay; dricks ur en delad guampa." },
         { "term": "la guampa", "gloss": "muggen (traditionellt ett kohorn) som tereré serveras i", "note": "'Gu' uttalas som svenskt 'gv/gw', inte som 'j'." },
@@ -16,18 +16,18 @@
         { "term": "¿querés una ronda?", "gloss": "vill du ha en omgång?", "note": "Voseo: 'querés', inte 'quieres'." },
         { "term": "gracias", "gloss": "nej tack (när det sägs samtidigt som man lämnar tillbaka guampan)", "note": "Paraguayansk etikett: att säga 'gracias' när du räcker tillbaka guampan betyder 'jag är klar', inte bara 'tack' — säg det bara när du faktiskt vill sluta." },
         { "term": "¿tenés agua fría?", "gloss": "har du kallt vatten?", "note": "Voseo 'tenés', inte 'tienes'." },
-        { "term": "¿qué yuyo le pusiste?", "gloss": "vilken ört la du i?", "note": "Voseo-preteritum 'pusiste'. Öva 'll' i 'pusiste' inte här, men notera att dubbel-l i andra ord (t.ex. 'calle') INTE ska bli svenskt sj- eller tj-ljud — i paraguayansk spanska låter 'll' oftast som 'j' i 'jacka'." },
+        { "term": "¿qué yuyo le pusiste?", "gloss": "vilken ört la du i?", "note": "'Pusiste' är dåtid av 'poner' (lägga, sätta). I dåtid är formen densamma för 'vos' som för 'tú'." },
         { "term": "dale, sí", "gloss": "visst, ja gärna", "note": "Vanligt avslappnat sätt att tacka ja, mjukare än ett rakt 'sí'." }
       ],
       "exercises": [
         {
           "type": "speak_prompt",
-          "prompt": "En vän räcker dig guampan och frågar '¿querés una ronda?'. Tacka ja och tacka avslappnat på spanska.",
-          "targetHints": ["dale, sí", "gracias (bara om du menar ja, inte nej)"]
+          "prompt": "En vän räcker dig guampan och frågar '¿querés una ronda?'. Tacka ja på ett avslappnat sätt. Säg inte 'gracias' nu — då tror din vän att du är klar.",
+          "targetHints": ["dale, sí", "¡qué rico!"]
         },
         {
           "type": "speak_prompt",
-          "prompt": "Du märker att tererén smakar mintigt. Fråga personen som 'ceba' vilken ört de la i — tänk på att 'yuyo' börjar med ett mjukt j-ljud, inte ett svenskt sj-ljud.",
+          "prompt": "Du märker att tererén smakar mynta. Fråga personen som 'ceba' vilken ört de la i — tänk på att 'yuyo' börjar med ett mjukt j-ljud, inte ett svenskt sj-ljud.",
           "targetHints": ["¿qué yuyo le pusiste?"]
         },
         {
@@ -55,12 +55,12 @@
     "title": "¿Dónde queda la parada?",
     "position": 6,
     "content": {
-      "intro": "Du ska lära dig att fråga främlingar om vägen och förstå korta rumsliga instruktioner tillbaka. Fallgropen med uttal: paraguayanska vägbeskrivningar ges som voseo-kommandon (seguí, doblá) med betoning på sista stavelsen — och det svenska sj-/tj-ljudet ligger farligt nära det spanska j:et i ord som 'izquierda', så var uppmärksam på var det ljudet faktiskt hör hemma. En annan fälla, som märks först när meningarna blir längre: svenskans V2-ordföljd (verbet på andra plats, som i 'Idag går jag...') kan smyga sig in i spanskan och flytta subjektet till fel plats — spanska behöver ingen sådan omkastning efter en inledande tidsangivelse eller riktning.",
+      "intro": "Du ska lära dig att fråga främlingar om vägen och förstå korta rumsliga instruktioner tillbaka. Fallgropen med uttal: paraguayanska vägbeskrivningar ges som voseo-kommandon (seguí, doblá) med betoning på sista stavelsen, till skillnad från 'sigue' och 'dobla' som du kanske har sett i läroböcker. En annan fälla, som märks först när meningarna blir längre: svenskans V2-ordföljd (verbet på andra plats, som i 'Idag går jag...') kan smyga sig in i spanskan och flytta subjektet till fel plats — spanska behöver ingen sådan omkastning efter en inledande tidsangivelse eller riktning.",
       "vocab": [
         { "term": "¿dónde queda...?", "gloss": "var ligger...?", "note": "Mer naturligt än '¿dónde está?' när man frågar om en fast plats." },
         { "term": "la parada (de colectivo)", "gloss": "busshållplatsen" },
         { "term": "seguí derecho", "gloss": "fortsätt rakt fram", "note": "Voseo-kommando; betoning på sista stavelsen, till skillnad från 'sigue derecho'." },
-        { "term": "doblá a la derecha / izquierda", "gloss": "sväng höger / vänster", "note": "Voseo-kommandoform av 'doblar'. 'Izquierda' börjar med ett spanskt 's/th'-liknande 'z' framför vokal — inte ett svenskt sj-ljud." },
+        { "term": "doblá a la derecha / izquierda", "gloss": "sväng höger / vänster", "note": "Voseo-kommandoform av 'doblar'. Z i 'izquierda' uttalas som ett vanligt s." },
         { "term": "las cuadras", "gloss": "kvarteren", "note": "'Dos cuadras más' = två kvarter till." },
         { "term": "al lado de", "gloss": "bredvid" },
         { "term": "a la vuelta de", "gloss": "runt hörnet från" },
@@ -179,7 +179,7 @@
       "exercises": [
         {
           "type": "speak_prompt",
-          "prompt": "Be despenseron om ett kilo tomater och fråga hur mycket det kostar. Kom ihåg att artikeln är ett eget ord framför substantivet, inte en ändelse.",
+          "prompt": "Be expediten om ett kilo tomater och fråga hur mycket det kostar. Kom ihåg att artikeln är ett eget ord framför substantivet, inte en ändelse.",
           "targetHints": ["un kilo de...", "¿a cuánto está...?"]
         },
         {
@@ -189,7 +189,7 @@
         },
         {
           "type": "listen_prompt",
-          "audioText": "El kilo de queso Paraguay está a doce mil, y hoy no estamos aceptando QR, solamente efectivo, disculpá.",
+          "audioText": "El kilo de queso paraguay está a doce mil, y hoy no estamos aceptando QR, solamente efectivo, disculpá.",
           "prompt": "Affärsbiträdet berättade precis två saker om att köpa ost idag. Vad är priset per kilo, och hur kan du betala? Svara på spanska.",
           "targetHints": ["¿a cuánto está?", "efectivo"]
         },

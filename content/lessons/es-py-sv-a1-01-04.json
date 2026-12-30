@@ -48,14 +48,14 @@
     "title": "No te entendí, ¿me repetís?",
     "position": 2,
     "content": {
-      "intro": "Det här är den mest användbara lektionen i A1: fraser som håller igång ett samtal när du inte hänger med eller inte kan ett ord, istället för att låsa sig eller byta till svenska. Fällan: 'repetir' och 'repetime' använder voseo-imperativ, så det heter ¿me repetís? och repetime. Ett extra tips för uttalet: svenskans sj- och tj-ljud (som i 'sjö' eller 'kök') smyger sig lätt in i stället för det spanska j-ljudet, ll och rr — spanskt 'j' (som i 'repetí' nej, som i ordet 'juego') låter mer som ett strävt h, och rr ska rullas med tungspetsen, inte uttalas som ett svenskt sje-ljud.",
+      "intro": "Det här är den mest användbara lektionen i A1: fraser som håller igång ett samtal när du inte hänger med eller inte kan ett ord, istället för att låsa sig eller byta till svenska. Lägg märke till skillnaden: '¿me repetís?' är en fråga i presens ('säger du det en gång till för mig?'), medan 'repetime' är en uppmaning ('säg det igen'). Båda är vos-former. Ett tips för uttalet: svenskans sj- och tj-ljud (som i 'sjö' och 'kök') smyger sig lätt in där de inte hör hemma. Spanskt 'j', som i 'juego', låter som ett strävt h, och 'rr' rullas med tungspetsen.",
       "vocab": [
         { "term": "no te entendí", "gloss": "jag förstod dig inte" },
         { "term": "¿me repetís, por favor?", "gloss": "kan du upprepa det, snälla?", "note": "Voseo; avslappnat men artigt med 'por favor'." },
         { "term": "más despacio, por favor", "gloss": "långsammare, snälla" },
         { "term": "¿cómo se dice...?", "gloss": "hur säger man...?" },
         { "term": "¿qué significa...?", "gloss": "vad betyder...?" },
-        { "term": "deletreame tu nombre", "gloss": "stava ditt namn för mig", "note": "Voseo-imperativ av 'deletrear'; används hela tiden i Paraguay för namn i telefon eller i disk. Uttala 'll' i vanliga ord (inte här) och 'rr' med rullande tunga — inte som svenskt sje-ljud." },
+        { "term": "deletreame tu nombre", "gloss": "stava ditt namn för mig", "note": "Voseo-imperativ av 'deletrear'. Används ofta när ett namn ska skrivas ner, i telefon eller vid en disk." },
         { "term": "¿cómo se escribe?", "gloss": "hur skrivs/stavas det?" },
         { "term": "¿podés hablar más fuerte?", "gloss": "kan du prata högre?", "note": "Bra på bullriga gator eller dåliga telefonlinjer." }
       ],
@@ -124,8 +124,8 @@
         },
         {
           "type": "speak_prompt",
-          "prompt": "En vän berättar att hens telefon kostade 'dos palos' — säg tillbaka hela beloppet i guaraníes, och fråga sedan om du förstod rätt.",
-          "targetHints": ["un millón", "¿cuánto es?"]
+          "prompt": "En vän berättar att hens telefon kostade 'dos palos'. 'Un palo' är slang för en miljon. Säg hela beloppet i guaraníes, och fråga sedan om du förstod rätt.",
+          "targetHints": ["dos millones de guaraníes", "¿entendí bien?"]
         },
         {
           "type": "speak_prompt",
@@ -142,17 +142,17 @@
     "title": "Comprando chipa y empanadas",
     "position": 4,
     "content": {
-      "intro": "Du lär dig beställa mat från en gatustånd eller ett bageri, ange en mängd och bekräfta totalpriset. Fällan: mängden kommer före varan och man hoppar ofta över artikeln — 'dame dos empanadas', inte 'dame las dos empanadas' — och priserna här är alltid i guaraníes (Gs.), så håll förra lektionens siffror redo. Samma artikelregel som i lektion 3 dyker upp igen med maten: svenskan häktar artikeln på ordet (chipan, brödet), men spanskan behöver ett fristående ord framför — 'la chipa', 'el pan' — särskilt lätt att glömma när flera matord radas upp efter varandra.",
+      "intro": "Du lär dig beställa mat från ett gatustånd eller ett bageri, ange en mängd och bekräfta totalpriset. Fällan: mängden kommer före varan och man hoppar ofta över artikeln — 'dame dos empanadas', inte 'dame las dos empanadas' — och priserna här är alltid i guaraníes (Gs.), så håll förra lektionens siffror redo. Samma artikelregel som i lektion 3 dyker upp igen med maten: svenskan häktar artikeln på ordet (chipan, brödet), men spanskan behöver ett fristående ord framför — 'la chipa', 'el pan' — särskilt lätt att glömma när flera matord radas upp efter varandra.",
       "vocab": [
-        { "term": "chipa", "gloss": "traditionellt paraguayanskt ostbröd, ofta gjort med kassavastärkelse", "note": "Säljs överallt, från gatustånd till busstationer, särskilt på morgnarna. Kom ihåg artikeln framför: 'la chipa', aldrig bara 'chipa-n' på spanskt vis." },
+        { "term": "chipa", "gloss": "traditionellt paraguayanskt ostbröd, ofta gjort med kassavastärkelse", "note": "Säljs överallt, från gatustånd till busstationer, särskilt på morgnarna. Kom ihåg artikeln framför: det heter 'la chipa'. På svenska sitter den sist: 'chipan'." },
         { "term": "chipa almidón", "gloss": "chipa gjord med kassavastärkelse", "note": "Den vanligaste varianten, seg konsistens." },
         { "term": "mandioca", "gloss": "kassava/maniok", "note": "En basrotfrukt, grunden i chipa och många andra rätter." },
-        { "term": "empanada", "gloss": "smakrik inbakad pastej", "note": "Vanligtvis fylld med kött, kyckling eller ost." },
+        { "term": "empanada", "gloss": "pirog", "note": "Vanligtvis fylld med kött, kyckling eller ost." },
         { "term": "¿cuánto cuesta?", "gloss": "hur mycket kostar det?", "note": "Samma användning som ¿cuánto sale? från lektion 3." },
         { "term": "dame dos, por favor", "gloss": "ge mig två, snälla", "note": "Mängd + vara, utan artikel — 'dame dos chipas', inte 'dame las dos chipas'. På svenska hade artikeln hakat fast i ordet; på spanska finns den helt enkelt inte här." },
         { "term": "para llevar", "gloss": "att ta med / för avhämtning" },
         { "term": "caliente", "gloss": "varm", "note": "Nybakad chipa marknadsförs ofta som 'caliente'." },
-        { "term": "guaraníes (Gs.)", "gloss": "guaraníer (valutan)", "note": "Priser skrivs nästan alltid som 'Gs. 5.000'." }
+        { "term": "guaraníes (Gs.)", "gloss": "guaraníes (valutan)", "note": "Priser skrivs nästan alltid som 'Gs. 5.000'." }
       ],
       "exercises": [
         {
