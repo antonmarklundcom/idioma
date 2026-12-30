@@ -81,11 +81,19 @@ Cloudflare, and any real phone. M3 and M7 cover them.
 | `lib/progress.ts:110,161` | `to_char(… at time zone <learner's zone>)` | **Read the times and count the days in the app.** D1 knows no time zones |
 | `lib/srs.ts:211` | all words in one statement | at most 9 words in each statement, sent as one `db.batch` |
 
-6. **`/api/lessons/[lessonId]/complete`** closes the session before it saves the words. Turn that round, or do both in one batch.
-7. **`after()`**: the work after an answer gets at most 30 seconds on Workers. What the app does there takes well under one.
+6. **`/api/lessons/[lessonId]/complete`** closes the session, then saves words, then gives points. All of it goes into one batch: everything or nothing.
+7. **A phone that loses its connection** can stop the Worker half-way; on Vercel the work went on. A spoken answer is therefore handed over to
+   run on by itself (at most 30 seconds more), so that it is saved and not only counted against the daily limit.
 8. **Scripts** (`seed`, `generate-audio`, `deploy-migrate`) speak to Neon. Seeding becomes an SQL file, the voice library a button in
    `/admin` (B1), and migrations are applied by hand before each deploy.
 9. **Tests**: the in-memory Postgres is replaced by a real local D1, and the browser test runs the packaged Worker.
+
+10. **Staying signed in.** Today `proxy.ts` also renews the sign-in on every page. Without it everybody would be signed out 30 days after signing in,
+    however much they practise. The sign-in gets a life of 365 days. Somebody taken off the invite list is still out at once.
+11. **The two weekly numbers will differ from the old app on purpose.** `lib/progress.ts:110,161` shifts the time zone the wrong way, so practice in Asunción
+    after about six in the evening counts as the next day. The new version counts it right. Stored points and streaks are not affected.
+
+**Plain setting:** `AUTH_URL=https://[DOMAIN]`. **Without it nobody can sign in**: Vercel vouches for its own address, a Worker does not.
 
 **Secrets**, typed by the owner into Wrangler's window and never into a chat: `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`,
 `GEMINI_API_KEY`, `GOOGLE_TTS_API_KEY`, `INVITED_EMAILS`, `OWNER_EMAILS`. The two lists are secrets here because they are e-mail
@@ -106,24 +114,25 @@ account it cannot connect.
 
 1. **Which database is the real one?** Two Vercel projects deploy `idioma` and may have two databases. The owner looks
    (section 8) before anything is copied.
-2. **Stop writing.** On Vercel, `INVITED_EMAILS` is set to one address that does not exist, then **Redeploy**. Never leave it empty: an
-   empty list still lets in everybody who already has an account. Owners always get in, so the owner stays out by agreement. The old
-   address then refuses the others.
+2. **Stop writing.** On Vercel, `INVITED_EMAILS` **and** `OWNER_EMAILS` are each set to one address that does not exist, for Production and Preview, then
+   **Redeploy**. Owners always get in, so locking only the first list is not enough. Never leave the first one empty: an empty list still lets in
+   everybody who already has an account. It stays locked for the 14 days, so nobody practises in the old app by mistake.
 3. **Copy twice.** Two minutes later the tool reads all tables in one read-only, consistent transaction; recordings in pages. It does so
-   again and both copies must be equal: nobody was still writing.
+   again and both copies must be equal: nobody was still writing. **The database itself turns times into numbers.** The Neon driver would read them in
+   the time zone of the laptop and shift everything by hours, equally in both copies.
 4. **Load** into a new, empty D1 database. Statements stay under D1's 100 KB, long recordings in pieces. After an error: throw that database
    away and start with a new one.
 5. **Compare.** D1 is exported again and compared with the copy: every table, row by row and value by value. Only `THE SAME` is good.
    Times lose what is finer than a millisecond; everything else must be exact.
-6. **Compare what people see.** For each person, worked out separately on both sides: points, streak, finished lessons, answers, words
-   and mistakes in review.
+6. **Ask the old database directly.** Step 5 cannot see a mistake made while reading. So Neon and D1 each answer the same questions in their own SQL, without the
+   copy between them: rows, earliest, latest and summed times for each table, and for each person points, streak, finished lessons, answers and cards in review.
 
 **The way back**
 
 | When | What to do | What is lost |
 |---|---|---|
-| Before anybody has practised on the new address | Put `INVITED_EMAILS` back on Vercel, redeploy | Nothing |
-| Later, within 14 days | First choice: an earlier version of the Worker, same data. Otherwise the tool writes D1 back into a **new** Neon database and Vercel gets its address | Nothing |
+| Before anybody has practised on the new address | Put both lists back on Vercel, redeploy | Nothing |
+| Later, within 14 days | First choice: an earlier version of the Worker, same data. Otherwise: lock the new app the same way, wait two minutes, export twice, write it into a **new** Neon database, compare, then give Vercel its address **and** both lists, redeploy | Nothing, if the new app was locked first |
 | After 14 days | The Cloudflare version is the only one | |
 
 The old Neon database is never changed. During the 14 days no phase may change the database, or the way back no longer fits. B1 changes
@@ -136,6 +145,7 @@ nothing there and can start at once.
 One phase, one session, one pull request. Paste the text of the prompt file, or the line below, into a new session:
 
 > Read `prompts/cloudflare/README.md` and `prompts/cloudflare/<file>` in antonmarklundcom/idioma-cf and carry it out.
+> Attach antonmarklundcom/embarazo-app too, only for reading.
 
 `idioma-cf` starts from this plan branch, so the prompts are in it. "Laptop" means a session on the owner's computer with
 him present.
@@ -144,11 +154,12 @@ him present.
 
 | Phase | Goal | Files | Done when | Model | Where |
 |---|---|---|---|---|---|
+| M0 | The place to work | Private repository `idioma-cf` with this branch as its `main`; the domain active in the same Cloudflare account | Both are there. A `.com.py` name that is not on Cloudflare yet can take days | none | Owner, then Claude |
 | [M1](../prompts/cloudflare/m1-worker.md) | The app runs as a Worker, signed out | `package.json`, `next.config.ts`, new `open-next.config.ts`, `wrangler*.jsonc`, `scripts/worker.mjs`; remove `src/proxy.ts`; pages under `src/app` | Packaged under 20 MB. Every page and API route refuses a stranger. `sw.js` and pages have their headers | Opus 5.6 | Cloud |
 | [M2](../prompts/cloudflare/m2-d1.md) | D1 instead of Neon | `src/lib/db/*`, `src/lib/auth.ts`, the files in section 4, `complete/route.ts`, new `migrations/d1/`, tests | Every changed query has a test on a real local D1. An 11-word lesson can be finished, and twice gives points once. Streak days are right in Asunción and Stockholm | Opus 5.6 | Cloud |
 | [M3](../prompts/cloudflare/m3-browser-test.md) | The browser test runs on the packaged Worker | `tests/e2e/*`, `tests/support/*` | All old browser checks pass on the Worker, with an invented Google sign-in from start to end. A call to any real address fails the run | Opus 5.6 | Cloud |
 | [M4](../prompts/cloudflare/m4-move-tool.md) | The tool that moves the data and proves it | new `scripts/move/*`, `docs/MOVE-DATA.md` | Invented data: Postgres to D1 to Postgres, `THE SAME` both ways. Damage put in on purpose is found every time | Opus 5.6 | Cloud |
-| [M5](../prompts/cloudflare/m5-setup.md) | One command that makes the test and the live version | new `scripts/cf-setup.mjs`, `docs/CLOUDFLARE-SETUP.md` | Rehearsed against an invented Cloudflare: makes only what is missing, prints no secret, refuses the wrong target | Sonnet 5.6 | Cloud |
+| [M5](../prompts/cloudflare/m5-setup.md) | One page and a small safety check for the test and live version | `wrangler.test.jsonc`, `wrangler.live.jsonc`, new `scripts/cf.mjs`, `docs/CLOUDFLARE-SETUP.md` | The check refuses a wrong target, a missing setting and an empty invite list, and prints no secret | Sonnet 5.6 | Cloud |
 | [M6](../prompts/cloudflare/m6-review.md) | Somebody who built none of it tries to break it | findings only, `docs/SECURITY-REVIEW.md` | No open high or middle finding | Opus 5.6 | Cloud |
 | [M7](../prompts/cloudflare/m7-test-site.md) | Test version with a copy of the real data, on real phones | `docs/TEST-PHONES.md` | The list for the phones is done on one iPhone and one Android. Speed is measured. The way back was tried once | Opus 5.6 | Laptop |
 | [M8](../prompts/cloudflare/m8-switch.md) | The family moves | docs only | `THE SAME` on the live database. All four have signed in and finished one session | Opus 5.6 | Laptop |
@@ -219,6 +230,7 @@ Sources: [Workers](https://developers.cloudflare.com/workers/platform/pricing/),
 | When | What |
 |---|---|
 | Now | Test voice in `/admin` |
+| Now | Create repository `idioma-cf` |
 | Now | Choose the address |
 | Now | Check Workers Paid is active |
 | Before M7 | Compare both Vercel databases |
@@ -247,4 +259,26 @@ Sources: [Workers](https://developers.cloudflare.com/workers/platform/pricing/),
 
 ## 10. Review
 
-Not reviewed yet.
+Reviewed on 30 December 2026 by a separate Claude session that did not write the plan. **Codex has not reviewed it**: it was out of usage. Each finding was
+checked against the code before anything was changed.
+
+| # | Finding | Decision |
+|---|---|---|
+| 1 | High: without `AUTH_URL` nobody can sign in on a Worker | Fixed: section 4, M3, M5 |
+| 2 | High: the driver shifts times by the laptop's time zone, and the comparison would still say `THE SAME` | Fixed: section 5, M4. Repeated here: one time read as 01:30, 04:30 and 00:30 |
+| 3 | High: the way back did not lock the new app, and the old app was never started on the restored data | Fixed: section 5, M7, M8 |
+| 4 | Middle: everybody signed out after 30 days without `proxy.ts` | Fixed: section 4, M2 |
+| 5 | Middle: the lock left owners writing | Fixed: section 5, M8 |
+| 6 | Middle: a lost connection can stop work half-way | Fixed: section 4, M2 |
+| 7 | Middle: nobody makes the repository, attaches `embarazo-app` or prepares the domain | Fixed: M0 |
+| 8 | Middle: the old app counts evening practice in Asunción as the next day | Fixed: section 4, M2, M8 |
+| 9 | Middle: M4 needed something M3 builds | Fixed: that check moved to M6 |
+| 10 | Low: the test version had no lessons | Fixed: M7 |
+| 11 | Low: up to 160 taps to make all recordings | Fixed: B1 |
+| 12 | Low: cut what four people do not need | Mostly: M5 is now one page and a small check, M3 lost its time limit |
+
+**Rejected**
+- Parking the daily reminder (B6): the owner said yes to it in ROADMAP 5.1. It stays last, so it can still be dropped.
+- Running the browser test only once: twice in a row stays, because a test that fails at random is worse than none.
+
+**Open:** what happens on real Cloudflare when a phone disconnects, and whether an export with long recordings can be loaded back. Both are in M7.

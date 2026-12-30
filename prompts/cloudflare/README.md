@@ -18,6 +18,6 @@ The plan is [docs/CLOUDFLARE-PLAN.md](../../docs/CLOUDFLARE-PLAN.md). It wins ov
 - A page that answers 200 can still have failed. Check what it shows, and that the Worker's log has no failed query.
 - Texts in Swedish, Spanish and English together (`tests/i18n.test.ts`). Nothing under 14 px, no tap target under 44 px.
 - Opus 5.6 for hard phases, Sonnet 5.6 for the simple ones, as the plan's table says. Never Fable. Codex only when the owner asks.
-- Read `embarazo-app` for how things were done. Copy only general technical code, never names, addresses or texts from it.
+- You need `antonmarklundcom/embarazo-app` too, only for reading. Attach it, or stop and ask for it. Read it for how things were done. Copy only general technical code, never names, addresses or texts from it.
 - Start again safely: look at what exists on your branch and go on from the first point that is not met.
 - End with: what changed, each check with its result, what is not done or not proven.

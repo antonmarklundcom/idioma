@@ -16,7 +16,7 @@ first thing to repair.
    connection and a refused `play()` say so too.
 6. **Fetch the next recording ahead,** so there is no gap. Never fetch the whole lesson at once.
 7. New sound in the audio route: `intro`, in the learner's own language, with the text taken from the lesson on the server. Key as for the others (`listenAudioKey`). No text from the browser is ever spoken.
-8. **Voice library button in `/admin`** instead of `npm run audio:generate`: shows how many of the recordings exist, makes the next 20 at each tap, stops at the monthly limit, can be repeated. First show how many characters it will use.
+8. **Voice library button in `/admin`** instead of `npm run audio:generate`: shows how many of the recordings exist, one tap makes all missing ones in groups of 20 while the page is open, with a stop button, stops at the monthly limit, can be repeated. First show how many characters it will use.
 
 **Keep:** the limits on the voice and on answers, "Skip this step", the setting for sounds, the same behaviour in `/today` and in a single lesson, `reduced motion`. No new lesson content.
 

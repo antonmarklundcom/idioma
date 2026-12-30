@@ -9,6 +9,7 @@ Repository antonmarklundcom/idioma-cf, branch from `main` after M2. Read `prompt
 2. The invented outside world (`tests/support/fakeOutsideWorld.cjs`) becomes the `outboundService` of Miniflare: Google sign-in, Gemini, the voice. **Any other address fails
    the run.** `embarazo-app/test/d1/loginWorld.ts` has an invented Google with signed answers.
 3. The tests read and write the same D1 through Drizzle. The second server with a shorter invite list becomes a second Worker on the same database.
+   Settings such as `AUTH_URL` come from the configuration that is deployed, never invented by the test: without `AUTH_URL` nobody can sign in, and the test must notice.
 4. After each page and at the end: no failed query and no uncaught error in the Worker's log.
 5. Add: a complete Google sign-in with a new account; one with an account that existed before; an address that is not invited; an address Google has not confirmed; a person taken
    off the list while signed in; finishing an 11-word lesson; a forced error of the tutor; the service worker with `/offline` when the server is gone.
@@ -19,5 +20,5 @@ Repository antonmarklundcom/idioma-cf, branch from `main` after M2. Read `prompt
 **Done when**
 - Every check that existed before M1 (61 on 30 December) is still there and passes on the Worker, plus the new ones.
 - A test that calls `https://example.com` on purpose fails the run. An error put into one query on purpose is found.
-- It passes three times in a row and takes less than three minutes after the build.
+- It passes twice in a row.
 - You have looked at the screenshots of the Swedish path yourself, and they match the old app.

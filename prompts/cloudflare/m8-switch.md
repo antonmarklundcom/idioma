@@ -4,21 +4,23 @@ Repository antonmarklundcom/idioma-cf, `main` at the commit that passed M7. Read
 Choose a time when nobody practises. Ask for his yes before each step marked **yes**. After any error: stop. The old app still has everything.
 
 **Before**
-1. All checks green on this commit. `npm run cf:setup -- live` is done, **without** an address. The live return address is in the Google client. He has told the family.
-2. Write down the current value names on Vercel. He keeps the present `INVITED_EMAILS` where he can find it.
+1. All checks green on this commit. The steps for `live` in `docs/CLOUDFLARE-SETUP.md` are done, **without** an address, and the database is empty. The live return address is in the Google client. He has told the family.
+2. Write down the current value names on Vercel. He keeps the present `INVITED_EMAILS` and `OWNER_EMAILS` where he can find them.
 
 **The switch**
-3. **yes** Lock the old app: on the real Vercel project `INVITED_EMAILS` becomes one address that does not exist (**not empty**: empty lets everybody with an account in), then **Redeploy**. The same on the
-   second project if it uses the same database. Check with a learner's phone that it is refused. He does not practise himself.
+3. **yes** Lock the old app: on the real Vercel project `INVITED_EMAILS` **and** `OWNER_EMAILS` each become one address that does not exist (**not empty**: empty lets everybody with an account in), for Production and
+   Preview, then **Redeploy**. The same on the
+   second project if it uses the same database. Check with a learner's phone and with his own that both are refused.
 4. Wait two minutes. `read` into a first folder, `read` into a second. The digests must be the same; otherwise somebody is still writing.
-5. **yes** `sql`, load into the empty live database, export, `compare`, `people`. Only `THE SAME`. Otherwise make another empty database (`--fresh-database`) and begin again at 4.
+5. **yes** `sql`, load into the empty live database, export, `compare`, `people`. Only `THE SAME`. Otherwise make another empty database and begin again at 4.
 6. **yes** Give `idioma-live` its address in the panel.
-7. He signs in first. Same points, same streak, same finished lessons as in step 5. `/admin` opens. The voice test speaks. One spoken answer works and is still there after closing the app.
+7. He signs in first. Same points, same streak, same finished lessons as in step 5. Days practised and points of the week may differ: the old app counted evenings wrong. `/admin` opens. The voice test speaks. One spoken answer works and is still there after closing the app.
 8. The others, one after the other: sign in, compare the streak, allow the microphone, put it on the home screen, **delete the old icon**.
 
 **The first evening and the next day:** look at the log for errors, and at whether each of the four practised.
 
-**Way back.** Until somebody has practised: put `INVITED_EMAILS` back and redeploy. After that: `back` into a new Neon database, `compare`, then its address into Vercel. Do it when somebody sees another
+**Way back.** Until somebody has practised: put both lists back and redeploy. After that: first lock `idioma-live` with the same two lists, wait two minutes, export twice (must be equal), `back` into a new Neon
+database, `compare`, then its address **and** both old lists into Vercel, redeploy. Do it when somebody sees another
 person's data, saved progress is missing, or nobody can sign in for an hour.
 
 **After**

@@ -8,9 +8,9 @@ Repository antonmarklundcom/idioma-cf, branch from `main`, after B5. Read `promp
 - Only the known push services are called (`embarazo-app/lib/push/endpoints.ts`).
 - One generated migration, only adding: `push_subscriptions` as in ROADMAP.
 - Claim the reminder of the day in one statement before sending, so that two runs never send twice.
-- Keys `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`: made in the setup script. Without them the switch in Settings is not shown.
+- Keys `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`: made once on the laptop and added as secrets. Without them the switch in Settings is not shown.
 
-**Files.** `cloudflare/app.mjs`, `wrangler*.jsonc`, `src/sw.ts`, new `src/lib/push/*` and routes, Settings, schema and migration, `scripts/cf-setup.mjs`, `src/lib/i18n.ts`, tests.
+**Files.** `cloudflare/app.mjs`, `wrangler*.jsonc`, `src/sw.ts`, new `src/lib/push/*` and routes, Settings, schema and migration, `scripts/cf.mjs`, `docs/CLOUDFLARE-SETUP.md`, `src/lib/i18n.ts`, tests.
 
 **Done when**
 - Who gets one is a pure function with tests: off by default, hour and time zone, goal met, streak under 3, already sent, taken off the invite list, clocks changing in Stockholm.
