@@ -31,6 +31,18 @@ const SV: Record<string, string> = {
   'inviting-friends-and-socializing': 'Bjuda hem vänner',
   'navigating-the-city-and-taxis': 'Taxi och vägen fram',
   'buying-gifts-and-souvenirs': 'Presenter att ta med hem',
+  'talking-about-sweden': 'Berätta om Sverige',
+  'long-distance-bus-to-encarnacion': 'Långfärdsbuss',
+  'visiting-the-jesuit-missions': 'Besök vid ruinerna',
+  'crossing-to-argentina': 'Över gränsen till Argentina',
+  'hosting-a-traditional-asado': 'Bjuda på grillmiddag',
+  'medical-consultations-and-symptoms': 'Hos läkaren',
+  'prescription-medicine-from-home': 'Medicin hemifrån',
+  'talking-with-grandchildren': 'Prata med barnbarnen',
+  'road-trips-and-rural-travel': 'Bilresa på landet',
+  'bargaining-and-volume-purchases': 'Pruta på marknaden',
+  'home-security-and-locksmiths': 'Nycklar och lås',
+  'coordinating-community-favors': 'Hjälpas åt',
 };
 
 const ES: Record<string, string> = {

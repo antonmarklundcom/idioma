@@ -21,7 +21,7 @@ export function ListenPractice({ items, locale }: { items: ListenItem[]; locale:
       </span>
       <p className="text-xl font-extrabold text-ink">{strings.listen.done(right, total)}</p>
       {/* A full page load on purpose: it deals a new set of words. */}
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      { }
       <a href="/listen" className="btn-primary min-h-14 text-lg">
         {strings.listen.again}
       </a>

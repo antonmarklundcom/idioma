@@ -43,8 +43,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, user }) {
       // Someone taken off the list is signed out everywhere on their next request: every
       // page and route reads `session.user`, and without it they are a stranger.
+      // `user: undefined` must be spelled out: auth() returns `{ user, ...ourResult }`, so
+      // merely leaving the key off hands the full database user straight back.
       if (!isAllowedToSignIn({ email: user.email, alreadyKnown: true })) {
-        return { expires: session.expires } as typeof session;
+        return { expires: session.expires, user: undefined } as unknown as typeof session;
       }
       session.user.id = user.id;
       // OWNER_EMAILS wins over the row. The role column can be lost to a bad UPDATE or

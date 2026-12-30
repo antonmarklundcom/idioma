@@ -9,8 +9,8 @@ import {
 } from '@/lib/owner';
 
 // The gate on the front door, and the backstop on the admin page. The rules that
-// matter are the failure modes: an unset variable must change nothing, and a typo
-// must not lock an existing learner out.
+// matter are the failure modes: a forgotten variable must not open the door to
+// strangers, and taking someone off the list must really end their access.
 
 function withEnv(env: Record<string, string | undefined>, run: () => void) {
   const previous = { OWNER_EMAILS: process.env.OWNER_EMAILS, INVITED_EMAILS: process.env.INVITED_EMAILS };
@@ -32,9 +32,9 @@ function withEnv(env: Record<string, string | undefined>, run: () => void) {
 
 describe('ownerEmails / isOwnerEmail', () => {
   it('reads a comma-separated list, case- and space-insensitively', () => {
-    withEnv({ OWNER_EMAILS: ' Anton@Example.com , second@example.com ' }, () => {
-      assert.deepEqual(ownerEmails(), ['anton@example.com', 'second@example.com']);
-      assert.equal(isOwnerEmail('ANTON@example.com'), true);
+    withEnv({ OWNER_EMAILS: ' Owner@Example.com , second@example.com ' }, () => {
+      assert.deepEqual(ownerEmails(), ['owner@example.com', 'second@example.com']);
+      assert.equal(isOwnerEmail('OWNER@example.com'), true);
       assert.equal(isOwnerEmail('someone@example.com'), false);
     });
   });
@@ -49,9 +49,16 @@ describe('ownerEmails / isOwnerEmail', () => {
 });
 
 describe('isAllowedToSignIn', () => {
-  it('lets everyone in when no invite list is set — the behaviour before this existed', () => {
+  it('lets nobody new in when no invite list is set, but keeps the people already here', () => {
     withEnv({ INVITED_EMAILS: undefined, OWNER_EMAILS: undefined }, () => {
-      assert.equal(isAllowedToSignIn({ email: 'anyone@example.com', alreadyKnown: false }), true);
+      assert.equal(isAllowedToSignIn({ email: 'anyone@example.com', alreadyKnown: false }), false);
+      assert.equal(isAllowedToSignIn({ email: 'dad@example.com', alreadyKnown: true }), true);
+    });
+  });
+
+  it('treats a list of only commas and spaces as no list, not as an open door', () => {
+    withEnv({ INVITED_EMAILS: ' , ', OWNER_EMAILS: undefined }, () => {
+      assert.equal(isAllowedToSignIn({ email: 'anyone@example.com', alreadyKnown: false }), false);
     });
   });
 
@@ -63,21 +70,30 @@ describe('isAllowedToSignIn', () => {
   });
 
   it('always admits an owner, even one left off their own invite list', () => {
-    withEnv({ INVITED_EMAILS: 'mum@example.com', OWNER_EMAILS: 'anton@example.com' }, () => {
-      assert.equal(isAllowedToSignIn({ email: 'anton@example.com', alreadyKnown: false }), true);
-      assert.ok(invitedEmails().includes('anton@example.com'));
+    withEnv({ INVITED_EMAILS: 'mum@example.com', OWNER_EMAILS: 'owner@example.com' }, () => {
+      assert.equal(isAllowedToSignIn({ email: 'owner@example.com', alreadyKnown: false }), true);
+      assert.ok(invitedEmails().includes('owner@example.com'));
     });
   });
 
-  it('never locks out someone who already has an account', () => {
+  it('ends the access of someone taken off the list, account or not', () => {
     withEnv({ INVITED_EMAILS: 'mum@example.com', OWNER_EMAILS: undefined }, () => {
-      assert.equal(isAllowedToSignIn({ email: 'dad@example.com', alreadyKnown: true }), true);
+      assert.equal(isAllowedToSignIn({ email: 'dad@example.com', alreadyKnown: true }), false);
     });
   });
 
-  it('refuses a missing email once the list is on', () => {
+  it('keeps the owner in when the invite list was forgotten', () => {
+    withEnv({ INVITED_EMAILS: undefined, OWNER_EMAILS: 'owner@example.com' }, () => {
+      assert.equal(isAllowedToSignIn({ email: 'owner@example.com', alreadyKnown: false }), true);
+    });
+  });
+
+  it('refuses a missing email, list or no list', () => {
     withEnv({ INVITED_EMAILS: 'mum@example.com', OWNER_EMAILS: undefined }, () => {
       assert.equal(isAllowedToSignIn({ email: null, alreadyKnown: false }), false);
+    });
+    withEnv({ INVITED_EMAILS: undefined, OWNER_EMAILS: undefined }, () => {
+      assert.equal(isAllowedToSignIn({ email: undefined, alreadyKnown: true }), false);
     });
   });
 });
@@ -101,15 +117,15 @@ describe('buildInviteRows', () => {
   it('surfaces an account that is not on the list rather than hiding it', () => {
     const rows = buildInviteRows({
       invited: ['mum@example.com'],
-      owners: ['anton@example.com'],
+      owners: ['owner@example.com'],
       users: [
         { email: 'mum@example.com', name: 'Mum' },
-        { email: 'anton@example.com', name: 'Anton' },
+        { email: 'owner@example.com', name: 'Owner' },
       ],
     });
-    const anton = rows.find((r) => r.email === 'anton@example.com');
-    assert.equal(anton?.status, 'joined_without_invite');
-    assert.equal(anton?.isOwner, true);
+    const owner = rows.find((r) => r.email === 'owner@example.com');
+    assert.equal(owner?.status, 'joined_without_invite');
+    assert.equal(owner?.isOwner, true);
   });
 
   it('matches an account to its invite regardless of case', () => {

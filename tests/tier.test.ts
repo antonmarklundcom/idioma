@@ -18,13 +18,13 @@ describe('tierAllowsMode', () => {
     }
   });
 
-  it('gates live for free users', () => {
-    assert.equal(tierAllowsMode('free', 'live'), false);
-  });
-
-  it('opens everything for premium', () => {
-    for (const mode of MODES) {
-      assert.equal(tierAllowsMode('premium', mode), true);
+  // Every new account starts on 'free'. While `live` is the ordinary turn-based loop, a
+  // gate on it locked each invited family member out until someone edited their row.
+  it('opens every mode that exists today, on any tier', () => {
+    for (const tier of TIERS) {
+      for (const mode of MODES) {
+        assert.equal(tierAllowsMode(tier, mode), true, `${tier} should reach ${mode}`);
+      }
     }
   });
 });

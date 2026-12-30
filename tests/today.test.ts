@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  TODAY_LISTEN_ITEMS,
   TODAY_REVIEW_CAP,
   buildTodaySteps,
   estimateTodayMinutes,
@@ -38,6 +39,7 @@ const HEAVY_LESSON = {
 
 const shape = (over: Partial<ReturnType<typeof todaySessionShape>> = {}) => ({
   dueCount: 0,
+  listenCount: 0,
   vocabCount: 0,
   dialogueLineCount: 0,
   exerciseCount: 0,
@@ -66,6 +68,7 @@ describe('todaySessionShape', () => {
   it('handles a path with nothing left to serve', () => {
     assert.deepEqual(todaySessionShape(4, null), {
       dueCount: 4,
+      listenCount: 0,
       vocabCount: 0,
       dialogueLineCount: 0,
       exerciseCount: 0,
@@ -87,6 +90,13 @@ describe('buildTodaySteps', () => {
       'lesson',
       'speak',
     ]);
+  });
+
+  it('puts listening between the warm-up and the lesson once there are words to hear', () => {
+    assert.deepEqual(
+      buildTodaySteps(shape({ dueCount: 3, listenCount: TODAY_LISTEN_ITEMS, exerciseCount: 4 })),
+      ['review', 'listen', 'lesson', 'speak'],
+    );
   });
 
   it('drops the review step when nothing is due', () => {
@@ -141,7 +151,7 @@ describe('estimateTodayMinutes', () => {
   });
 
   it('keeps the heaviest lesson-shaped session inside the ~10 minutes promised', () => {
-    const worst = todaySessionShape(TODAY_REVIEW_CAP, HEAVY_LESSON);
+    const worst = todaySessionShape(TODAY_REVIEW_CAP, HEAVY_LESSON, TODAY_LISTEN_ITEMS);
     assert.ok(
       estimateTodayMinutes(worst) <= 10,
       `heaviest session estimated at ${estimateTodayMinutes(worst)} minutes`,
@@ -167,7 +177,7 @@ describe('estimateTodayMinutes', () => {
     const over = lessons
       .map((lesson) => ({
         title: lesson.title,
-        minutes: estimateTodayMinutes(todaySessionShape(TODAY_REVIEW_CAP, lesson.content)),
+        minutes: estimateTodayMinutes(todaySessionShape(TODAY_REVIEW_CAP, lesson.content, TODAY_LISTEN_ITEMS)),
       }))
       .filter((l) => l.minutes > 10);
 

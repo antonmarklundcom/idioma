@@ -194,7 +194,7 @@ export function ReviewSession({
         <div className="flex flex-col items-center gap-2">
           {/* A full page load: a client-side link to the page we are on would keep this
               round's state, and the learner would be shown the finish screen again. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          { }
           <a href="/review" className="btn-primary">
             {strings.anotherRound}
           </a>

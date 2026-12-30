@@ -128,7 +128,7 @@ function tellingWords(text: string): string[] {
       .toLowerCase()
       .normalize('NFD')
       .replace(/\p{M}/gu, '')
-      .match(/\p{L}{4,}/gu) ?? []
+      .match(/\p{L}{3,}/gu) ?? []
   );
 }
 
@@ -136,7 +136,8 @@ function tellingWords(text: string): string[] {
  * The card's question. A note is only shown with it when it does not contain the answer:
  * notes are written to sit next to the word in a lesson ("Voseo: vos volvés"), and on a
  * card whose answer is "volver" that hands it over. Words are compared by their first
- * four letters, which is what survives conjugation.
+ * four letters, which is what survives conjugation; three-letter words ("mil", "saw")
+ * have to match whole.
  */
 export function buildVocabFront(vocab: { gloss: string; note?: string; term?: string }): string {
   if (!vocab.note) return vocab.gloss;
